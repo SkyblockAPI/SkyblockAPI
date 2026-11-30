@@ -56,7 +56,7 @@ public object DebugTooltips {
     }
 
     @Subscription
-    public fun onKeyNavigated(event: ScreenKeyPressedEvent.Navigation) {
+    internal fun onKeyNavigated(event: ScreenKeyPressedEvent.Navigation) {
         if (!isEnabled) return
         if (keys.isEmpty()) return
         if (!McScreen.isAltDown) return
