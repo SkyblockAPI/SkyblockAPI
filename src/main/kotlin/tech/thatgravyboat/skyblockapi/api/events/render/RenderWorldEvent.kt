@@ -16,7 +16,7 @@ public sealed class RenderWorldEvent(
     public val cameraPosition: Vec3 get() = McClient.self.gameRenderer.mainCamera().position()
     public val cameraRotation: Quaternionf get() = McClient.self.gameRenderer.mainCamera().rotation()
 
-    //? if < 26.4
+    //? if < 26.4 {
     /*@Deprecated("With Submits partialticks aren't important anymore")
     public val partialTicks: Float = 0f*///?}
 
@@ -31,7 +31,7 @@ public sealed class RenderWorldEvent(
     }
 
 
-    //? if < 26.4
+    //? if < 26.4 {
     /*@Deprecated("Use Submits instead", ReplaceWith("CollectSubmits"))
     public class AfterEntities(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector)
 
