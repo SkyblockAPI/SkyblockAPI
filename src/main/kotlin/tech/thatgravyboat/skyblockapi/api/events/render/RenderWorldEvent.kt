@@ -18,21 +18,15 @@ public sealed class RenderWorldEvent(
 
     //? if < 26.4 {
     /*@Deprecated("With Submits partialticks aren't important anymore")
-    public val partialTicks: Float = 0f*///?}
+    public val partialTicks: Float = 0f
+
+    @Deprecated("", level = DeprecationLevel.HIDDEN)
+    public fun setCameraRotation(rotation: Quaternionf) {}
+    *///?}
 
     public object Start : SkyBlockEvent()
 
-    public class BeforeGizmos(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector) {
-        //? if < 26.4 {
-        /*@Deprecated("Don't need to be supplied anymore")
-        public constructor(
-            poseStack: PoseStack,
-            submitNodeCollector: SubmitNodeCollector,
-            cameraPosition: Vec3,
-            cameraRotation: Quaternionf,
-            partialTicks: Float,
-        ) : this(poseStack, submitNodeCollector)*///?}
-    }
+    public class BeforeGizmos(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector)
 
     public class CollectSubmits(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector) {
         //? if < 26.4 {
@@ -42,7 +36,6 @@ public sealed class RenderWorldEvent(
             submitNodeCollector: SubmitNodeCollector,
             cameraPosition: Vec3,
             cameraRotation: Quaternionf,
-            partialTicks: Float,
         ) : this(poseStack, submitNodeCollector)*///?}
     }
 
