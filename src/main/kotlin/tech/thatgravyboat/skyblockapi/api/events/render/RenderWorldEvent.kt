@@ -21,8 +21,30 @@ public sealed class RenderWorldEvent(
     public val partialTicks: Float = 0f*///?}
 
     public object Start : SkyBlockEvent()
-    public class BeforeGizmos(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector)
-    public class CollectSubmits(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector)
+
+    public class BeforeGizmos(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector) {
+        //? if < 26.4 {
+        /*@Deprecated("Don't need to be supplied anymore")
+        public constructor(
+            poseStack: PoseStack,
+            submitNodeCollector: SubmitNodeCollector,
+            cameraPosition: Vec3,
+            cameraRotation: Quaternionf,
+            partialTicks: Float,
+        ) : this(poseStack, submitNodeCollector)*///?}
+    }
+
+    public class CollectSubmits(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector) {
+        //? if < 26.4 {
+        /*@Deprecated("Don't need to be supplied anymore")
+        public constructor(
+            poseStack: PoseStack,
+            submitNodeCollector: SubmitNodeCollector,
+            cameraPosition: Vec3,
+            cameraRotation: Quaternionf,
+            partialTicks: Float,
+        ) : this(poseStack, submitNodeCollector)*///?}
+    }
 
     public fun pushPop(action: PoseStack.() -> Unit): Unit = this.poseStack.pushPop(action)
     public fun atCamera(action: PoseStack.() -> Unit): Unit = pushPop {
@@ -33,8 +55,26 @@ public sealed class RenderWorldEvent(
 
     //? if < 26.4 {
     /*@Deprecated("Use Submits instead", ReplaceWith("CollectSubmits"))
-    public class AfterEntities(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector)
+    public class AfterEntities(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector) {
+        @Deprecated("Don't need to be supplied anymore")
+        public constructor(
+            poseStack: PoseStack,
+            submitNodeCollector: SubmitNodeCollector,
+            cameraPosition: Vec3,
+            cameraRotation: Quaternionf,
+            partialTicks: Float,
+        ) : this(poseStack, submitNodeCollector)
+    }
 
     @Deprecated("Use Submits instead", ReplaceWith("CollectSubmits"))
-    public class AfterTranslucent(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector)*///?}
+    public class AfterTranslucent(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector) : RenderWorldEvent(poseStack, submitNodeCollector) {
+        @Deprecated("Don't need to be supplied anymore")
+        public constructor(
+            poseStack: PoseStack,
+            submitNodeCollector: SubmitNodeCollector,
+            cameraPosition: Vec3,
+            cameraRotation: Quaternionf,
+            partialTicks: Float,
+        ) : this(poseStack, submitNodeCollector)
+    }*///?}
 }
