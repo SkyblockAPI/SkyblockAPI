@@ -7,7 +7,7 @@ repositories {
 
 plugins {
     kotlin("jvm") apply false
-    id("net.fabricmc.fabric-loom") version "1.18-SNAPSHOT" apply false
+    id("net.fabricmc.fabric-loom") version "1.19.7" apply false
     `maven-publish`
 }
 
