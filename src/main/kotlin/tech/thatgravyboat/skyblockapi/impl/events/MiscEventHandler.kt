@@ -109,14 +109,12 @@ public object MiscEventHandler {
             lastBlockClicked = pos
             InteractionResult.PASS
         }
+
+        LevelRenderEvents.BEFORE_GIZMOS.register { ctx ->
+            RenderWorldEvent.BeforeGizmos(ctx.poseStack(), ctx.submitNodeCollector()).post()
+        }
         LevelRenderEvents.COLLECT_SUBMITS.register { ctx ->
-            val camera = McClient.self.gameRenderer.mainCamera()
-            RenderWorldEvent.CollectSubmits(
-                ctx.poseStack(),
-                ctx.submitNodeCollector(),
-                camera.position(),
-                camera.rotation(),
-            ).post()
+            RenderWorldEvent.CollectSubmits(ctx.poseStack(), ctx.submitNodeCollector()).post()
         }
 
         // Chat Events
