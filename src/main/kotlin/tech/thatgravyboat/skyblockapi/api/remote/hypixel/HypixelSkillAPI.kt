@@ -39,7 +39,7 @@ public object HypixelSkillAPI {
             init {
                 runCatchBlocking {
                     val skillsObject = Http.getResult<JsonObject>(url = API_URL).getOrNull()?.getAsJsonObject("skills") ?: return@runCatchBlocking
-                    skillsObject.entrySet().mapNotNull { (key, value) ->
+                    skillsObject.entrySet().forEach { (key, value) ->
                         val skillData = value.asJsonObject.toSkillData()
 
                         valueOfOrNull<Skill>(key)?.also { skill -> skill.internalSkillData = skillData }

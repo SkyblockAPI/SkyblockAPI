@@ -86,6 +86,7 @@ tasks.withType<KotlinCompile>().configureEach {
             "-Xnullability-annotations=@org.jspecify.annotations:ignore",
             // Protected constructors + public methods inside internal classes
             "-Xwarning-level=REDUNDANT_VISIBILITY_MODIFIER:disabled",
+            "-Xwarning-level=RETURN_VALUE_NOT_USED_COERCION:disabled",
         )
     }
 }

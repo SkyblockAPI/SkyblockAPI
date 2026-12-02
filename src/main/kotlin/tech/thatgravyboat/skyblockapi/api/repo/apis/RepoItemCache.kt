@@ -75,6 +75,7 @@ public abstract class RepoItemCache<K>(private val name: String) {
             }
         }
 
+        @JvmStatic
         protected fun LazyItemStack(json: JsonObject?): LazyItemStack? = LazyItemStack.CODEC
             .parse(Json.ops, json ?: return null)
             .ifError { Logger.error(it.message()) }

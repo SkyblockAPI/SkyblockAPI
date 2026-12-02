@@ -105,11 +105,12 @@ public object DebugPackets {
 
     private fun export(messages: List<Pair<Instant, PacketEntry>>) {
         val header = "timestamp,direction,type,cancelled,packet"
-        val content = messages.mapNotNull { (timestamp, entry) ->
+        val content = messages.mapNotNull { [timestamp, entry] ->
             val packet = entry.content.left().getOrNull()?.toString() ?: return@mapNotNull null
             val direction = when (entry.type.flow()) {
                 PacketFlow.CLIENTBOUND -> "S->C"
                 PacketFlow.SERVERBOUND -> "C->S"
+                else -> "???"
             }
             val type = entry.type.id().toShortLanguageKey()
             val cancelled = if (entry.cancelled) "Y" else "N"
@@ -131,7 +132,7 @@ public object DebugPackets {
             asSearch = { "${it.type.id().toShortLanguageKey()} ${it.content.map(Any::toString, Any::toString)}" },
             display = { packet ->
                 Text.join(
-                    when (packet.type.flow()) {
+                    when (packet.type.flow()!!) {
                         PacketFlow.CLIENTBOUND -> Text.of("S -> C", TextColor.BLUE)
                         PacketFlow.SERVERBOUND -> Text.of("C -> S", TextColor.LIGHT_PURPLE)
                     },

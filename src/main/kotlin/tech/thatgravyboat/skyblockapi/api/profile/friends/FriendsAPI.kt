@@ -104,6 +104,7 @@ public object FriendsAPI {
             return
         }
         if (handleFriendsList(components)) return
+        @Suppress("RETURN_VALUE_NOT_USED")
         components.any(::handleSingleLine)
     }
 
