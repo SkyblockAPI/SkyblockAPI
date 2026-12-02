@@ -4,6 +4,8 @@ import net.minecraft.network.chat.MutableComponent
 import net.minecraft.resources.Identifier
 import tech.thatgravyboat.skyblockapi.utils.devutils.DevUtils
 import tech.thatgravyboat.skyblockapi.utils.text.Text
+import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
+import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.appendLine
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.hover
@@ -18,7 +20,14 @@ public class DebugToggle @JvmOverloads constructor(
 
     public val prefix: MutableComponent = Text.of(prefix) {
         color = TextColor.DARK_PURPLE
-        if (hasDescription()) hover = Text.of(description)
+        hover = Text.of {
+            if (hasDescription()) {
+                appendLine(description)
+                appendLine()
+            }
+            append("Added by: ", TextColor.YELLOW)
+            append(devUtils.namespace)
+        }
     }
 
     private var state: Boolean = false
