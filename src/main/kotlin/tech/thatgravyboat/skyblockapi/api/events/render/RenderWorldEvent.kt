@@ -17,7 +17,11 @@ public sealed class RenderWorldEvent(
     public val cameraRotation: Quaternionf get() = McClient.self.gameRenderer.mainCamera().rotation()
 
     //? if < 26.4 {
-    /*@Deprecated("With Submits partialticks aren't important anymore")
+    /*@Deprecated("Use the primary constructor", level = HIDDEN)
+    protected constructor(poseStack: PoseStack, submitNodeCollector: SubmitNodeCollector, cameraPosition: Vec3, cameraRotation: Quaternionf, partialTicks: Float)
+        : this(poseStack, submitNodeCollector)
+
+    @Deprecated("With Submits partialticks aren't important anymore")
     public val partialTicks: Float = 0f
 
     @Deprecated("", level = DeprecationLevel.HIDDEN)
