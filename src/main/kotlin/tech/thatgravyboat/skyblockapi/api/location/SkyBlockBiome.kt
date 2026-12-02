@@ -73,6 +73,12 @@ public object SkyBlockBiomes : RegisterableValues<SkyBlockBiome>() {
     // COMBAT
     public val SPIDERS_DEN: SkyBlockBiome = register("spiders_den")
 
+    // DWARVEN MINES
+    public val LAPIS_RESERVE: SkyBlockBiome = register("lapis_reserve")
+    public val PIGLINS_DEN: SkyBlockBiome = register("piglins_den")
+    public val SLIMEHILL: SkyBlockBiome = register("slimehill")
+    public val DIAMOND_RESERVE: SkyBlockBiome = register("diamond_reserve")
+
     // Unused biome which seem to be originally planned as like Park
     public val BOG: SkyBlockBiome = register("bog")
 
