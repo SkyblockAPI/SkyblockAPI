@@ -202,6 +202,8 @@ public enum class SlayerMiniBoss(
     PACK_ENFORCER("Pack Enforcer", 3, SlayerType.SVEN_PACKMASTER),
     SVEN_FOLLOWER("Sven Follower", 4, SlayerType.SVEN_PACKMASTER),
     SVEN_ALPHA("Sven Alpha", 4, SlayerType.SVEN_PACKMASTER, true),
+    FOLLOWER_SOUL("Follower Soul", 5, SlayerType.SVEN_PACKMASTER),
+    PRIMAL_SOUL("Primal Soul", 5, SlayerType.SVEN_PACKMASTER, true),
 
     VOIDLING_DEVOTEE("Voidling Devotee", 3, SlayerType.VOIDGLOOM_SERAPH),
     VOIDLING_RADICAL("Voidling Radical", 4, SlayerType.VOIDGLOOM_SERAPH),
@@ -224,7 +226,9 @@ public enum class SlayerType(override val displayName: String, public val otherN
     TARANTULA_BROODFATHER("Tarantula Broodfather", "Spider") {
         override val inGameNames = listOf("Tarantula Broodfather", "Conjoined Brood")
     },
-    SVEN_PACKMASTER("Sven Packmaster", "Wolf"),
+    SVEN_PACKMASTER("Sven Packmaster", "Wolf") {
+        override val inGameNames = listOf("Sven Packmaster", "Packmaster Soul")
+    },
     VOIDGLOOM_SERAPH("Voidgloom Seraph", "Enderman"),
     RIFTSTALKER_BLOODFIEND("Riftstalker Bloodfiend", "Vampire") {
         override val inGameNames = listOf("Bloodfiend")
