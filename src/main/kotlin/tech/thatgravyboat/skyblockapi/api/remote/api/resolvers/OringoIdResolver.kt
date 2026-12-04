@@ -10,7 +10,7 @@ import tech.thatgravyboat.skyblockapi.impl.debug.addDebugString
 import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 
-private val petLookup = RepoAPI.pets().pets().map { (id, pet) ->
+private val petLookup = RepoAPI.pets().pets().map { [id, pet] ->
     pet.name to id
 }.toMap()
 

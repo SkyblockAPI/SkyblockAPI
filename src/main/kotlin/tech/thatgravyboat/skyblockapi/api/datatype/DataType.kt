@@ -6,7 +6,6 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.getCompoundTagFunctionByT
 import tech.thatgravyboat.skyblockapi.utils.extentions.unsafeTag
 import kotlin.reflect.KType
 import kotlin.reflect.typeOf
-import org.jetbrains.annotations.ApiStatus
 
 public class DataType<T> private constructor(
     public val id: String,

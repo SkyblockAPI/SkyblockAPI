@@ -26,7 +26,7 @@ public object PrivateIslandAPI {
     @Subscription
     @OnlyIn(SkyBlockIsland.PRIVATE_ISLAND, SkyBlockIsland.GARDEN)
     internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        flightDurationRegex.anyMatch(event.added, "duration") { (duration) ->
+        flightDurationRegex.anyMatch(event.added, "duration") { [duration] ->
             flightDuration = duration.parseColonDuration() ?: Duration.ZERO
         }
     }

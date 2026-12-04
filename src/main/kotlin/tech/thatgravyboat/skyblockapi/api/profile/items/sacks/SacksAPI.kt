@@ -3,7 +3,6 @@ package tech.thatgravyboat.skyblockapi.api.profile.items.sacks
 import com.google.common.cache.Cache
 import com.google.common.cache.CacheBuilder
 import com.google.gson.JsonObject
-import com.mojang.brigadier.arguments.StringArgumentType
 import me.owdding.ktmodules.Module
 import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.data.stored.SacksStorage
@@ -90,13 +89,13 @@ public object SacksAPI {
             val hoverComponents = gainedHoverComponents + lostHoverComponents
 
             val changedItems = hoverComponents.mapNotNull { component ->
-                addedItemsRegex.findOrNull(component.stripped, "amount", "item") { (amount, item) ->
+                addedItemsRegex.findOrNull(component.stripped, "amount", "item") { [amount, item] ->
                     val id = SimpleItemAPI.findIdByName(item) ?: return@findOrNull null
                     return@findOrNull id to amount.replace("+", "").toIntValue()
                 }
             }
 
-            for ((item, amount) in changedItems) {
+            for ([item, amount] in changedItems) {
                 var realDiff = amount
                 val recentUpdate = recentUpdates.getIfPresent(item)
                 if (recentUpdate != null) {
@@ -108,7 +107,7 @@ public object SacksAPI {
 
             recentUpdates.invalidateAll()
             SacksChangeEvent(
-                changedItems.map { (item, amount) ->
+                changedItems.map { [item, amount] ->
                     ChangedSackItem(
                         //? if < 26.4
                         //item.skyblockId,
@@ -140,7 +139,7 @@ public object SacksAPI {
             "Runes Sack" -> return // No one cares about you
         }
 
-        sackAmountRegex.anyMatch(item.getRawLore(), "amount") { (amount) ->
+        sackAmountRegex.anyMatch(item.getRawLore(), "amount") { [amount] ->
             updateItem(id, amount.toIntValue())
         }
     }
@@ -185,7 +184,7 @@ public object SacksAPI {
 
     private fun handleGemstones(item: ItemStack, id: SkyBlockId) {
         listOf("Rough", "Flawed", "Fine").forEach { name ->
-            Regex(" $name: (?<amount>[\\d,.]+) .*").anyMatch(item.getRawLore(), "amount") { (amount) ->
+            Regex(" $name: (?<amount>[\\d,.]+) .*").anyMatch(item.getRawLore(), "amount") { [amount] ->
                 val actualId = id.skyblockId.replace("ROUGH", name.uppercase())
                 updateItem(SkyBlockId.item(actualId), amount.toIntValue())
             }

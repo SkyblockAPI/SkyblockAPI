@@ -48,7 +48,7 @@ public class RegisterCommandsEvent(private val dispatcher: CommandDispatcher<Fab
 
     public fun register(command: String, builder: LiteralCommandBuilder.() -> Unit) {
         if (command.contains(' ')) {
-            val (literal, subcommand) = command.split(' ', limit = 2)
+            val [literal, subcommand] = command.split(' ', limit = 2)
             register(literal) {
                 then(subcommand, action = builder)
             }

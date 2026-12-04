@@ -140,13 +140,13 @@ public object DebugEntities {
             then("entity") {
                 then("texture") {
                     callback {
-                        getHoveredEntity()?.let {
-                            if (it is AbstractClientPlayer) {
-                                it.skin().textureUrl?.let { McClient.clipboard = it }
+                        when (val hoveredEntity = getHoveredEntity()) {
+                            null -> Text.sendDebug("Not hovering over any entity")
+                            is AbstractClientPlayer -> {
+                                hoveredEntity.skin().textureUrl?.let { McClient.clipboard = it }
                                 Text.sendDebug("Copied texture to clipboard.")
-                            } else {
-                                Text.sendDebug("Hovered entity is not a player, cannot copy texture.")
                             }
+                            else -> Text.sendDebug("Hovered entity is not a player, cannot copy texture.")
                         }
                     }
                 }

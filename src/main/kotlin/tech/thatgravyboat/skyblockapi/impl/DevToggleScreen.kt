@@ -38,7 +38,7 @@ internal class DevToggleScreen : Screen(CommonComponents.EMPTY) {
 
     val debugEntries: List<DebugEntry> = buildList {
         //? if < 26.4
-        //@Suppress("DEPRECATION") addAll(OldDevUtils.allDevUtils.flatMap { it.debugEntries.values.map { it.toNew() } })
+        //@Suppress("DEPRECATION") addAll(OldDevUtils.allDevUtils.flatMap { it.debugEntries.values.map { oldEntry -> oldEntry.toNew() } })
         addAll(DevUtils.allDevUtils.flatMap { it.debugEntries.values })
     }
 
@@ -157,7 +157,7 @@ internal class DevToggleScreen : Screen(CommonComponents.EMPTY) {
             .sortedBy { it.last() } // we sort by the name, which is the last split
             .map { path ->
                 path to debugEntryByPath(path)
-            }.sortedBy { (_, entry) ->
+            }.sortedBy { [_, entry] ->
                 // debug selects should go first, then multi selects, then toggles, then other branches
                 when (entry) {
                     null -> 0
@@ -165,7 +165,7 @@ internal class DevToggleScreen : Screen(CommonComponents.EMPTY) {
                     is DebugMultiSelect<*> -> 2
                     is DebugToggle -> 3
                 }
-            }.map { (path, entry) ->
+            }.map { [path, entry] ->
                 val name = path.last()
                 val isSelected = isSelected(path)
 
@@ -314,7 +314,7 @@ internal class DevToggleScreen : Screen(CommonComponents.EMPTY) {
         val maxHeight = height - PADDING * 2
 
         // scroll amounts of the previous screen
-        val scrollAmounts = scrollables.mapValues { (_, scrollable) -> scrollable.container.scrollAmount() }
+        val scrollAmounts = scrollables.mapValues { [_, scrollable] -> scrollable.container.scrollAmount() }
         scrollables.clear()
 
         // 10 just in case a mod creates an insanely long debug entry
@@ -337,7 +337,7 @@ internal class DevToggleScreen : Screen(CommonComponents.EMPTY) {
         horizontalLayout.setPosition(PADDING, PADDING)
 
         // update the scroll amount where applicable
-        scrollables.forEach { (key, scrollable) ->
+        scrollables.forEach { [key, scrollable] ->
             scrollAmounts[key]?.let(scrollable.container::setScrollAmount)
         }
 

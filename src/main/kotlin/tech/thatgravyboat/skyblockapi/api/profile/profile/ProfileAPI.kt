@@ -173,7 +173,7 @@ public object ProfileAPI {
     @Subscription(priority = Int.MIN_VALUE)
     @OnlyWidget(PROFILE)
     internal fun onTabListWidgetChange(event: TabWidgetChangeEvent) {
-        profileRegex.anyMatch(event.new, "name") { (name) ->
+        profileRegex.anyMatch(event.new, "name") { [name] ->
             val profileType = ProfileType.fromIcon(name.last())
 
             var profileName = name.trim(' ')
@@ -195,14 +195,14 @@ public object ProfileAPI {
             changeProfile(profileName, TABLIST)
         }
 
-        skyBlockXPRegex.anyMatch(event.new, "level", "xp") { (level, progress) ->
+        skyBlockXPRegex.anyMatch(event.new, "level", "xp") { [level, progress] ->
             val profileName = this.profileName ?: return@anyMatch
             ProfileStorage.setSkyBlockLevelProgress(profileName, progress.toInt())
             ProfileStorage.setSkyBlockLevel(profileName, level.toInt())
         }
 
         if (profileType == ProfileType.BINGO) {
-            bingoRankRegex.anyMatch(event.newComponents, "type") { (type) ->
+            bingoRankRegex.anyMatch(event.newComponents, "type") { [type] ->
                 val bingoLevel = type.style.color?.let { SkyBlockRarity.fromColorOrNull(it.value) }
                 ProfileStorage.setBingoRank(bingoLevel)
             }
@@ -228,7 +228,7 @@ public object ProfileAPI {
                 ProfileStorage.setCoop(profileName, groups["coop"] != null)
                 changeProfile(profileName, CHAT_NAME)
             }
-            case(profileIdRegex, "id") { (id) ->
+            case(profileIdRegex, "id") { [id] ->
                 val uuid = runCatching {
                     UUID.fromString(id)
                 }.getOrElse {

@@ -43,7 +43,7 @@ internal object SacksStorage {
             1 -> RecordCodecBuilder.create {
                 it.group(
                     Codec.unboundedMap(Codec.STRING, Codec.INT).xmap(
-                        { it.map { (key, value) -> SackEntry(SkyBlockId.item(key), value) } },
+                        { map -> map.map { (key, value) -> SackEntry(SkyBlockId.item(key), value) } },
                         { mutableMapOf() },
                     ).optionalFieldOf("items", listOf()).forGetter(SacksData::asSackEntries),
                 ).apply(it, ::SacksData)

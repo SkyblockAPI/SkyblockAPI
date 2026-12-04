@@ -41,7 +41,7 @@ import kotlin.time.Instant
 public object LocationAPI {
 
     private val unknownAreasDebug = debugToggle("unknown.areas", "Warns when detecting a new unknown skyblock area")
-    private val unknownAreas = mutableMapOf<String, SkyBlockIsland?>()
+    private val unknownAreas = mutableMapOf<SkyBlockIsland?, MutableSet<String>>()
 
     private val locationRegex = RegexGroup.SCOREBOARD.create(
         "location",
@@ -140,6 +140,7 @@ public object LocationAPI {
         IslandChangeEvent(old, island).post()
 
         serverId = event.name
+        area = SkyBlockAreas.NONE
     }
 
     @Subscription
@@ -161,20 +162,37 @@ public object LocationAPI {
         isGuest = event.new.contains("guest", ignoreCase = true)
     }
 
+    private fun fixSkyblockArea(location: String): SkyBlockArea? {
+        return when {
+            // The scoreboard is too small to show the full name
+            location == "Dragontail Auction Hous" -> SkyBlockAreas.DRAGONTAIL_AUCTION_HOUSE
+            // Scoreboard can be too small to show the museum properly. this also makes it so no unknown warnings get fired
+            location.startsWith("${McPlayer.name}'s Muse") -> SkyBlockArea("${McPlayer.name}'s Museum")
+            else -> null
+        }
+    }
+
     @Subscription
     @OnlyOnSkyBlock
     internal fun onScoreboardChange(event: ScoreboardUpdateEvent) {
-        locationRegex.anyMatch(event.added, "location") { (location) ->
+        locationRegex.anyMatch(event.added, "location") { [location] ->
+            val overridden = fixSkyblockArea(location)
+            if (overridden != null) {
+                this.area = overridden
+                return@anyMatch
+            }
+
             area = SkyBlockArea(location)
 
             val knownArea = SkyBlockAreas.registeredAreas.entries.find { it.value.name == location } != null
             if (!knownArea) {
-                unknownAreas.putIfAbsent(location, island)
-                debugString(unknownAreasDebug) { "Unknown area detected: '$location'" }
+                if (unknownAreas.getOrPut(island, ::mutableSetOf).add(location)) {
+                    debugString(unknownAreasDebug) { "Unknown area detected: '$location'" }
+                }
             }
         }
 
-        guestRegex.anyMatch(event.added, "guests") { (current) ->
+        guestRegex.anyMatch(event.added, "guests") { [current] ->
             playerCount = current.toIntOrNull() ?: 0
         }
     }
@@ -240,7 +258,9 @@ public object LocationAPI {
                     Text.sendDebug("No missing areas.")
                     return@thenCallback
                 }
-                McClient.clipboard = unknownAreas.entries.joinToString(prefix = "[", postfix = "]") { "${it.value?.name ?: "null"} -> ${it.key}" }
+                McClient.clipboard = unknownAreas.entries.joinToString("\n") { [island, list] ->
+                    " - $island: ${list.joinToString(prefix = "[", postfix = "]")}"
+                }
                 val size = unknownAreas.size
                 Text.sendDebug("Copied $size unknown ${pluralize(size, "area")} to clipboard.")
             }

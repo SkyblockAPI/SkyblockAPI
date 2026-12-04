@@ -15,7 +15,7 @@ public class RegexSwitch {
     }
 
     internal fun <T> check(input: T, checker: (Regex, T, Array<String>, (Destructured) -> Unit) -> Boolean): Boolean {
-        for ((regex, groups, action) in cases) {
+        for ([regex, groups, action] in cases) {
             if (checker(regex, input, groups.toTypedArray(), action)) {
                 return true
             }

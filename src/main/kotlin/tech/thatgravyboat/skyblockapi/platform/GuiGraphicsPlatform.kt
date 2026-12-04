@@ -123,7 +123,7 @@ public fun GuiGraphicsExtractor.drawOutline(x: Int, y: Int, width: Int, height: 
 }
 
 public fun GuiGraphicsExtractor.showTooltip(text: Component, maxWidth: Int = Int.MAX_VALUE, force: Boolean = true) {
-    val (x, y) = McClient.mouse
+    val [x, y] = McClient.mouse
     this.setTooltipForNextFrame(McFont.self, McFont.split(text, maxWidth), DefaultTooltipPositioner.INSTANCE, x.toInt(), y.toInt(), force)
 }
 

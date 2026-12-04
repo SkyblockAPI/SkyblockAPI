@@ -188,7 +188,7 @@ public data object MaxwellAPI : ItemDebugCategory {
     @OnlyOnSkyBlock
     internal fun onChat(event: ChatReceivedEvent.Pre) {
         findWhen(event.text) {
-            case(selectPowerRegex, "power") { (power) ->
+            case(selectPowerRegex, "power") { [power] ->
                 val newPower = MaxwellPowers.getByName(power)
                 MaxwellStorage.updatePower(newPower)
             }
@@ -243,7 +243,7 @@ public data object MaxwellAPI : ItemDebugCategory {
         when (val index = event.slot.index) {
             THAUMATURGY_MP_SLOT -> {
                 val lastLoreLine = event.item.getRawLore().lastOrNull() ?: return true
-                thaumaturgyApRegex.findOrNull(lastLoreLine, "ap") { (apString) ->
+                thaumaturgyApRegex.findOrNull(lastLoreLine, "ap") { [apString] ->
                     val ap = apString.parseFormattedInt()
                     event.addDebugString { "Accessory Power: $ap" }
                     MaxwellStorage.updateAccessoryPower(ap)
@@ -274,7 +274,7 @@ public data object MaxwellAPI : ItemDebugCategory {
     }
 
     private fun handleTuningsLine(line: String): MaxwellTuning? {
-        return thaumaturgyTuningRegex.findOrNull(line, "amount", "name") { (amount, name) ->
+        return thaumaturgyTuningRegex.findOrNull(line, "amount", "name") { [amount, name] ->
             val statName = SkyBlockStat.fromName(name) ?: return@findOrNull null
             val value = amount.parseFormattedDouble()
             return@findOrNull MaxwellTuning(statName, value)
@@ -351,7 +351,7 @@ public data object MaxwellAPI : ItemDebugCategory {
                 continue
             }
             if (!foundMp) {
-                bagsApRegex.findThenNull(line, "ap") { (ap) ->
+                bagsApRegex.findThenNull(line, "ap") { [ap] ->
                     val newAp = ap.parseFormattedInt()
                     MaxwellStorage.updateAccessoryPower(newAp)
                     item.addDebugString { "Accessory Power: $newAp" }
@@ -359,7 +359,7 @@ public data object MaxwellAPI : ItemDebugCategory {
                 } ?: continue
             }
             if (!foundPower) {
-                bagsPowerRegex.findThenNull(line, "power") { (power) ->
+                bagsPowerRegex.findThenNull(line, "power") { [power] ->
                     val newPower = MaxwellPowers.getByName(power)
                     MaxwellStorage.updatePower(newPower)
                     item.addDebugString { "Maxwell Power: ${newPower.internalName}" }
@@ -397,7 +397,7 @@ public data object MaxwellAPI : ItemDebugCategory {
                     return true
                 }
                 event.addDebugString { "Tuning stat: $stat" }
-                val hasAmount = tuningsAmountRegex.anyFound(item.getRawLore(), "amount") { (amount) ->
+                val hasAmount = tuningsAmountRegex.anyFound(item.getRawLore(), "amount") { [amount] ->
                     val value = amount.parseFormattedDouble()
                     event.addDebugString { "Tuning Amount: ${value.toFormattedString()}" }
                     val tuning = MaxwellTuning(stat, value)
@@ -438,9 +438,14 @@ public data object MaxwellAPI : ItemDebugCategory {
         addDebugString {
             buildString {
                 appendLine("Tunings: ")
-                tunings.onEach { tuning ->
-                    appendLine("  Stat: ${tuning.stat}, Amount: ${tuning.value.toFormattedString()}")
-                }.ifEmpty { appendLine("  None") }
+                if (tunings.isEmpty()) {
+                    appendLine("  None")
+                } else {
+                    tunings.forEach { (val stat, val value1 = value) ->
+                        appendLine("  Stat: $stat, Amount: ${value1.toFormattedString()}")
+                    }
+                }
+
             }
         }
     }
@@ -461,7 +466,7 @@ public data object MaxwellAPI : ItemDebugCategory {
                 val duplicateFamilies = mutableSetOf<String>()
 
                 RepoAccessoryData.families.keys.forEach { families[it] = null }
-                MaxwellStorage.accessories.forEach { (family, item) ->
+                MaxwellStorage.accessories.forEach { [family, item] ->
                     if (family !in families) unknownFamilies.add(family)
                     if (families[family] != null) duplicateFamilies.add(family)
                     families[family] = item
@@ -474,7 +479,7 @@ public data object MaxwellAPI : ItemDebugCategory {
                         appendLine("Families with duplicates: ${duplicateFamilies.size}")
                     }
                     appendLine("Owned accessories:")
-                    for ((family, item) in families) {
+                    for ([family, item] in families) {
                         append(" - $family: ")
                         appendLine(item?.cleanName ?: "<null>")
                     }

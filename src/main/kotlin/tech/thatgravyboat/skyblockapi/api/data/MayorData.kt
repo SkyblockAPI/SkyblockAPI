@@ -20,7 +20,7 @@ public data class MayorCandidate internal constructor(
     val isActive: Boolean
         get() {
             if (ElectionAPI.mayor == this || ElectionAPI.minister == this) return true
-            val (jerryCandidate, time) = ElectionAPI.currentJerryCandidate ?: return false
+            val [jerryCandidate, time] = ElectionAPI.currentJerryCandidate ?: return false
             return jerryCandidate == this && time.isInFuture()
         }
 
@@ -42,9 +42,9 @@ public data class MayorCandidate internal constructor(
 }
 
 public object MayorCandidates {
-    private val _mayors = mutableMapOf<String, MayorCandidate>()
-    public val mayors: Collection<MayorCandidate> by _mayors::values
-    internal val mayorsMap: Map<String, MayorCandidate> get() = _mayors
+    internal val mayorsMap: Map<String, MayorCandidate>
+        field = mutableMapOf<String, MayorCandidate>()
+    public val mayors: Collection<MayorCandidate> by mayorsMap::values
 
     //region Candidates
     public val AATROX: MayorCandidate = register("Aatrox", MayorPerks.SLASHED_PRICING, MayorPerks.SLAYER_XP_BUFF, MayorPerks.PATHFINDER)
@@ -72,7 +72,7 @@ public object MayorCandidates {
     )
     //endregion
 
-    public fun getCandidateById(id: String): MayorCandidate? = _mayors[id]
+    public fun getCandidateById(id: String): MayorCandidate? = mayorsMap[id]
     public fun getCandidate(candidateName: String): MayorCandidate? = mayors.find { it.candidateName == candidateName }
 
     internal fun register(
@@ -81,12 +81,12 @@ public object MayorCandidates {
         id: String = candidateName.toScreamingSnakeCase(),
         isSpecial: Boolean = false,
     ): MayorCandidate {
-        val mayor = _mayors[id]
+        val mayor = mayorsMap[id]
         if (mayor != null) return mayor
         val candidateByName = getCandidate(candidateName)
         if (candidateByName != null) return candidateByName
         val newCandidate = MayorCandidate(id, candidateName, perks.toMutableSet(), isSpecial)
-        _mayors[id] = newCandidate
+        mayorsMap[id] = newCandidate
         return newCandidate
     }
 }

@@ -146,7 +146,7 @@ public object MuseumAPI {
         if (item !in Items.DYED_TERRACOTTA.lime) return
         if (!confirmDonateItem.match(item.cleanName)) return
         val lastIndex = event.slot.index - 1
-        if (lastIndex !in 0..event.slots.lastIndex) return
+        if (lastIndex !in event.slots.indices) return
         val items = event.slots.subList(0, lastIndex)
             .map { it.item }
             .associateByNotNull { it.getSkyBlockId() }
@@ -154,7 +154,7 @@ public object MuseumAPI {
 
         if (items.isEmpty()) return
 
-        items.forEach { (id, item) ->
+        items.forEach { [id, item] ->
             val data = ItemData.getItemData(id)?.museumData ?: return@forEach
             MuseumStorage.addItem(data.category, id, item)
         }
@@ -230,7 +230,7 @@ public object MuseumAPI {
         if (!mainMuseumTitleRegex.match(event.title)) return
         if (!museumRewardsItem.match(event.item.cleanName)) return
 
-        museumMilestoneRegex.anyMatch(event.item.getRawLore(), "milestone") { (milestoneStr) ->
+        museumMilestoneRegex.anyMatch(event.item.getRawLore(), "milestone") { [milestoneStr] ->
             MuseumStorage.setMilestone(milestoneStr.toIntOrNull() ?: return@anyMatch)
         }
     }
@@ -241,8 +241,7 @@ public object MuseumAPI {
         CompletableFuture.runAsync {
             MuseumStorage.reset()
             PvLoadingHelper.markLoaded(LoadedData.MUSEUM)
-            for (entry in event.entries) {
-                val (museumId, stacks) = entry
+            for ([museumId, stacks] in event.entries) {
                 val isArmor = MuseumData.isArmorSet(museumId)
                 val map = buildMap {
                     stacks@ for (stack in stacks) {
@@ -252,7 +251,7 @@ public object MuseumAPI {
                     }
                 }
                 if (map.isNotEmpty()) {
-                    map.forEach { (id, item) ->
+                    map.forEach { [id, item] ->
                         val category = getCategory(id) ?: return@forEach
                         MuseumStorage.addItem(category, id, item)
                     }
@@ -263,9 +262,9 @@ public object MuseumAPI {
                         MuseumStorage.addNotStoredItem(category, id)
                     }
                 } else {
-                    val id = SkyBlockId.item(museumId)
-                    val category = getCategory(id) ?: return@runAsync
-                    MuseumStorage.addNotStoredItem(category, id)
+                    val itemId = SkyBlockId.item(museumId)
+                    val category = getCategory(itemId) ?: return@runAsync
+                    MuseumStorage.addNotStoredItem(category, itemId)
                 }
             }
         }
@@ -345,7 +344,7 @@ public object MuseumAPI {
                     val items = MuseumStorage.getItemsWithCategory()
                     McClient.clipboard = buildString {
                         appendLine("Museum Items:")
-                        for ((category, itemList) in items) {
+                        for ([category, itemList] in items) {
                             appendLine("- $category: ${itemList.size} items")
                             for (item in itemList) {
                                 appendLine("  - ${item.cleanName} (${item.getSkyBlockId()?.id})")

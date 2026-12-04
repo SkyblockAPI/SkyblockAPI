@@ -151,14 +151,14 @@ public object PartyAPI {
     @Subscription
     internal fun onChat(event: ChatReceivedEvent.Pre) {
         val message = event.text
-        ownJoinedRegex.findThenNull(message, "leader") { (leaderName) ->
+        ownJoinedRegex.findThenNull(message, "leader") { [leaderName] ->
             inParty = true
             val leader = PartyMember(leaderName, PartyRole.LEADER)
             this.leader = leader
             members = listOf(leader, ownPlayer())
             debugMessage { "Joined party (L: $leaderName)" }
         } ?: return
-        otherJoinedRegex.findThenNull(message, "member") { (memberName) ->
+        otherJoinedRegex.findThenNull(message, "member") { [memberName] ->
             if (!inParty) {
                 inParty = true
                 val ownPlayer = ownPlayer(PartyRole.LEADER)
@@ -169,7 +169,7 @@ public object PartyAPI {
             add(PartyMember(memberName))
             debugMessage { "Member joined: $memberName" }
         } ?: return
-        otherInPartyRegex.findThenNull(message, "members") { (membersList) ->
+        otherInPartyRegex.findThenNull(message, "members") { [membersList] ->
             if (checkParty()) return@findThenNull
             membersList.split(",").map { it.cleanPlayerName() }.onEach { name ->
                 add(PartyMember(name))
@@ -178,20 +178,20 @@ public object PartyAPI {
             }
         } ?: return
         for (regex in otherLeftRegexList) {
-            regex.findThenNull(message, "member") { (member) ->
+            regex.findThenNull(message, "member") { [member] ->
                 if (checkParty()) return@findThenNull
                 remove(member)
                 debugMessage { "Member left: $member" }
             } ?: return
         }
-        transferLeaveRegex.findThenNull(message, "leader", "member") { (leaderName, memberName) ->
+        transferLeaveRegex.findThenNull(message, "leader", "member") { [leaderName, memberName] ->
             if (checkParty()) return@findThenNull
             setRole(leaderName, PartyRole.LEADER)
             this.leader = findPlayer(leaderName)
             remove(memberName)
             debugMessage { "Party transferred to $leaderName because $memberName left" }
         } ?: return
-        transferRegex.findThenNull(message, "leader", "mod") { (leaderName, modName) ->
+        transferRegex.findThenNull(message, "leader", "mod") { [leaderName, modName] ->
             if (checkParty()) return@findThenNull
             setRole(leaderName, PartyRole.LEADER)
             this.leader = findPlayer(leaderName)
@@ -205,7 +205,7 @@ public object PartyAPI {
                 return
             }
         }
-        listMembersRegex.findThenNull(event.component, "role", "members") { (role, membersList) ->
+        listMembersRegex.findThenNull(event.component, "role", "members") { [role, membersList] ->
             this.members = emptyList()
             val partyRole = when (role.stripped) {
                 "Leader" -> PartyRole.LEADER
@@ -226,22 +226,22 @@ public object PartyAPI {
 
             debugMessage { "Updated party from members list" }
         } ?: return
-        memberDisconnectRegex.findThenNull(message, "member") { (member) ->
+        memberDisconnectRegex.findThenNull(message, "member") { [member] ->
             if (checkParty()) return@findThenNull
             findPlayer(member.cleanPlayerName())?.isOnline = false
             debugMessage { "Set $member offline" }
         }
-        memberRejoinRegex.findThenNull(message, "member") { (member) ->
+        memberRejoinRegex.findThenNull(message, "member") { [member] ->
             if (checkParty()) return@findThenNull
             findPlayer(member.cleanPlayerName())?.isOnline = true
             debugMessage { "Set $member online" }
         }
-        partyFinderRegex.findThenNull(message, "member") { (member) ->
+        partyFinderRegex.findThenNull(message, "member") { [member] ->
             if (checkParty()) return@findThenNull
             add(PartyMember(member))
             debugMessage { "Member joined from Party Finder: $member" }
         } ?: return
-        allInviteRegex.findThenNull(message, "member", "state") { (member, state) ->
+        allInviteRegex.findThenNull(message, "member", "state") { [member, state] ->
             if (checkParty()) return@findThenNull
             this.allInvite = state == "enabled"
             findPlayer(member)?.let { player ->
@@ -256,7 +256,7 @@ public object PartyAPI {
                 debugMessage { "Adding $member as MOD" }
             }
         } ?: return
-        partyMessageRegex.findThenNull(event.component, "member") { (member) ->
+        partyMessageRegex.findThenNull(event.component, "member") { [member] ->
             if (checkParty()) return@findThenNull
             val uuid = CommonRegexes.getUuidFromViewProfile(member) ?: return@findThenNull
             val name = member.stripped
@@ -289,7 +289,7 @@ public object PartyAPI {
         }
 
         members = buildList {
-            for ((uuid, player) in event.members) {
+            for ([uuid, player] in event.members) {
                 val member = PartyMember(uuid, player.role)
                 if (player.role == PartyRole.LEADER) leader = member
                 this.add(member)

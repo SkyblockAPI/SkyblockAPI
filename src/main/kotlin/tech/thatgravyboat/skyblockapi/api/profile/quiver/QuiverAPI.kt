@@ -57,7 +57,7 @@ public object QuiverAPI {
     internal fun onPlayerInventoryChange(event: PlayerInventoryChangeEvent) {
         val item = event.item
         if (item.getData(DataTypes.QUIVER_ARROW) != true) return
-        arrowCountRegex.anyFound(item.getRawLore(), "amount") { (amount) ->
+        arrowCountRegex.anyFound(item.getRawLore(), "amount") { [amount] ->
             currentArrow = SkyBlockItemsRepo.getIdByName(item.cleanName)
             if (currentArrow == null) return@anyFound
             currentAmount = amount.toIntValue()

@@ -30,7 +30,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 import tech.thatgravyboat.skyblockapi.utils.text.TextUtils.splitLines
 import tech.thatgravyboat.skyblockapi.utils.text.asComponent
 
-public val BACKGROUND: Identifier? = Identifier.withDefaultNamespace("popup/background")
+public val BACKGROUND: Identifier = Identifier.withDefaultNamespace("popup/background")
 
 public class AbstractComponentViewer(public val map: Map<ComponentViewerCategory, ComponentViewerData>) : Screen(CommonComponents.EMPTY) {
     public val categories: Set<ComponentViewerCategory> = map.keys
@@ -90,7 +90,7 @@ public class AbstractComponentViewer(public val map: Map<ComponentViewerCategory
                 this.onChange = {
                     selectedCategory = it.first()
                     scroll = 0
-                    McClient.runNextTick { runCatching { rebuildWidgets() } }
+                    McClient.runNextTick { rebuildWidgets() }
                 }
             }.also(::addRenderableWidget)
         }

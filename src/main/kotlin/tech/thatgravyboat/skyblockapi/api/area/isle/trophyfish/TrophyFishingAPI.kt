@@ -51,7 +51,7 @@ public object TrophyFishingAPI {
     internal fun onChat(event: ChatReceivedEvent.Pre) {
         val content = event.text.trim()
         matchWhen(content) {
-            case(singleTrophyFishCaughtRegex, "type", "tier") { (type, tier) ->
+            case(singleTrophyFishCaughtRegex, "type", "tier") { [type, tier] ->
                 val fishTier = TrophyTier.valueOf(tier)
                 val type = TrophyFishType.getByDisplayName(type) ?: return@case
 
@@ -60,7 +60,7 @@ public object TrophyFishingAPI {
                 //@Suppress("DEPRECATION") TrophyFishCaughtEvent(type, TrophyFishTier.valueOf(fishTier.name)).post()
                 TrophyCaughtEvent.Fish(type, fishTier).post()
             }
-            case(multiTrophyFishCaughtRegex, "type", "tier", "amount") { (type, tier, amount) ->
+            case(multiTrophyFishCaughtRegex, "type", "tier", "amount") { [type, tier, amount] ->
                 val fishTier = TrophyTier.valueOf(tier)
                 val type = TrophyFishType.getByDisplayName(type) ?: return@case
                 val amount = amount.toIntOrNull() ?: return@case
@@ -85,7 +85,7 @@ public object TrophyFishingAPI {
         val caught = mutableMapOf<TrophyTier, Int>()
         event.item.getRawLore().forEach {
             trophyFishDescription.match(it, "tier", "amount") { match ->
-                val (tierName) = match
+                val [tierName] = match
                 val amount = match["amount"] ?: "0"
                 val tier = TrophyTier.getByName(tierName)
                 caught[tier] = amount.toInt()
