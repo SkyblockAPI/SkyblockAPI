@@ -73,7 +73,7 @@ public object SkyBlockBiomes : RegisterableValues<SkyBlockBiome>() {
     // COMBAT
     public val SPIDERS_DEN: SkyBlockBiome = register("spiders_den")
 
-    // DWARVEN MINES
+    // DEEP CAVERNS
     public val LAPIS_RESERVE: SkyBlockBiome = register("lapis_reserve")
     public val PIGLINS_DEN: SkyBlockBiome = register("piglins_den")
     public val SLIMEHILL: SkyBlockBiome = register("slimehill")
