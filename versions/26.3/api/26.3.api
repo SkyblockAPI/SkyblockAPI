@@ -937,9 +937,11 @@ public final class tech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss
 	public static final field BURNINGSOUL_DEMON Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field DEFORMED_REVENANT Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field FLARE_DEMON Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
+	public static final field FOLLOWER_SOUL Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field KINDLEHEART_DEMON Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field MUTANT_TARANTULA Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field PACK_ENFORCER Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
+	public static final field PRIMAL_SOUL Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field PRIMORDIAL_JOCKEY Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field PRIMORDIAL_VISCOUNT Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field REVENANT_CHAMPION Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
