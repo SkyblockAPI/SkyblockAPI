@@ -15,7 +15,7 @@ public abstract class TitleReceivedEvent : SkyBlockEvent() {
         /**
          * Dispatched first before any other title event, allows you to cancel the event.
          */
-        public class Pre public constructor(component: Component) : Title(component), Cancellable {
+        public class Pre internal constructor(component: Component) : Title(component), Cancellable {
             override val text: String = super.text
             override val coloredText: String = super.coloredText
         }
@@ -46,7 +46,7 @@ public abstract class TitleReceivedEvent : SkyBlockEvent() {
         /**
          * Dispatched first before any other title event, allows you to cancel the event.
          */
-        public class Pre public constructor(component: Component) : Subtitle(component), Cancellable {
+        public class Pre internal constructor(component: Component) : Subtitle(component), Cancellable {
             override val text: String = super.text
             override val coloredText: String = super.coloredText
         }
