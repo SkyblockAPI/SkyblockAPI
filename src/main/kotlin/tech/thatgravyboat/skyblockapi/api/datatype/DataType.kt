@@ -7,6 +7,9 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.unsafeTag
 import kotlin.reflect.KType
 import kotlin.reflect.typeOf
 
+//? if < 26.4
+//import org.jetbrains.annotations.ApiStatus
+
 public class DataType<T> private constructor(
     public val id: String,
     autoRegister: Boolean,
