@@ -9,7 +9,6 @@ import tech.thatgravyboat.skyblockapi.api.data.stored.CrystalStorage
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.InventoryTitle
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyWidget
-import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.info.TabWidget
 import tech.thatgravyboat.skyblockapi.api.events.info.TabWidgetChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.hollows.CrystalNucleusLootedEvent
@@ -24,8 +23,6 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
 import tech.thatgravyboat.skyblockapi.utils.extentions.getRawLore
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.forEachMatch
-import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
-import tech.thatgravyboat.skyblockapi.utils.regex.matchWhen
 
 @Module
 public object CrystalAPI {
@@ -41,19 +38,9 @@ public object CrystalAPI {
 
 
     private val inventoryGroup = RegexGroup.INVENTORY.group("crystal")
-    private val chatGroup = RegexGroup.CHAT.group("crystal")
 
     private val itemRegex = inventoryGroup.create("hotmItem", "Crystal Hollows Crystals")
     private val crystalLoreRegex = inventoryGroup.create("crystalLore", " {1,2}(?<name>[A-Za-z]+) (?<status>✖ Not Found|✔ Found|✔ Placed)")
-
-    private val crystalFoundRegex = chatGroup.create("crystalFound", " {32}(?<name>[A-Za-z]+) Crystal")
-    private val crystalPlacedRegex = chatGroup.create("crystalPlaced", "✦ You placed the (?<name>[A-Za-z]+) Crystal!")
-    private val lootStartRegex = chatGroup.create("lootStart", "\\s*(CRYSTAL NUCLEUS LOOT BUNDLE|(UMBER|TUNGSTEN|VANGUARD) CORPSE LOOT!).*")
-    private val lootItemRegex = chatGroup.create("lootItem", " +(?<item>.+?)(?: x(?<amount>[\\\\d,]+)|$)")
-    private val lootEndRegex = chatGroup.create("lootEnd", "▬{64}")
-
-
-    private var inLoot = false
 
     @Subscription
     @InventoryTitle("Heart of the Mountain")
@@ -61,7 +48,7 @@ public object CrystalAPI {
         if (!itemRegex.matches(event.item.cleanName)) return
 
         val lore = event.item.getRawLore()
-        crystalLoreRegex.forEachMatch(lore, "name", "status") { (name, status) ->
+        crystalLoreRegex.forEachMatch(lore, "name", "status") { [name, status] ->
             if (CrystalStorage.setCrystalStatusByName(name, CrystalStatus.fromString(status) ?: return@forEachMatch)) {
                 Logger.debug("Updated $name to $status based on inventory.")
             } else {
@@ -77,7 +64,7 @@ public object CrystalAPI {
     internal fun onNucleusLoot(event: CrystalNucleusLootedEvent) = parseLoot(event.loot)
 
     private fun parseLoot(loot: Map<SkyBlockId, Int>) {
-        loot.forEach { (id, _) ->
+        loot.forEach { [id, _] ->
             val type = CrystalType.byId(id) ?: return
             CrystalStorage.setCrystalStatus(type, CrystalStatus.FOUND)
         }
@@ -86,7 +73,7 @@ public object CrystalAPI {
     @Subscription
     @OnlyWidget(TabWidget.CRYSTALS)
     internal fun onTabWidget(event: TabWidgetChangeEvent) {
-        crystalLoreRegex.forEachMatch(event.new, "name", "status") { (name, status) ->
+        crystalLoreRegex.forEachMatch(event.new, "name", "status") { [name, status] ->
             if (CrystalStorage.setCrystalStatusByName(name, CrystalStatus.fromString(status) ?: return@forEachMatch)) {
                 Logger.debug("Updated $name to $status based on inventory.")
             } else {

@@ -20,7 +20,7 @@ public fun JsonElement?.asString(): String? = parse(null) { it.asString }
 public fun JsonElement?.asString(default: String): String = parse(default) { it.asString }
 
 public fun <K, V> JsonElement?.asMap(mapper: (String, JsonElement) -> Pair<K, V>): Map<K, V> =
-    parse(emptyMap()) { it.asJsonObject.entrySet().associate { mapper(it.key, it.value) } }
+    parse(emptyMap()) { it.asJsonObject.entrySet().associate { (key, value) -> mapper(key, value) } }
 
 public fun <T> JsonElement?.asList(mapper: (JsonElement) -> T): List<T> = parse(emptyList()) { it.asJsonArray.map(mapper) }
 public fun JsonElement?.asStringList(): List<String> = asList { it.asString }

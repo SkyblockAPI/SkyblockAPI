@@ -77,7 +77,7 @@ public object SlayerAPI {
         } else if (type == null && level == 0) {
             val index = event.added.indexOfFirst { slayerQuestRegex.matches(it) }
             if (index != -1 && index < event.added.size - 1) {
-                slayerTypeRegex.match(event.added[index + 1], "type", "level") { (type, level) ->
+                slayerTypeRegex.match(event.added[index + 1], "type", "level") { [type, level] ->
                     SlayerAPI.type = SlayerType.fromDisplayName(type)
                     SlayerAPI.level = level.parseRomanNumeral()
                 }
@@ -86,13 +86,13 @@ public object SlayerAPI {
         // this needs to be in another if statement because both slayerTypeRegex and
         // slayerAmountRegex can be added at the same time under certain circumstances
         if (event.added.isNotEmpty()) {
-            slayerAmountRegex.anyFound(event.added, "amount", "total", "dynamic") { (amount, total, dynamic) ->
+            slayerAmountRegex.anyFound(event.added, "amount", "total", "dynamic") { [amount, total, dynamic] ->
                 val current = amount.parseFormattedInt()
                 val max = total.parseFormattedInt()
                 progress = if (dynamic == "Kills") SlayerKillProgress(current, max)
                 else SlayerXpProgress(current, max)
             }
-            slayerBossTextRegex.anyMatch(event.added, "text") { (text) ->
+            slayerBossTextRegex.anyMatch(event.added, "text") { [text] ->
                 SlayerAPI.text = text
             }
         }
@@ -129,7 +129,7 @@ public object SlayerAPI {
         val slayerInfo: SlayerInfo = if (!isSlayerLine(event.literalComponent)) {
             slayerBosses[event.attachedTo] ?: return
         } else {
-            event.attachedTo?.let { slayerBosses.computeIfAbsent(it) { SlayerInfo(it) } }
+            event.attachedTo?.let { slayerBosses.computeIfAbsent(it, ::SlayerInfo) }
         } ?: return
 
         event.cancel()

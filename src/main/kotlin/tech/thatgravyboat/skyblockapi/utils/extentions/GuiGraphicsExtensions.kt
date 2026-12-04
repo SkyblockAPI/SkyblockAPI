@@ -12,7 +12,7 @@ public inline fun GuiGraphicsExtractor.scissor(x: Int, y: Int, width: Int, heigh
 }
 
 public inline fun GuiGraphicsExtractor.scissor(x: IntRange, y: IntRange, action: () -> Unit) {
-    this.enableScissor(x.start, y.start, x.endInclusive, y.endInclusive)
+    this.enableScissor(x.first, y.first, x.last, y.last)
     action()
     this.disableScissor()
 }

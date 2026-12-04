@@ -68,7 +68,9 @@ public object HypixelSkillAPI {
             internal fun JsonObject.toSkillData() = SkillData(
                 this["name"].asString(""),
                 this["maxLevel"].asInt(0),
-                this.getAsJsonArray("levels").associate { it.asJsonObject.let { it["level"].asInt(0) to it["totalExpRequired"].asLong(0) } },
+                this.getAsJsonArray("levels").associate {
+                    it.asJsonObject.let { obj -> obj["level"].asInt(0) to obj["totalExpRequired"].asLong(0) }
+                },
             )
         }
     }

@@ -19,6 +19,7 @@ import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.LoadoutAPI.loado
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.impl.tagkey.ItemTag
 import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugString
+import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
 import tech.thatgravyboat.skyblockapi.utils.extentions.roundToNextMultipleOf
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
@@ -67,7 +68,7 @@ public object EquipmentWardrobeAPI {
         }
 
     private fun processInventory(title: String, items: List<ItemStack>) {
-        inventoryNameRegex.match(title, "currentPage") { (currentpage) ->
+        inventoryNameRegex.match(title, "currentPage") { [currentpage] ->
             currentpage.toIntOrNull()?.let { this.currentPage = it }
         }
 
@@ -115,7 +116,7 @@ public object EquipmentWardrobeAPI {
         val currentSetUUIDs =
             EquipmentSlot.entries.associateWith { equipmentSlot -> currentSet[equipmentSlot]?.getData(DataTypes.UUID) }
 
-        currentSetUUIDs.forEach { (equipmentSlot, uuid) ->
+        currentSetUUIDs.forEach { [equipmentSlot, uuid] ->
             if (uuid == storedEquipmentUUIDs[equipmentSlot]) {
                 EquipmentStorage.setEquipment(equipmentSlot, ItemStack.EMPTY)
             }
@@ -174,13 +175,14 @@ public object EquipmentWardrobeAPI {
         event.register("wardrobe equipment") {
             then("copy") {
                 callback {
-                    val currentSlot = "Current Slot: $currentSlot"
-                    val slots =
-                        slots.map { "Id: ${it.id} - Equipment: ${it.slots.map { a -> a.hoverName.stripped }} - Locked: ${it.locked}" }
+                    McClient.clipboard = buildString {
+                        appendLine("Current Slot: $currentSlot")
+                        slots.forEach { (val id, val slots, val locked) ->
+                            appendLine("Id: $id - Equipment: ${slots.map { it.cleanName }} - Locked: $locked")
+                        }
+                    }
 
                     Text.sendDebug("Copied Equipment Wardrobe Data to clipboard.")
-
-                    McClient.clipboard = "$currentSlot\n${slots.joinToString("\n")}"
                 }
             }
             then("reset") {

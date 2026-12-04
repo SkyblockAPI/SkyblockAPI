@@ -276,7 +276,7 @@ public data class CapturingComponentPart(
         }
         val result = state.result
         groupSink.group(name) {
-            result.forEachIndexed { index, (char, style) ->
+            result.forEachIndexed { index, [char, style] ->
                 if (!it.accept(index, style, char.code)) {
                     return@group false
                 }
@@ -287,7 +287,7 @@ public data class CapturingComponentPart(
     }
 }
 
-public class ForkBuilder() : StateMachineBuilder() {
+public class ForkBuilder : StateMachineBuilder() {
 
     public fun branch(builder: StateMachineBuilder.() -> Unit): Unit = add {
         StateMachineBuilder().apply(builder).toPart()

@@ -51,13 +51,13 @@ internal object MuseumStorage {
                 newCategories.getOrPut(category, ::LinkedHashMap)[sbId] = MuseumItemData(item)
             }
 
-            categories.getOrNull()?.forEach { (_, items) ->
-                items.forEach { (id, item) ->
+            categories.getOrNull()?.forEach { [_, items] ->
+                items.forEach { [id, item] ->
                     addItem(id, item.getOrNull())
                 }
             }
 
-            armorSets.getOrNull()?.forEach { (armorId, itemsOptional) ->
+            armorSets.getOrNull()?.forEach { [armorId, itemsOptional] ->
                 val items = itemsOptional.getOrNull()
 
                 if (items.isNullOrEmpty()) {

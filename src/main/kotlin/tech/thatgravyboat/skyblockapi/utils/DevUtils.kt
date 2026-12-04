@@ -28,7 +28,6 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
 import java.nio.file.Path
 import java.util.Properties
 import java.util.concurrent.CompletableFuture
-import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 import kotlin.io.path.createParentDirectories
@@ -658,7 +657,6 @@ public abstract class DevUtils {
     public abstract fun send(component: MutableComponent)
 
     @JvmName("debugMessageString")
-    @OptIn(ExperimentalContracts::class)
     public inline fun <T : DebugToggle> debugString(toggle: T, provider: () -> String) {
         contract {
             callsInPlace(provider, InvocationKind.AT_MOST_ONCE)
@@ -667,7 +665,6 @@ public abstract class DevUtils {
     }
 
     @JvmName("debugMessageComponent")
-    @OptIn(ExperimentalContracts::class)
     public inline fun <T : DebugToggle> debugComponent(toggle: T, provider: () -> Component) {
         contract {
             callsInPlace(provider, InvocationKind.AT_MOST_ONCE)
@@ -675,7 +672,6 @@ public abstract class DevUtils {
         debugMessage(toggle) { provider().copy() }
     }
 
-    @OptIn(ExperimentalContracts::class)
     public inline fun <T : DebugToggle> debugMessage(toggle: T, provider: () -> MutableComponent) {
         contract {
             callsInPlace(provider, InvocationKind.AT_MOST_ONCE)

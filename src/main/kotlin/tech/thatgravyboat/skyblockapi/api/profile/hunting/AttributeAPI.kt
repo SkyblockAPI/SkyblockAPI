@@ -191,7 +191,7 @@ public data object AttributeAPI : ItemDebugCategory {
 
         val rawLore = event.item.getRawLore()
 
-        ownedRegex.anyMatch(rawLore, "amount") { (amount) ->
+        ownedRegex.anyMatch(rawLore, "amount") { [amount] ->
             val amount = amount.toIntValue()
             attributeData.owned = amount
         }
@@ -220,7 +220,7 @@ public data object AttributeAPI : ItemDebugCategory {
 
         when (event.slot.index) {
             FUSION_RESULT_AMOUNT -> {
-                deferredFusion.output = deferredFusion.output?.let { (id, amount) -> id to max(amount, event.item.count) }
+                deferredFusion.output = deferredFusion.output?.let { [id, amount] -> id to max(amount, event.item.count) }
                 return
             }
         }
@@ -249,7 +249,7 @@ public data object AttributeAPI : ItemDebugCategory {
     @Subscription
     @OnlyOnSkyBlock
     internal fun syphoned(event: ChatReceivedEvent.Pre) {
-        syphonedRegex.match(event.text, "amount", "name") { (amount, name) ->
+        syphonedRegex.match(event.text, "amount", "name") { [amount, name] ->
             val id = SkyBlockId.fromName(name) ?: return@match
             val amount = amount.toIntValue()
             addSyphonedAttributeAmount(id, amount)
@@ -264,41 +264,41 @@ public data object AttributeAPI : ItemDebugCategory {
     @OnlyOnSkyBlock
     internal fun chatShardGain(event: ChatReceivedEvent.Pre) {
         matchWhen(event.text) {
-            case(foundShardRegex, "amount", "name") { (amount, name) ->
+            case(foundShardRegex, "amount", "name") { [amount, name] ->
                 val actualAmount = if (amount.startsWith("a")) 1 else amount.filter { it.isDigit() }.toIntValue()
                 addOwnedAttributeAmountFromName(name, actualAmount)
             }
-            case(saltSingularRegex, "name") { (name) ->
+            case(saltSingularRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
-            case(saltMultipleRegex, "name", "amount") { (name, amount) ->
+            case(saltMultipleRegex, "name", "amount") { [name, amount] ->
                 addOwnedAttributeAmountFromName(name, amount)
             }
-            case(sentToHuntingBoxRegex, "amount", "shard") { (amount, shard) ->
+            case(sentToHuntingBoxRegex, "amount", "shard") { [amount, shard] ->
                 val actualAmount = if (amount.startsWith("a")) 1 else amount.filter { it.isDigit() }.toIntValue()
                 addOwnedAttributeAmountFromName(shard, actualAmount)
             }
-            case(sentToHuntingBoxRegex, "amount", "shard") { (amount, shard) ->
+            case(sentToHuntingBoxRegex, "amount", "shard") { [amount, shard] ->
                 val actualAmount = if (amount.startsWith("a")) 1 else amount.filter { it.isDigit() }.toIntValue()
                 addOwnedAttributeAmountFromName(shard, actualAmount)
             }
-            case(fishingRegex, "name") { (name) ->
+            case(fishingRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
-            case(fishingMultipleRegex, "name", "amount") { (name, amount) ->
+            case(fishingMultipleRegex, "name", "amount") { [name, amount] ->
                 addOwnedAttributeAmountFromName(name, amount)
             }
-            case(capturedRegex, "amount", "name") { (name, amount) ->
+            case(capturedRegex, "amount", "name") { [name, amount] ->
                 val actualAmount = if (amount.startsWith("a")) 1 else amount.filter { it.isDigit() }.toIntValue()
                 addOwnedAttributeAmountFromName(name, actualAmount)
             }
-            case(floorDropRegex, "name") { (name) ->
+            case(floorDropRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
-            case(givenRegex, "name") { (name) ->
+            case(givenRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
-            case(bossRegex, "name") { (name) ->
+            case(bossRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
         }
@@ -412,8 +412,8 @@ public data object AttributeAPI : ItemDebugCategory {
             "reset id"(
                 StringArgumentType.string().mapped { id ->
                     if (!RepoAPI.isInitialized()) return@mapped null
-                    RepoAPI.attributes().attributes().values.find {
-                        listOf(it.id, it.shardId, it.attributeId).any { it.equals(id, true) }
+                    RepoAPI.attributes().attributes().values.find { attribute ->
+                        listOf(attribute.id, attribute.shardId, attribute.attributeId).any { it.equals(id, true) }
                     }
                 },
                 SuggestionProvider<FabricClientCommandSource> { _, builder ->
@@ -474,7 +474,7 @@ public data object AttributeAPI : ItemDebugCategory {
             key to element.asInt(0)
         } ?: emptyMap()
 
-        stacks.forEach { (key, amount) ->
+        stacks.forEach { [key, amount] ->
             val id = SkyBlockId.attribute(SkyBlockAttributesRepo.get(key)?.attributeId() ?: return@forEach)
             used.add(id)
             val data = getData(id)
@@ -543,11 +543,11 @@ private data class DeferredFusion(
     }
 
     fun submit() {
-        first?.let { (id, amount) -> AttributeAPI.removeOwnedAttributeAmount(id, amount) }
-        second?.let { (id, amount) -> AttributeAPI.removeOwnedAttributeAmount(id, amount) }
-        output?.let { (id, amount) -> AttributeAPI.addOwnedAttributeAmount(id, amount) }
+        first?.let { [id, amount] -> AttributeAPI.removeOwnedAttributeAmount(id, amount) }
+        second?.let { [id, amount] -> AttributeAPI.removeOwnedAttributeAmount(id, amount) }
+        output?.let { [id, amount] -> AttributeAPI.addOwnedAttributeAmount(id, amount) }
         if (doubleOutput) {
-            output?.let { (id, amount) -> AttributeAPI.addOwnedAttributeAmount(id, amount) }
+            output?.let { [id, amount] -> AttributeAPI.addOwnedAttributeAmount(id, amount) }
         }
     }
 }

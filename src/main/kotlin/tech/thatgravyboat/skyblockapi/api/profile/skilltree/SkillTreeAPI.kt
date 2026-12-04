@@ -86,12 +86,12 @@ public abstract class SkillTreeAPI<
 
         var maxTokens = 0
         checkItem(MAIN_SLOT) {
-            tokensRegex.anyMatch(getRawLore(), "tokens") { (tokens) ->
+            tokensRegex.anyMatch(getRawLore(), "tokens") { [tokens] ->
                 maxTokens += tokens.toIntValue()
             }
         }
         checkItem(RESET_SLOT) {
-            spentTokensRegex.anyMatch(getRawLore(), "tokens") { (tokens) ->
+            spentTokensRegex.anyMatch(getRawLore(), "tokens") { [tokens] ->
                 val spentTokens = tokens.toIntValue()
                 storage.spentTokens = spentTokens
                 maxTokens += spentTokens
@@ -134,7 +134,7 @@ public abstract class SkillTreeAPI<
 
     context(event: InventoryChangeEvent)
     protected open fun onPresetsInventory() {
-        val (id, loadoutName) = getLoadoutIdAndName(event, this.fork("Presets Region")) ?: return
+        val [id, loadoutName] = getLoadoutIdAndName(event, this.fork("Presets Region")) ?: return
         storage.updateLoadout(id, loadoutName)
     }
 

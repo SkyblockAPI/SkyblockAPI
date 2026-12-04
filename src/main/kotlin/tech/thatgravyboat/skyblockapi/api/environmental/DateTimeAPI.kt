@@ -42,11 +42,11 @@ public object DateTimeAPI {
 
     @Subscription
     private fun onScoreboardChange(event: ScoreboardUpdateEvent) {
-        dateRegex.anyMatch(event.added, "season", "day") { (season, day) ->
+        dateRegex.anyMatch(event.added, "season", "day") { [season, day] ->
             this.season = SkyBlockSeason.parse(season)
             this.day = day.toIntValue()
         }
-        timeRegex.anyMatch(event.added, "hour", "minute", "period") { (hour, minute, period) ->
+        timeRegex.anyMatch(event.added, "hour", "minute", "period") { [hour, minute, period] ->
             this.hour = hour.toIntValue()
             this.hour = when (this.hour) {
                 12 -> if (period == "am") 0 else 12

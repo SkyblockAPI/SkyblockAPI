@@ -112,15 +112,15 @@ public object CurrencyAPI {
     internal fun onTabListWidgetChange(event: TabWidgetChangeEvent) {
         when (event.widget) {
             TabWidget.PROFILE -> {
-                bankSingleRegex.anyMatch(event.new, "bank") { (bank) ->
+                bankSingleRegex.anyMatch(event.new, "bank") { [bank] ->
                     this.coopBank = post(bank, this.coopBank, CurrencyEvent::CoopBank)
                     this.personalBank = post(0, this.personalBank, CurrencyEvent::Bank)
                 }
-                bankCoopRegex.anyMatch(event.new, "coop", "personal") { (coop, personal) ->
+                bankCoopRegex.anyMatch(event.new, "coop", "personal") { [coop, personal] ->
                     this.coopBank = post(coop, this.coopBank, CurrencyEvent::CoopBank)
                     this.personalBank = post(personal, this.personalBank, CurrencyEvent::Bank)
                 }
-                soulflowRegex.anyMatch(event.new, "soulflow") { (soulflow) ->
+                soulflowRegex.anyMatch(event.new, "soulflow") { [soulflow] ->
                     this.soulflow = soulflow.parseFormattedLong()
                 }
             }
@@ -149,7 +149,7 @@ public object CurrencyAPI {
                 sowdustRegex.findCurrencyChecked(event.added, "sowdust", ::sowdust, CurrencyEvent::SowDust)
                 kernelsRegex.findCurrencyChecked(event.added, "kernels", ::kernels, CurrencyEvent::Kernels)
             }
-            purseRegex.anyFound(event.added, "type", "purse") { (type, purse) ->
+            purseRegex.anyFound(event.added, "type", "purse") { [type, purse] ->
                 this.purseType = PurseType.fromName(type)
                 this.purse = post(purse.parseFormattedDouble(), this.purse, CurrencyEvent::Purse)
             }
@@ -176,7 +176,7 @@ public object CurrencyAPI {
         group: String,
         property: KMutableProperty0<Long>,
         crossinline event: (Long, Long) -> CurrencyUpdateEvent<Long>,
-    ) = anyFound(added, group) { (newValue) -> property.set(post(newValue, property(), event)) }
+    ) = anyFound(added, group) { [newValue] -> property.set(post(newValue, property(), event)) }
 
     private val multipliers = mapOf(
         'k' to 1_000.0,
@@ -189,7 +189,7 @@ public object CurrencyAPI {
         group: String,
         property: KMutableProperty0<Long>,
         crossinline event: (Long, Long) -> CurrencyUpdateEvent<Long>,
-    ) = anyFound(added, group) { (newValueString) ->
+    ) = anyFound(added, group) { [newValueString] ->
         val current = property()
         val parsed = newValueString.parseFormattedLong()
 

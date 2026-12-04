@@ -175,7 +175,7 @@ public object LocationAPI {
     @Subscription
     @OnlyOnSkyBlock
     internal fun onScoreboardChange(event: ScoreboardUpdateEvent) {
-        locationRegex.anyMatch(event.added, "location") { (location) ->
+        locationRegex.anyMatch(event.added, "location") { [location] ->
             val overridden = fixSkyblockArea(location)
             if (overridden != null) {
                 this.area = overridden
@@ -192,7 +192,7 @@ public object LocationAPI {
             }
         }
 
-        guestRegex.anyMatch(event.added, "guests") { (current) ->
+        guestRegex.anyMatch(event.added, "guests") { [current] ->
             playerCount = current.toIntOrNull() ?: 0
         }
     }
@@ -258,7 +258,7 @@ public object LocationAPI {
                     Text.sendDebug("No missing areas.")
                     return@thenCallback
                 }
-                McClient.clipboard = unknownAreas.entries.joinToString("\n") { (island, list) ->
+                McClient.clipboard = unknownAreas.entries.joinToString("\n") { [island, list] ->
                     " - $island: ${list.joinToString(prefix = "[", postfix = "]")}"
                 }
                 val size = unknownAreas.size

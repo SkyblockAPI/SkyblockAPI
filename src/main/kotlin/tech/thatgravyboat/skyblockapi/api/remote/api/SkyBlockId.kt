@@ -219,7 +219,7 @@ private fun ItemStack.getSbId(context: ResolutionContext): SkyBlockId? {
         "ATTRIBUTE_SHARD" -> {
             val attributes = DataTypes.ATTRIBUTES()
             addStringDebug(DefaultIdResolver) { "Trying attributes $attributes" }
-            attributes?.entries?.firstOrNull()?.let { (key, _) -> SkyBlockAttributesRepo.get(key)?.attributeId }
+            attributes?.entries?.firstOrNull()?.let { [key, _] -> SkyBlockAttributesRepo.get(key)?.attributeId }
                 .let { it ?: UNKNOWN }.let(SkyBlockId::attribute)
         }
 
@@ -293,7 +293,7 @@ private fun ItemStack.getSbId(context: ResolutionContext): SkyBlockId? {
         }
 
         else if (id == "PET" || id == "RUNE" || id == "UNIQUE_RUNE" || (this.`is`(Items.PLAYER_HEAD) && neuIdRegex.matches(id))) -> {
-            DataTypes.USED_RUNE() ?: DataTypes.PET_DATA()?.let { (id, _, _, rarity) ->
+            DataTypes.USED_RUNE() ?: DataTypes.PET_DATA()?.let { (val id, val rarity) ->
                 SkyBlockId.pet(id, rarity)
             } ?: SkyBlockId.pet(UNKNOWN)
         }

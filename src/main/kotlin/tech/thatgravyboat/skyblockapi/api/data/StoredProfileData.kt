@@ -61,8 +61,8 @@ internal class StoredProfileData<T : Any>(
             return StoredProfileData(version, data, file, differentAlphaData, codec)
         }
 
-        private val _allProfileData = mutableListOf<StoredProfileData<*>>()
-        internal val allProfileData: List<StoredProfileData<*>> get() = _allProfileData
+        internal val allProfileData: List<StoredProfileData<*>>
+            field = mutableListOf<StoredProfileData<*>>()
     }
 
     private val storedData = StoredData(
@@ -81,7 +81,7 @@ internal class StoredProfileData<T : Any>(
     }
 
     init {
-        _allProfileData.add(this)
+        allProfileData.add(this)
     }
 
     fun get(): T? {

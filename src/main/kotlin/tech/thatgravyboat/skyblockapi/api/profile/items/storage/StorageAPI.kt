@@ -48,13 +48,13 @@ public object StorageAPI {
     @Subscription
     internal fun onInventoryLoad(event: ContainerInitializedEvent) {
         val size = McScreen.asMenu?.menu?.slots?.size?.let { it - 36 } ?: return
-        enderchestRegex.match(event.title, "page") { (page) ->
+        enderchestRegex.match(event.title, "page") { [page] ->
             val pageId = page.toIntValue().takeIf { it > 0 } ?: return@match
             val items = event.itemStacks.take(size).drop(9)
             PlayerStorageStorage.setEnderchest(PlayerStorageInstance(pageId - 1, items.toMutableList()))
         }
 
-        backpackRegex.match(event.title, "page") { (page) ->
+        backpackRegex.match(event.title, "page") { [page] ->
             val pageId = page.toIntValue().takeIf { it > 0 } ?: return@match
             val items = event.itemStacks.take(size).drop(9)
             PlayerStorageStorage.setBackpack(PlayerStorageInstance(pageId - 1, items.toMutableList()))
@@ -74,14 +74,14 @@ public object StorageAPI {
         if (event.isInTopRow) return
         val index = event.slot.index
 
-        enderchestRegex.match(event.title, "page") { (page) ->
+        enderchestRegex.match(event.title, "page") { [page] ->
             val pageId = page.toIntValue().takeIf { it > 0 } ?: return@match
             val instance = PlayerStorageStorage.enderchests.find { it.index == pageId - 1 } ?: return@match
             instance.items.setAt(index - 9, event.item)
             PlayerStorageStorage.setEnderchest(instance)
         }
 
-        backpackRegex.match(event.title, "page") { (page) ->
+        backpackRegex.match(event.title, "page") { [page] ->
             val pageId = page.toIntValue().takeIf { it > 0 } ?: return@match
             val instance = PlayerStorageStorage.backpacks.find { it.index == pageId - 1 } ?: return@match
             instance.items.setAt(index - 9, event.item)
@@ -122,7 +122,7 @@ public object StorageAPI {
     @OnlyOnSkyBlock
     private fun SkyBlockPvOpenedEvent.parseBackPacks() {
         val rawBackPackData = member.getPath("inventory.backpack_contents") as? JsonObject ?: return
-        rawBackPackData.entrySet().forEach { (index, json) ->
+        rawBackPackData.entrySet().forEach { [index, json] ->
             val index = index.toIntValue()
             val lastUpdate = backpacks.find { it.index == index }?.lastUpdated
             val isInvalid = lastUpdate?.since()?.let { it < PvLoadingHelper.timeToLive } == true

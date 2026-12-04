@@ -117,7 +117,7 @@ internal data object RepoQueryCommands {
     context(event: RegisterSkyblockApiCommandsEvent)
     private fun registerCommands() {
         event.register("dev give query") {
-            schemas.forEach { (name, schema) ->
+            schemas.forEach { [name, schema] ->
                 createCommand(name, schema)
             }
         }
@@ -127,7 +127,7 @@ internal data object RepoQueryCommands {
     fun <Query> createCommand(name: String, schema: Schema<Query>) {
         event.register("dev give item query " + name.lowercase().replace(Regex("\\s+"), "_")) {
             createUntyped(
-                schema.values.filterIsInstance<SchemaField<Query, *>>().filterNot(SchemaField<*, *>::optional).sortedBy { (key) -> key }.iterator(),
+                schema.values.filterIsInstance<SchemaField<Query, *>>().filterNot(SchemaField<*, *>::optional).sortedBy { (name) -> name }.iterator(),
             ) {
                 thenCallback("query", SchemaArgument(schema.values.filterNot { it is SchemaField && !it.optional })) {
                     val query = schema.creator.factory()
