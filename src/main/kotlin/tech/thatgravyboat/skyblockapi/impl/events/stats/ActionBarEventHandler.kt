@@ -230,7 +230,7 @@ public object ActionBarEventHandler {
                     }
                     output
                 }
-                .filter { !StringUtil.stripColor(it).isBlank() }
+                .filter { StringUtil.stripColor(it).isNotBlank() }
                 .joinToString("     ") { it.trimIgnoreColor() },
         )
     }

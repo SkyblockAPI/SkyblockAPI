@@ -71,7 +71,7 @@ public object CommunityCenterAPI {
 
     private fun handleSkyBlockMenu(event: ContainerInitializedEvent) {
         val cookieLore = event.itemStacks.find { it.cleanName == "Booster Cookie" }?.getRawLore() ?: return
-        bitsAvailableRegex.anyMatch(cookieLore, "bits") { (bits) ->
+        bitsAvailableRegex.anyMatch(cookieLore, "bits") { [bits] ->
             bitsAvailable = bits.parseFormattedLong()
         }
     }
@@ -81,13 +81,13 @@ public object CommunityCenterAPI {
         val bitsLore = event.itemStacks.find { it.cleanName == "Bits" }?.getRawLore()
 
         if (fameRankLore != null) {
-            fameRankRegex.anyMatch(fameRankLore, "rank") { (rank) ->
+            fameRankRegex.anyMatch(fameRankLore, "rank") { [rank] ->
                 fameRank = FameRanks.getByName(rank)
             }
         }
 
         if (bitsLore != null) {
-            bitsAvailableRegex.anyMatch(bitsLore, "bits") { (bits) ->
+            bitsAvailableRegex.anyMatch(bitsLore, "bits") { [bits] ->
                 bitsAvailable = bits.parseFormattedLong()
             }
         }

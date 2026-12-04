@@ -1,7 +1,6 @@
 package tech.thatgravyboat.skyblockapi.impl.debug
 
 import com.google.gson.JsonParser
-import com.mojang.serialization.Codec
 import me.owdding.dfu.item.LegacyTextFixer
 import me.owdding.ktmodules.Module
 import net.minecraft.client.gui.components.toasts.SystemToast
@@ -81,13 +80,13 @@ public object DebugChat {
         while (messages.size > maxMessages) messages.removeFirst()
     }
 
-    @Subscription(receiveCancelled = true)
+    @Subscription
     internal fun onMessageCancelled(event: ChatReceivedEvent.Cancelled) {
         val entry = getStored(event) ?: return
         entry.cancelled = true
     }
 
-    @Subscription(receiveCancelled = true)
+    @Subscription
     internal fun onMessagePost(event: ChatReceivedEvent.Post) {
         val entry = getStored(event) ?: return
         if (entry.original != event.component) {
@@ -101,15 +100,14 @@ public object DebugChat {
             val screen = DebugScreen(
                 "Messages",
                 messages,
-                asSearch = { it.original.stripped + (it.modified?.stripped ?: "") },
-                display = { chat ->
-                    val original = chat.original
-                    val current = chat.modified ?: chat.original
+                asSearch = { (val original, val modified) -> original.stripped + (modified?.stripped ?: "") },
+                display = { (val original, val modified, val cancelled) ->
+                    val current = modified ?: original
 
                     Text.join(
-                        if (chat.cancelled) Text.of("❌", TextColor.RED) else null,
-                        if (chat.modified != null) Text.of("✎", TextColor.YELLOW) else null,
-                        if (chat.modified != null) Text.join(original, Text.of("->", TextColor.GRAY), current, separator = CommonText.SPACE) else current,
+                        if (cancelled) Text.of("❌", TextColor.RED) else null,
+                        if (modified != null) Text.of("✎", TextColor.YELLOW) else null,
+                        if (modified != null) Text.join(original, Text.of("->", TextColor.GRAY), current, separator = CommonText.SPACE) else current,
                         separator = CommonText.SPACE,
                     )
                 },
@@ -121,9 +119,9 @@ public object DebugChat {
                         "Ctrl-Click to copy the Legacy Codes String",
                     )
                 },
-                onClicked = { chat ->
-                    val message = chat.modified ?: chat.original
-                    val (content, title) = when {
+                onClicked = { (val original, val modified) ->
+                    val message = modified ?: original
+                    val [content, title] = when {
                         McScreen.isAltDown -> message.toJson(ComponentSerialization.CODEC).toPrettyString() to "Component"
                         McScreen.isShiftDown -> message.splitLines()
                             .joinToString { it.toJson(ComponentSerialization.CODEC).toPrettyString() } to "Component Lines"

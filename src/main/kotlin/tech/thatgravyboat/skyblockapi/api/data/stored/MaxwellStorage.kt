@@ -175,7 +175,7 @@ internal object MaxwellStorage {
             val it = accessories.iterator()
             val toAdd = mutableMapOf<String, ItemStack>()
             while (it.hasNext()) {
-                val (storedFamilyName, item) = it.next()
+                val [storedFamilyName, item] = it.next()
                 val id = item.getSkyBlockId() ?: continue
                 val family = RepoAccessoryData.getFamilyFromItemId(id) ?: continue
                 if (family.name == storedFamilyName) continue
@@ -183,7 +183,7 @@ internal object MaxwellStorage {
                 toAdd[family.name] = item
             }
             if (toAdd.isEmpty()) return
-            toAdd.forEach { (familyName, itemStack) -> accessories[familyName] = itemStack }
+            toAdd.forEach { [familyName, itemStack] -> accessories[familyName] = itemStack }
         }
     }
 

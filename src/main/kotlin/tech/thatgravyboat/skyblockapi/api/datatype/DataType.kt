@@ -8,8 +8,6 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.unsafeTag
 import kotlin.reflect.KType
 import kotlin.reflect.typeOf
 
-//? if < 26.2
-//import tech.thatgravyboat.skyblockapi.RemoveNextVersion
 
 public class DataType<T> private constructor(
     public val id: String,

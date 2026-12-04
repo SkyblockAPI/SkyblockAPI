@@ -32,9 +32,9 @@ public object FarmhouseAPI {
     @Subscription
     @OnlyIn(SkyBlockIsland.HUB, SkyBlockIsland.GARDEN)
     internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        goldMedalsRegex.anyMatch(event.added, "gold") { (gold) -> goldMedals = gold.toIntValue() }
-        silverMedalsRegex.anyMatch(event.added, "silver") { (silver) -> silverMedals = silver.toIntValue() }
-        bronzeMedalsRegex.anyMatch(event.added, "bronze") { (bronze) -> bronzeMedals = bronze.toIntValue() }
+        goldMedalsRegex.anyMatch(event.added, "gold") { [gold] -> goldMedals = gold.toIntValue() }
+        silverMedalsRegex.anyMatch(event.added, "silver") { [silver] -> silverMedals = silver.toIntValue() }
+        bronzeMedalsRegex.anyMatch(event.added, "bronze") { [bronze] -> bronzeMedals = bronze.toIntValue() }
     }
 
     private fun reset() {

@@ -126,7 +126,7 @@ internal object DebugInventory {
         DATA_TYPES(
             InputConstants.KEY_C,
             {
-                it.item.getDataTypes().entries.joinToString("\n") { (k, v) -> "${k.id}: ${v.toString()}" }
+                it.item.getDataTypes().entries.joinToString("\n") { [dataType, value] -> "${dataType.id}: ${value.toString()}" }
             },
         ),
         ITEM_VALUE(

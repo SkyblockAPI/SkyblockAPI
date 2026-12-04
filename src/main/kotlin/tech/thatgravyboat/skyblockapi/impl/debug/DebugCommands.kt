@@ -193,7 +193,7 @@ public object DebugCommands {
                 val connection = McClient.connection ?: return@thenCallback
                 val biomes = connection.registryAccess().lookupOrThrow(Registries.BIOME).entrySet()
 
-                biomes.forEach { (key, biome) ->
+                biomes.forEach { [key, biome] ->
                     val location = key.identifier
                     val path = outputs.resolve(location.namespace)
                         .resolve("worldgen")

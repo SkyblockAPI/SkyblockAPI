@@ -132,7 +132,7 @@ public object GuildAPI {
         }
 
         val current = mutableSetOf<String>()
-        guildMemberRegex.findAll(text, "name") { (name) ->
+        guildMemberRegex.findAll(text, "name") { [name] ->
             current.add(name)
         }
         if (current.isEmpty()) return
@@ -153,7 +153,7 @@ public object GuildAPI {
     private fun onChat(event: ChatReceivedEvent.Pre) {
         val text = event.text
 
-        guildNameRegex.match(text, "name") { (name) ->
+        guildNameRegex.match(text, "name") { [name] ->
             GuildStorage.setGuildName(name)
             debugMessage { "Guild name: '$name', starting guild list message" }
             // the guild name is always the first message in the `/guild list` message
@@ -169,19 +169,19 @@ public object GuildAPI {
             return
         }
 
-        guildMessageRegex.findOrNull(event.component, "name") { (name) ->
+        guildMessageRegex.findOrNull(event.component, "name") { [name] ->
             val username = name.stripped
             val uuid = CommonRegexes.getUuidFromViewProfile(name) ?: return@findOrNull
-            val (_, updated) = GuildStorage.ensureMemberAdded(username, uuid)
+            val [_, updated] = GuildStorage.ensureMemberAdded(username, uuid)
             if (updated) debugMessage { "Added/Updated member: $name [uuid: $uuid]" }
             else debugMessage { "Member already exists: $name [uuid: $uuid]" }
             PlayerCacheStorage.updatePlayer(uuid, username)
         } ?: return
 
         findWhen(text) {
-            case(guildOnlineJoinLeaveRegex, "name", "action") { (name, action) ->
+            case(guildOnlineJoinLeaveRegex, "name", "action") { [name, action] ->
                 val uuid = PlayerCacheStorage.getPlayerUUID(name)
-                val (member, updated) = GuildStorage.ensureMemberAdded(name, uuid)
+                val [member, updated] = GuildStorage.ensureMemberAdded(name, uuid)
                 if (updated) debugMessage { "Added member: $name [uuid: ${member.uuid}]" }
                 else debugMessage { "Member already exists: $name [uuid: ${member.uuid}]" }
 
@@ -191,20 +191,20 @@ public object GuildAPI {
 
                 debugMessage { "Online status update: $name ($action)" }
             }
-            case(otherGuildJoinRegex, "name") { (name) ->
+            case(otherGuildJoinRegex, "name") { [name] ->
                 val uuid = PlayerCacheStorage.getPlayerUUID(name)
                 GuildStorage.ensureMemberAdded(name, uuid)
                 debugMessage { "Added member: $name [uuid: $uuid]" }
             }
-            case(otherGuildLeaveRegex, "name") { (name) ->
+            case(otherGuildLeaveRegex, "name") { [name] ->
                 val uuid = PlayerCacheStorage.getPlayerUUID(name)
                 val member = GuildStorage.remove(name, uuid)
                 if (member != null) debugMessage { "Removed member: $name [uuid: $uuid]" }
                 else debugMessage { "Member already removed: $name [uuid: $uuid]" }
             }
-            case(promotedOrDemotedRegex, "name") { (name) ->
+            case(promotedOrDemotedRegex, "name") { [name] ->
                 val uuid = PlayerCacheStorage.getPlayerUUID(name)
-                val (member, updated) = GuildStorage.ensureMemberAdded(name, uuid)
+                val [member, updated] = GuildStorage.ensureMemberAdded(name, uuid)
                 if (updated) debugMessage { "Added member: $name [uuid: ${member.uuid}]" }
                 else debugMessage { "Member already added: $name [uuid: $uuid]" }
             }

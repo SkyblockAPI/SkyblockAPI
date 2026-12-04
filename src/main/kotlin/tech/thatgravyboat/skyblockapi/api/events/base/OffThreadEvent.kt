@@ -6,4 +6,4 @@ package tech.thatgravyboat.skyblockapi.api.events.base
  */
 @Retention(AnnotationRetention.SOURCE)
 @Target(AnnotationTarget.CLASS)
-public annotation class OffThreadEvent()
+public annotation class OffThreadEvent

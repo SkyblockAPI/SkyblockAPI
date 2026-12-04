@@ -85,7 +85,7 @@ public open class BoolDataTypeCalculator(private val dataType: DataType<Boolean>
 }
 
 internal open class BoolDataTypeItemListCalculator(private val dataType: DataType<Boolean>, private val itemIds: List<String>) : MultiEntryCalculator {
-    override fun getEntries(id: String, stack: ItemStack, ): List<CalculationEntry>? {
+    override fun getEntries(id: String, stack: ItemStack): List<CalculationEntry>? {
         val value = stack.getData(dataType) ?: return null
         return if (value) itemIds.map { ItemEntry(it) } else null
     }

@@ -82,8 +82,8 @@ public object EquipmentAPI {
 
     @Subscription
     internal fun onChat(event: ChatReceivedEvent.Pre) {
-        val (item, slot) = lastClickedEquipment ?: return
-        chatEquipRegex.find(event.text, "item") { (itemName) ->
+        val [item, slot] = lastClickedEquipment ?: return
+        chatEquipRegex.find(event.text, "item") { [itemName] ->
             if (item.cleanName != itemName) return@find
 
             EquipmentStorage.setEquipment(slot, item)

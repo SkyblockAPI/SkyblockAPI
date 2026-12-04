@@ -34,7 +34,7 @@ internal object PlayerCacheStorage {
 
     private fun cleanupAndSave() {
         val current = System.currentTimeMillis()
-        players.entries.removeIf { (_, cachedPlayer) ->
+        players.entries.removeIf { [_, cachedPlayer] ->
             current - cachedPlayer.time > MAX_REMOVE_TIME
         }
         save()
@@ -47,7 +47,7 @@ internal object PlayerCacheStorage {
             updatePlayer(currentServerUuid, name)
             return currentServerUuid
         }
-        return players.entries.find { (_, cachedPlayer) -> cachedPlayer.name == name }?.key
+        return players.entries.find { [_, cachedPlayer] -> cachedPlayer.name == name }?.key
     }
 
     fun getPlayerName(uuid: UUID): String? {

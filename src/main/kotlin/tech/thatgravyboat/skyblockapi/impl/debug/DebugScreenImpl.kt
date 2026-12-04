@@ -90,7 +90,7 @@ internal class DebugScreenImpl<T>(
         val maxEntriesForScreen = visibleEntries + 10
 
         for (index in scroll until min(scroll + maxEntriesForScreen, messages.size)) {
-            val (timestamp, message) = messages[index]
+            val [timestamp, message] = messages[index]
             val y = 20 + (index - scroll) * 10
             val hovered = mouseY in y until y + 10
 
@@ -112,7 +112,7 @@ internal class DebugScreenImpl<T>(
         if (event.y > 20 && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             val index = (event.y.toInt() - 20) / 10 + scroll
             if (index in filteredMessages.indices) {
-                val (_, message) = filteredMessages[index]
+                val [_, message] = filteredMessages[index]
                 this.onClicked.invoke(message)
                 return true
             }

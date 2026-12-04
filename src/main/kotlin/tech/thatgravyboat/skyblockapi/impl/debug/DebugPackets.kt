@@ -47,11 +47,11 @@ public object DebugPackets {
 
                 // TODO: maybe make this part async?
                 if (!logPackets && packets.isNotEmpty()) {
-                    entries = packets.map { (packet, cancelled, time) ->
+                    entries = packets.map { (packet, cancelled, instant) ->
                         runCatching {
-                            time to PacketEntry(packet.type(), Either.left(packet.toJson()), cancelled)
+                            instant to PacketEntry(packet.type(), Either.left(packet.toJson()), cancelled)
                         }.getOrElse { error ->
-                            time to PacketEntry(packet.type(), Either.right(error), cancelled)
+                            instant to PacketEntry(packet.type(), Either.right(error), cancelled)
                         }
                     }
                     packets.clear()
@@ -105,11 +105,12 @@ public object DebugPackets {
 
     private fun export(messages: List<Pair<Instant, PacketEntry>>) {
         val header = "timestamp,direction,type,cancelled,packet"
-        val content = messages.mapNotNull { (timestamp, entry) ->
+        val content = messages.mapNotNull { [timestamp, entry] ->
             val packet = entry.content.left().getOrNull()?.toString() ?: return@mapNotNull null
             val direction = when (entry.type.flow()) {
                 PacketFlow.CLIENTBOUND -> "S->C"
                 PacketFlow.SERVERBOUND -> "C->S"
+                else -> "???"
             }
             val type = entry.type.id().toShortLanguageKey()
             val cancelled = if (entry.cancelled) "Y" else "N"
@@ -128,25 +129,27 @@ public object DebugPackets {
                     .build()
             ),
             timeFormat = "HH:mm:ss.SSS",
-            asSearch = { "${it.type.id().toShortLanguageKey()} ${it.content.map(Any::toString, Any::toString)}" },
-            display = { packet ->
+            asSearch = { (val type, val content) ->
+                "${type.id().toShortLanguageKey()} ${content.map(Any::toString, Any::toString)}"
+            },
+            display = { (val type, val content, val cancelled) ->
                 Text.join(
-                    when (packet.type.flow()) {
+                    when (type.flow()!!) {
                         PacketFlow.CLIENTBOUND -> Text.of("S -> C", TextColor.BLUE)
                         PacketFlow.SERVERBOUND -> Text.of("C -> S", TextColor.LIGHT_PURPLE)
                     },
-                    if (packet.cancelled) Text.of("❌", TextColor.RED) else null,
-                    Text.of(packet.type.id().toShortLanguageKey(), TextColor.YELLOW),
-                    packet.content.map({ it.toComponent(1, false) }, { Text.of("<error serializing>(${it})", TextColor.RED) }),
+                    if (cancelled) Text.of("❌", TextColor.RED) else null,
+                    Text.of(type.id().toShortLanguageKey(), TextColor.YELLOW),
+                    content.map({ it.toComponent(1, false) }, { Text.of("<error serializing>(${it})", TextColor.RED) }),
                     separator = CommonText.SPACE,
                 )
             },
-            tooltip = { packet ->
-                packet.content.map(
+            tooltip = { (val content, val cancelled) ->
+                content.map(
                     {
                         Text.join(
                             it.toComponent(4, true),
-                            if (packet.cancelled) Text.of("This packet was cancelled!", TextColor.RED) else null,
+                            if (cancelled) Text.of("This packet was cancelled!", TextColor.RED) else null,
                             Text.of("Click to copy to clipboard", TextColor.GRAY),
                             separator = Text.of("\n\n"),
                         )

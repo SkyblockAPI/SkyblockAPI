@@ -44,7 +44,7 @@ internal interface EntityAttachmentAccessor {
 public fun Entity.getMobLevel(): Int? {
     return this.getAttachedLines().mapNotNull {
         it.string.replace(SkyBlockEntity.mobLevelRegex, "$1").takeIf(String::isNotBlank)
-    }.map { it.filter { it.isDigit() } }.map { it.toInt() }.firstOrNull()
+    }.map { it.filter { char -> char.isDigit() } }.map { it.toInt() }.firstOrNull()
 }
 public fun Entity.getAttachedEntities(): List<Entity> = this.asAccessor().`skyblockapi$getAttachments`().mapNotNull { it.get() }
 public fun Entity.getAttachedTo(): Entity? = this.asAccessor().`skyblockapi$getAttachedTo`()

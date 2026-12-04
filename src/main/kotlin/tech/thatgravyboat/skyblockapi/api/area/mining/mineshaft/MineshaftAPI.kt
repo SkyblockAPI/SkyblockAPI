@@ -99,14 +99,14 @@ public object MineshaftAPI {
     internal fun onWidgetUpdate(event: TabWidgetChangeEvent) {
         when (event.widget) {
             AREA -> {
-                scrapRegex.anyFound(event.new, "scrap") { (scrap) ->
+                scrapRegex.anyFound(event.new, "scrap") { [scrap] ->
                     MineshaftAPI.scrap = scrap.toIntValue()
                 }
             }
 
             FROZEN_CORPSES -> {
                 val foundCorpses = buildList {
-                    corpseRegex.findAll(event.new, "corpse", "state") { (corpse, state) ->
+                    corpseRegex.findAll(event.new, "corpse", "state") { [corpse, state] ->
                         val type = CorpseType.byName(corpse) ?: return@findAll
                         val looted = state == "LOOTED"
                         add(Corpse(type, looted))
@@ -128,7 +128,7 @@ public object MineshaftAPI {
     @Subscription
     @OnlyIn(MINESHAFT)
     internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        mineshaftTypeRegex.anyFound(event.added, "type", "variant") { (type, variant) ->
+        mineshaftTypeRegex.anyFound(event.added, "type", "variant") { [type, variant] ->
             this.mineshaftType = MineshaftType.fromId(type)
             this.mineshaftVariant = MineshaftVariant.fromId(variant).takeUnless { _ -> this.mineshaftType == MineshaftType.LITTLE }
             MineshaftEnteredEvent(mineshaftType, mineshaftVariant).post()
@@ -148,7 +148,7 @@ public object MineshaftAPI {
     internal fun onCorpseChat(event: ChatReceivedEvent.Pre) {
         when {
             corpseStartRegex.match(event.text) -> {
-                corpseStartRegex.match(event.text, "type") { (type) ->
+                corpseStartRegex.match(event.text, "type") { [type] ->
                     inCorpseLoot = true
                     corpseLoot.clear()
                     corpseType = CorpseType.byName(type)
@@ -171,7 +171,7 @@ public object MineshaftAPI {
                     val itemName = match["item"] ?: return@match
                     val count = match["amount"].toIntValue().coerceAtLeast(1)
 
-                    val isEnchantment = enchantmentItemRegex.match(itemName, "name", "level") { (name, levelString) ->
+                    val isEnchantment = enchantmentItemRegex.match(itemName, "name", "level") { [name, levelString] ->
                         val level = levelString.parseRomanOrArabic()
                         val enchantId = SkyBlockEnchantmentsRepo.getFromName(name) ?: return@match
                         corpseLoot.addOrPut(SkyBlockId.enchantment(enchantId.id, level), count)

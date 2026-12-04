@@ -4,7 +4,6 @@ import me.owdding.ktcodecs.GenerateCodec
 import me.owdding.ktcodecs.OptionalNullable
 import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
 import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
-import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.ExperimentalExtendedContracts
 import kotlin.contracts.contract
 import kotlin.time.Instant
@@ -41,7 +40,7 @@ public enum class DataSource(public val multiplier: Double) {
     EDIT(1.0),
 }
 
-@OptIn(ExperimentalContracts::class, ExperimentalExtendedContracts::class)
+@OptIn(ExperimentalExtendedContracts::class)
 public fun NumberMatch?.value(default: Int? = null): Int? {
     contract {
         (default != null) implies returnsNotNull()
@@ -50,7 +49,7 @@ public fun NumberMatch?.value(default: Int? = null): Int? {
 }
 
 
-@OptIn(ExperimentalContracts::class, ExperimentalExtendedContracts::class)
+@OptIn(ExperimentalExtendedContracts::class)
 public operator fun NumberMatch?.invoke(default: Int? = null): Int? {
     contract {
         (default != null) implies returnsNotNull()
@@ -58,7 +57,7 @@ public operator fun NumberMatch?.invoke(default: Int? = null): Int? {
     return this?.value ?: default
 }
 
-@OptIn(ExperimentalContracts::class, ExperimentalExtendedContracts::class)
+@OptIn(ExperimentalExtendedContracts::class)
 public fun StringMatch?.value(default: String? = null): String? {
     contract {
         (default != null) implies returnsNotNull()
@@ -67,7 +66,7 @@ public fun StringMatch?.value(default: String? = null): String? {
 }
 
 
-@OptIn(ExperimentalContracts::class, ExperimentalExtendedContracts::class)
+@OptIn(ExperimentalExtendedContracts::class)
 public operator fun StringMatch?.invoke(default: String? = null): String? {
     contract {
         (default != null) implies returnsNotNull()
