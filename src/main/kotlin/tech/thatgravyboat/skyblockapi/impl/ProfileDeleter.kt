@@ -1,6 +1,7 @@
 package tech.thatgravyboat.skyblockapi.impl
 
 import com.mojang.brigadier.arguments.StringArgumentType
+import com.mojang.brigadier.context.CommandContext
 import me.owdding.ktmodules.Module
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
 import tech.thatgravyboat.skyblockapi.api.data.StoredProfileData
@@ -119,19 +120,24 @@ internal object ProfileDeleter {
     @Subscription
     private fun onCommand(event: RegisterSkyblockApiCommandsEvent) {
         event.register("profile delete") {
-            val allProfiles = ProfileStorage.getAllProfileNames()
+            then("profileName", StringArgumentType.string(), ProfileStorage.getAllProfileNames()) {
+                context(ctx: CommandContext<*>)
+                fun delete(force: Boolean) {
+                    val profileName = ctx.argument<String>("profileName")
 
-            thenCallback("profileName", StringArgumentType.string(), allProfiles) {
-                val profileName = argument<String>("profileName")
-                if (profileName !in allProfiles) {
-                    Text.sendDebug("There is no profile named \"$profileName\"!")
-                    return@thenCallback
+                    if (!force && profileName !in ProfileStorage.getAllProfileNames()) {
+                        Text.sendDebug("There is no profile named \"$profileName\"!")
+                        return
+                    }
+                    handleDelete(profileName)
+                    Text.sendDebug("Deleted all profile data for \"") {
+                        append(profileName, TextColor.GOLD)
+                        append("\"!")
+                    }
                 }
-                handleDelete(profileName)
-                Text.sendDebug("Deleted all profile data for \"") {
-                    append(profileName, TextColor.GOLD)
-                    append("\"!")
-                }
+
+                callback { delete(force = false) }
+                thenCallback("force") { delete(force = true) }
             }
         }
     }
@@ -144,8 +150,8 @@ internal object ProfileDeleter {
         SkyBlockAPI.info("Deleting all profile data for profile \"$profileName\"")
         ProfileStorage.removeProfile(profileName)
         StoredProfileData.allProfileData.forEach { it.removeProfile(profileName) }
-        ProfileDeleteDataEvent(profileName).post()
         // This is here so other mods can also delete their own data of specific profiles, if they want to
+        ProfileDeleteDataEvent(profileName).post()
     }
 
 }
