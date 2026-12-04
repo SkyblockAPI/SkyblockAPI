@@ -1415,7 +1415,7 @@ public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory {
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Companion : tech/thatgravyboat/skyblockapi/utils/RegisterableValues {
-	public final synthetic fun create (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
+	public final fun create (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
 	public final fun create (Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Modifier;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
 	public final fun create (Ljava/lang/String;Z)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
 	public static synthetic fun create$default (Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Companion;Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Modifier;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
@@ -2713,13 +2713,13 @@ public final class tech/thatgravyboat/skyblockapi/api/events/entity/SlayerInfoLi
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem {
-	public synthetic fun <init> (Ljava/lang/String;I)V
+	public fun <init> (Ljava/lang/String;I)V
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()I
 	public final fun component3-EnzYQXU ()Ljava/lang/String;
-	public final synthetic fun copy (Ljava/lang/String;I)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
+	public final fun copy (Ljava/lang/String;I)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;Ljava/lang/String;IILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
 	public final fun copy-apSjbPU (Ljava/lang/String;ILjava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
 	public static synthetic fun copy-apSjbPU$default (Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
@@ -5004,6 +5004,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/effects/EffectsAPI
 
 public final class tech/thatgravyboat/skyblockapi/api/profile/effects/EffectsData {
 	public static final field Companion Ltech/thatgravyboat/skyblockapi/api/profile/effects/EffectsData$Companion;
+	public fun <init> ()V
 	public synthetic fun <init> (Lkotlin/time/Instant;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Lkotlin/time/Instant;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lkotlin/time/Instant;
@@ -5640,7 +5641,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/items/loadout/Load
 
 public final class tech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot {
 	public fun <init> (I)V
-	public synthetic fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Z)V
+	public fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Z)V
 	public synthetic fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZLtech/thatgravyboat/skyblockapi/api/profile/items/loadout/SkyBlockIdMatch;)V
 	public synthetic fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZLtech/thatgravyboat/skyblockapi/api/profile/items/loadout/SkyBlockIdMatch;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -5655,7 +5656,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/items/loadout/Load
 	public final fun component7 ()Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;
 	public final fun component8 ()Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;
 	public final fun component9 ()Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;
-	public final synthetic fun copy (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Z)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
+	public final fun copy (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Z)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
 	public final fun copy (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZLtech/thatgravyboat/skyblockapi/api/profile/items/loadout/SkyBlockIdMatch;)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZLtech/thatgravyboat/skyblockapi/api/profile/items/loadout/SkyBlockIdMatch;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
@@ -6525,7 +6526,7 @@ public final class tech/thatgravyboat/skyblockapi/api/remote/api/SkyBlockId$Comp
 	public final fun enchantment-MS8-5Ak (Ljava/lang/String;I)Ljava/lang/String;
 	public final fun fromItem-X9spmwk (Lnet/minecraft/world/item/ItemStack;Ltech/thatgravyboat/skyblockapi/api/datatype/ResolutionContext;)Ljava/lang/String;
 	public static synthetic fun fromItem-X9spmwk$default (Ltech/thatgravyboat/skyblockapi/api/remote/api/SkyBlockId$Companion;Lnet/minecraft/world/item/ItemStack;Ltech/thatgravyboat/skyblockapi/api/datatype/ResolutionContext;ILjava/lang/Object;)Ljava/lang/String;
-	public final synthetic fun fromItem-oyA4dd4 (Lnet/minecraft/world/item/ItemStack;)Ljava/lang/String;
+	public final fun fromItem-oyA4dd4 (Lnet/minecraft/world/item/ItemStack;)Ljava/lang/String;
 	public final fun fromName-X9spmwk (Ljava/lang/String;Z)Ljava/lang/String;
 	public static synthetic fun fromName-X9spmwk$default (Ltech/thatgravyboat/skyblockapi/api/remote/api/SkyBlockId$Companion;Ljava/lang/String;ZILjava/lang/Object;)Ljava/lang/String;
 	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
@@ -7015,6 +7016,7 @@ public final class tech/thatgravyboat/skyblockapi/api/repo/LazyItemStack$Compani
 public abstract class tech/thatgravyboat/skyblockapi/api/repo/apis/RepoItemCache {
 	public static final field Companion Ltech/thatgravyboat/skyblockapi/api/repo/apis/RepoItemCache$Companion;
 	public fun <init> (Ljava/lang/String;)V
+	protected static final fun LazyItemStack (Lcom/google/gson/JsonObject;)Ltech/thatgravyboat/skyblockapi/api/repo/LazyItemStack;
 	protected fun clear ()V
 	protected abstract fun create (Ljava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/repo/LazyItemStack;
 	public final fun getItemStack (Ljava/lang/Object;)Lnet/minecraft/world/item/ItemStack;
@@ -9977,7 +9979,7 @@ public final class tech/thatgravyboat/skyblockapi/utils/container/ContainerRegio
 	public synthetic fun <init> (IIIILkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)V
 	public synthetic fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)V
+	public fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)V
 	public synthetic fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lkotlin/ranges/IntRange;
 	public final fun component2 ()Lkotlin/ranges/IntRange;
@@ -9986,7 +9988,7 @@ public final class tech/thatgravyboat/skyblockapi/utils/container/ContainerRegio
 	public final fun contains (I)Z
 	public final fun contains (Lnet/minecraft/world/inventory/Slot;)Z
 	public final fun copy (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
-	public final synthetic fun copy (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
+	public final fun copy (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
 	public fun equals (Ljava/lang/Object;)Z
