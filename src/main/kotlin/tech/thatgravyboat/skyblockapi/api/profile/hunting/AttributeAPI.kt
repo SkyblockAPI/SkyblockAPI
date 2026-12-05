@@ -95,8 +95,8 @@ public data object AttributeAPI : ItemDebugCategory {
 
     private val huntingBoxGroup = inventoryGroup.group("hunting_box")
 
-    //~ if >= 26.4 'public val' -> 'private val'
-    private val huntingBoxMenuRegex: Regex = huntingBoxGroup.create("title", "^(?:\\((?<currentPage>\\d+)/\\d+\\) )?Hunting Box$")
+    //~ if >= 26.4 'public val' -> 'internal val'
+    internal val huntingBoxMenuRegex: Regex = huntingBoxGroup.create("title", "^(?:\\((?<currentPage>\\d+)/\\d+\\) )?Hunting Box$")
     private val ownedRegex = huntingBoxGroup.create("owned", "^Owned: (?<amount>[\\d,.]+) Shards?$")
     private val attributeMaxedRegex = huntingBoxGroup.create("maxed", "^Attribute Maxed!$")
     private val levelRegex = huntingBoxGroup.create("level", "[IXV0-9]+")
