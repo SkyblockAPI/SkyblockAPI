@@ -3836,6 +3836,7 @@ public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderScreen
 }
 
 public abstract class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
+	public synthetic fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/phys/Vec3;Lorg/joml/Quaternionf;FLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun atCamera (Lkotlin/jvm/functions/Function1;)V
 	public final fun getCameraPosition ()Lnet/minecraft/world/phys/Vec3;
@@ -3844,18 +3845,25 @@ public abstract class tech/thatgravyboat/skyblockapi/api/events/render/RenderWor
 	public final fun getPoseStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
 	public final fun getSubmitNodeCollector ()Lnet/minecraft/client/renderer/SubmitNodeCollector;
 	public final fun pushPop (Lkotlin/jvm/functions/Function1;)V
-	public final fun setCameraRotation (Lorg/joml/Quaternionf;)V
+	public final synthetic fun setCameraRotation (Lorg/joml/Quaternionf;)V
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent$AfterEntities : tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent {
+	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
 	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/phys/Vec3;Lorg/joml/Quaternionf;F)V
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent$AfterTranslucent : tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent {
+	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
 	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/phys/Vec3;Lorg/joml/Quaternionf;F)V
 }
 
+public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent$BeforeGizmos : tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent {
+	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent$CollectSubmits : tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent {
+	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
 	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/phys/Vec3;Lorg/joml/Quaternionf;)V
 }
 
@@ -4048,6 +4056,9 @@ public abstract class tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKey
 	public final fun getKeycode ()I
 	public final fun getModifiers ()I
 	public final fun getScreen ()Lnet/minecraft/client/gui/screens/Screen;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKeyPressedEvent$Navigation : tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKeyPressedEvent {
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKeyPressedEvent$Post : tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKeyPressedEvent {
@@ -8003,10 +8014,6 @@ public final class tech/thatgravyboat/skyblockapi/impl/debug/ItemDebugCategory$D
 	public static fun fork (Ltech/thatgravyboat/skyblockapi/impl/debug/ItemDebugCategory;Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/impl/debug/ItemDebugCategory;
 }
 
-public final class tech/thatgravyboat/skyblockapi/impl/debug/WorldRenderDebug {
-	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/impl/debug/WorldRenderDebug;
-}
-
 public final class tech/thatgravyboat/skyblockapi/impl/debug/components/AbstractComponentViewer : net/minecraft/client/gui/screens/Screen {
 	public static final field Companion Ltech/thatgravyboat/skyblockapi/impl/debug/components/AbstractComponentViewer$Companion;
 	public fun <init> (Ljava/util/Map;)V
@@ -8343,6 +8350,7 @@ public final class tech/thatgravyboat/skyblockapi/platform/GuiGraphicsPlatformKt
 	public static synthetic fun drawString$default (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/util/FormattedCharSequence;IIIZILjava/lang/Object;)V
 	public static final fun drawTexture (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;IIIIFFFFI)V
 	public static synthetic fun drawTexture$default (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;IIIIFFFFIILjava/lang/Object;)V
+	public static final fun getGUI_TEXTURED_PIPELINE ()Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;
 	public static final fun getScale (Lnet/minecraft/client/gui/GuiGraphicsExtractor;)Lorg/joml/Vector2f;
 	public static final fun getTranslation (Lnet/minecraft/client/gui/GuiGraphicsExtractor;)Lorg/joml/Vector2f;
 	public static final fun pushPop (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lkotlin/jvm/functions/Function0;)V
@@ -8588,6 +8596,7 @@ public final class tech/thatgravyboat/skyblockapi/utils/McVersion : java/lang/En
 	public static final field MC_26_1 Ltech/thatgravyboat/skyblockapi/utils/McVersion;
 	public static final field MC_26_2 Ltech/thatgravyboat/skyblockapi/utils/McVersion;
 	public static final field MC_26_3 Ltech/thatgravyboat/skyblockapi/utils/McVersion;
+	public static final field MC_26_4 Ltech/thatgravyboat/skyblockapi/utils/McVersion;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getStringVersion ()Ljava/lang/String;
 	public final fun isActive ()Z
