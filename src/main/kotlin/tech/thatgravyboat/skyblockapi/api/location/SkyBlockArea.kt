@@ -250,14 +250,38 @@ public object SkyBlockAreas {
     public val JUNGLE_ISLAND: SkyBlockArea = register("jungle_island", "Jungle Island")
     //endregion
 
+    // Golemforge
+    public val GOLEMFORGE: SkyBlockArea = register("golemforge", "Golemforge")
+    public val GOLEMHEART_MINE: SkyBlockArea = register("golemheart_mine", "Golemheart Mine")
+    public val ROCK_PETTING_ZOO: SkyBlockArea = register("rock_petting_zoo", "Rock Petting Zoo")
+    public val POPPY_GARDEN: SkyBlockArea = register("poppy_garden", "Poppy Garden")
+    public val RUSTY_CLOSET: SkyBlockArea = register("rusty_closet", "Rusty's Closet")
+    public val PICKAXES_AND_MORE: SkyBlockArea = register("pickaxes_n_more", "Pickaxes 'N More")
+    public val THE_MINT: SkyBlockArea = register("the_mint", "The Mint")
+    public val COPPER_MINE: SkyBlockArea = register("copper_mine", "Copper Mine")
+    public val IRON_MINE: SkyBlockArea = register("iron_mine", "Iron Mine")
+    public val GOLD_MINE: SkyBlockArea = register("gold_mine", "Gold Mine")
+
     //region Deep Caverns
     public val DEEP_CAVERNS: SkyBlockArea = register("deep_caverns", "Deep Caverns")
-    public val GUNPOWDER_MINES: SkyBlockArea = register("gunpowder_mines", "Gunpowder Mines")
     public val LAPIS_QUARRY: SkyBlockArea = register("lapis_quarry", "Lapis Quarry")
-    public val PIGMENS_DEN: SkyBlockArea = register("pigmens_den", "Pigmen's Den")
+    public val ENCHANTED_CULTGROUNDS: SkyBlockArea = register("enchanted_cultgrounds", "Enchanted Cultgrounds")
+    public val CULT_LIBRARY: SkyBlockArea = register("cult_library", "Cult Library")
+    public val REDSTONE_CAVERNS: SkyBlockArea = register("redstone_caverns", "Redstone Caverns")
+    public val PIGLIN_DEN: SkyBlockArea = register("piglin_den", "Piglin's Den")
     public val SLIMEHILL: SkyBlockArea = register("slimehill", "Slimehill")
+    public val SLIMEHOLD: SkyBlockArea = register("slimehold", "Slimehold")
     public val DIAMOND_RESERVE: SkyBlockArea = register("diamond_reserve", "Diamond Reserve")
-    public val OBSIDIAN_SANCTUARY: SkyBlockArea = register("obsidian_sanctuary", "Obsidian Sanctuary")
+
+    //? if < 27.1 {
+    @Deprecated("Removed Area")
+    public val GUNPOWDER_MINES: SkyBlockArea = register("gunpowder_mines", "Gunpowder Mines")
+
+    @Deprecated("Removed Area")
+    public val PIGMENS_DEN: SkyBlockArea = register("pigmens_den", "Pigmen's Den")
+
+    @Deprecated("Removed Area")
+    public val OBSIDIAN_SANCTUARY: SkyBlockArea = register("obsidian_sanctuary", "Obsidian Sanctuary")//?}
     //endregion
 
     //region Crystal Hollows

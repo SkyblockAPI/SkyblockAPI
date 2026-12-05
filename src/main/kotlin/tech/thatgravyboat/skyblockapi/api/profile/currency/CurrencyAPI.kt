@@ -53,13 +53,13 @@ public object CurrencyAPI {
     private val soulflowRegex = widgetGroup.create("profile.soulflow", " Soulflow: (?<soulflow>[\\d,.kmb]+)")
     private val gemsRegex = widgetGroup.create("gems", " Gems: (?<gems>(?i)[\\d,.kmb]+)")
     private val sowdustWidgetRegex = widgetGroup.create("sowdust", "(?i) Sowdust: (?<sowdust>[\\d,.]+)")
-    private val copperWidgetRegex = widgetGroup.create("copper", "(?i) Copper: (?<copper>[\\d,.]+)")
+    private val brassWidgetRegex = widgetGroup.create("brass", "(?i) (?:Copper|Brass): (?<brass>[\\d,.]+)")
 
     private val currencyGroup = RegexGroup.SCOREBOARD.group("currency")
     private val purseRegex = currencyGroup.create("purse", "^(?<type>Purse|Piggy): (?<purse>(?i)[\\d,.kmb]+)")
     private val bitsRegex = currencyGroup.create("bits", "^Bits: (?<bits>(?i)[\\d,.kmb]+)")
     private val motesRegex = currencyGroup.create("motes", "^Motes: (?<motes>(?i)[\\d,.kmb]+)")
-    private val copperRegex = currencyGroup.create("copper", "^Copper: (?<copper>(?i)[\\d,.kmb]+)")
+    private val brassRegex = currencyGroup.create("brass", "^(?:Copper|Brass): (?<brass>(?i)[\\d,.kmb]+)")
     private val sowdustRegex = currencyGroup.create("sowdust", "^Sowdust: (?<sowdust>(?i)[\\d,.kmb]+)")
     private val northStarsRegex = currencyGroup.create("northstars", "^North Stars: (?<northstars>(?i)[\\d,.kmb]+)")
     private val kernelsRegex = currencyGroup.create("kernels", "^Kernels: (?<kernels>(?i)[\\d,.kmb]+)")
@@ -88,8 +88,12 @@ public object CurrencyAPI {
     public var bits: Long by CurrencyStorage::bits
         private set
 
-    public var copper: Long by CurrencyStorage::copper
+    public var brass: Long by CurrencyStorage::brass
         private set
+
+    //? if < 27.1 {
+    @Deprecated("Got renamed to brass", ReplaceWith("brass"))
+    public val copper: Long by ::brass//?}
 
     public var sowdust: Long by CurrencyStorage::sowdust
         private set
@@ -128,7 +132,7 @@ public object CurrencyAPI {
             TabWidget.AREA -> {
                 gemsRegex.findCurrency(event.new, "gems", ::gems, CurrencyEvent::Gems)
                 sowdustWidgetRegex.findCurrencyChecked(event.new, "sowdust", ::sowdust, CurrencyEvent::SowDust)
-                copperWidgetRegex.findCurrencyChecked(event.new, "copper", ::copper, CurrencyEvent::Copper)
+                brassWidgetRegex.findCurrencyChecked(event.new, "brass", ::brass, CurrencyEvent::Brass)
             }
 
             else -> return
@@ -145,7 +149,7 @@ public object CurrencyAPI {
             if (SkyBlockIsland.JERRYS_WORKSHOP.inIsland()) {
                 northStarsRegex.findCurrency(event.added, "northstars", ::northStars, CurrencyEvent::NorthStars)
             } else if (SkyBlockIsland.GARDEN.inIsland()) {
-                copperRegex.findCurrencyChecked(event.added, "copper", ::copper, CurrencyEvent::Copper)
+                brassRegex.findCurrencyChecked(event.added, "brass", ::brass, CurrencyEvent::Brass)
                 sowdustRegex.findCurrencyChecked(event.added, "sowdust", ::sowdust, CurrencyEvent::SowDust)
                 kernelsRegex.findCurrencyChecked(event.added, "kernels", ::kernels, CurrencyEvent::Kernels)
             }
@@ -235,7 +239,7 @@ public object CurrencyAPI {
             ::bank,
             ::motes,
             ::bits,
-            ::copper,
+            ::brass,
             ::sowdust,
             ::northStars,
             ::gems,

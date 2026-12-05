@@ -63,12 +63,12 @@ internal object CurrencyStorage {
             }
         }
 
-    var copper: Long
-        get() = data?.copper ?: 0L
+    var brass: Long
+        get() = data?.brass ?: 0L
         set(value) {
             CURRENCY.edit {
-                if (copper == value) return
-                copper = value
+                if (brass == value) return
+                brass = value
             }
         }
 
