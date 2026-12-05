@@ -150,9 +150,9 @@ public object SkyBlockAreas {
     public val DRAGONTAIL_TOWNSQUARE: SkyBlockArea = register("dragontail_townsquare", "Dragontail Townsquare")
     public val DRAGONTAIL_AUCTION_HOUSE: SkyBlockArea = register("dragontail_auction_house", "Dragontail Auction House")
     //? if < 26.4 {
-    @Deprecated("Use DRAGONTAIL_AUCTION_HOUSE intead", ReplaceWith("DRAGONTAIL_AUCTION_HOUSE"))
+    /*@Deprecated("Use DRAGONTAIL_AUCTION_HOUSE intead", ReplaceWith("DRAGONTAIL_AUCTION_HOUSE"))
     public val DRAGONTAIL_AUCTION_HOUS: SkyBlockArea get() = DRAGONTAIL_AUCTION_HOUSE
-    //?}
+    *///?}
     public val MINION_SHOP: SkyBlockArea = register("minion_shop", "Minion Shop")
     public val THE_DUKEDOM: SkyBlockArea = register("the_dukedom", "The Dukedom")
     public val BLAZING_VOLCANO: SkyBlockArea = register("blazing_volcano", "Blazing Volcano")

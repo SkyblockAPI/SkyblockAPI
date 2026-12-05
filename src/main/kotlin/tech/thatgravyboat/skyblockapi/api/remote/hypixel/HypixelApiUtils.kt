@@ -32,4 +32,4 @@ public fun CompoundTag.parseV0Data(): List<ItemStack> = this.getList("i").getOrN
     runCatchingWithPrint { it.legacyStack() }.getOrDefault(ItemStack.EMPTY)
 } ?: emptyList()
 
-public fun Tag.legacyStack(): ItemStack = LegacyDataFixer.fromTag(this) ?: ItemStack.EMPTY
+public fun Tag.legacyStack(): ItemStack = LegacyDataFixer.fromTag(this)
