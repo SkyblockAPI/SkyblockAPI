@@ -66,7 +66,7 @@ import tech.thatgravyboat.skyblockapi.utils.DebugToggle as OldDebugToggle
 @Module
 public data object AttributeAPI : ItemDebugCategory {
     //? if < 26.4 {
-    /*//@Suppress("ANNOTATION_TARGETS_NON_EXISTENT_ACCESSOR")
+    /*@Suppress("ANNOTATION_TARGETS_NON_EXISTENT_ACCESSOR")
     @get:JvmName("debugToggle")*///?}
     private val debugToggle: DebugToggle = debugToggle("attribute_api", "Adds debug information in both the hunting box and the attribute menu that shows stored data.")
     private val isDebugEnabled by debugToggle
