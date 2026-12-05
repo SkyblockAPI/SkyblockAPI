@@ -55,7 +55,7 @@ public object HollowsAPI {
     @Subscription
     @OnlyIn(CRYSTAL_HOLLOWS)
     internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        val heatFound = heatPattern.anyMatch(event.added, "heat") { (heat) ->
+        val heatFound = heatPattern.anyMatch(event.added, "heat") { [heat] ->
             this.heat = heat.toIntOrNull()
         }
 
@@ -84,7 +84,7 @@ public object HollowsAPI {
                     val itemName = match["item"] ?: return@match
                     val count = match["amount"].toIntValue().coerceAtLeast(1)
 
-                    val isEnchantment = enchantmentItemRegex.match(itemName, "name", "level") { (name, levelString) ->
+                    val isEnchantment = enchantmentItemRegex.match(itemName, "name", "level") { [name, levelString] ->
                         val level = levelString.parseRomanOrArabic()
                         val enchantId = SkyBlockEnchantmentsRepo.getFromName(name) ?: return@match
                         nucleusLoot.addOrPut(SkyBlockId.enchantment(enchantId.id, level), count)

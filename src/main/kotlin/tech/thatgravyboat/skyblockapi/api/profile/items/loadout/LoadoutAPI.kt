@@ -25,7 +25,6 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.toIntValue
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
 import java.util.UUID
-import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
@@ -46,7 +45,6 @@ public data object LoadoutAPI : ItemDebugCategory {
 
     private var lastClickedLoadout: Pair<ItemStack, LoadoutSlot>? = null
 
-    @OptIn(ExperimentalContracts::class)
     private inline fun editLoadout(id: Int, modifier: LoadoutSlot.() -> Unit) {
         contract {
             callsInPlace(modifier, InvocationKind.AT_MOST_ONCE)
@@ -60,7 +58,7 @@ public data object LoadoutAPI : ItemDebugCategory {
     @Subscription
     context(event: InventoryChangeEvent)
     private fun onInventoryUpdate() {
-        titleRegex.match(event.title, "current") { (current) ->
+        titleRegex.match(event.title, "current") { [current] ->
             context(DataSource.OVERVIEW) {
                 val currentPage = current.toIntValue()
                 val slot = containerRegion.getId(event.slot, currentPage, category = fork("Region"), attachable = event) ?: return@match
@@ -85,42 +83,42 @@ public data object LoadoutAPI : ItemDebugCategory {
                     var tuningTemplate: Int? = null
                     var favoredBait: SkyBlockId? = null
 
-                    event.item.getRawLore().forEach {
-                        if (armorTypes.any { type -> it.startsWith("$type: ") }) {
-                            val index = armorTypes.indexOf(it.substringBefore(':'))
-                            val value = it.substringAfter(' ')
+                    event.item.getRawLore().forEach { line ->
+                        if (armorTypes.any { type -> line.startsWith("$type: ") }) {
+                            val index = armorTypes.indexOf(line.substringBefore(':'))
+                            val value = line.substringAfter(' ')
                             armorNames[index] = value
                             event.item.addDebugString { "Armor $index -> $value" }
                         }
-                        if (equipmentTypes.any { type -> it.startsWith("$type: ") }) {
-                            val index = equipmentTypes.indexOf(it.substringBefore(':'))
-                            val value = it.substringAfter(' ')
+                        if (equipmentTypes.any { type -> line.startsWith("$type: ") }) {
+                            val index = equipmentTypes.indexOf(line.substringBefore(':'))
+                            val value = line.substringAfter(' ')
                             equipmentNames[index] = value
                             event.item.addDebugString { "Equipment $index -> $value" }
                         }
 
-                        if (it.startsWith("HOTM: ")) {
-                            val value = it.substringAfter(' ').takeUnless { it == "None" }
+                        if (line.startsWith("HOTM: ")) {
+                            val value = line.substringAfter(' ').takeUnless { it == "None" }
                             event.item.addDebugString { "HOTM -> $value" }
                             hotm = value
                         }
-                        if (it.startsWith("HOTF: ")) {
-                            val value = it.substringAfter(' ').takeUnless { it == "None" }
+                        if (line.startsWith("HOTF: ")) {
+                            val value = line.substringAfter(' ').takeUnless { it == "None" }
                             event.item.addDebugString { "HOTF -> $value" }
                             hotf = value
                         }
-                        if (it.startsWith("Power Stone: ")) {
-                            val value = it.substringAfter(':').trim().takeUnless { it == "None" }
+                        if (line.startsWith("Power Stone: ")) {
+                            val value = line.substringAfter(':').trim().takeUnless { it == "None" }
                             event.item.addDebugString { "Power Stone -> $value" }
                             powerStone = value
                         }
-                        if (it.startsWith("Tuning Template Slot: ")) {
-                            val value = it.substringAfter(':').trim().toIntOrNull()
+                        if (line.startsWith("Tuning Template Slot: ")) {
+                            val value = line.substringAfter(':').trim().toIntOrNull()
                             event.item.addDebugString { "Tuning Template Slot -> $value" }
                             tuningTemplate = value
                         }
-                        if (it.startsWith("Favored Bait: ")) {
-                            val name = it.substringAfter(':').trim()
+                        if (line.startsWith("Favored Bait: ")) {
+                            val name = line.substringAfter(':').trim()
                             val id = SkyBlockId.fromName(name)
                             event.item.addDebugString { "Favored Bait -> $id" }
                             favoredBait = id
@@ -138,11 +136,11 @@ public data object LoadoutAPI : ItemDebugCategory {
                     ) { "equipment" }
 
                     this.equipment = value(
-                        EquipmentWardrobeAPI.slots.indexOfFirst {
-                            it.slots.mapIndexed { index, stack ->
-                                val name = equipmentNames[index] ?: return@mapIndexed stack.isEmpty
+                        EquipmentWardrobeAPI.slots.indexOfFirst { slot ->
+                            slot.slots.withIndex().all { [index, stack] ->
+                                val name = equipmentNames[index] ?: return@all stack.isEmpty
                                 stack.cleanName == name || stack.cleanName.stripColor() == name.stripColor()
-                            }.all { it }
+                            }
                         },
                     )
 
@@ -197,11 +195,13 @@ public data object LoadoutAPI : ItemDebugCategory {
     context(event: SlotClickEvent)
     private fun onClick() {
         if (event.button != InputConstants.MOUSE_BUTTON_LEFT) return
-        titleRegex.match(event.title, "current") { (current) ->
+        titleRegex.match(event.title, "current") { [current] ->
             context(DataSource.OVERVIEW) {
                 val currentPage = current.toIntValue()
                 val slotId = containerRegion.getId(event.slot, currentPage) ?: return@match
-                val slot = storage?.slots?.values?.find { !it.locked && it.id == slotId && storage?.currentSlot != slotId } ?: return@match
+                val slot = storage?.slots?.values?.find { (val id, val locked) ->
+                    !locked && id == slotId && storage?.currentSlot != slotId
+                } ?: return@match
                 lastClickedLoadout = (event.item to slot)
             }
         }
@@ -210,8 +210,8 @@ public data object LoadoutAPI : ItemDebugCategory {
     @Subscription
     context(event: ChatReceivedEvent.Pre)
     private fun onChat() {
-        val (item, slot) = lastClickedLoadout ?: return
-        loadoutEquipped.match(event.text, "name") { (loadoutName) ->
+        val [item, slot] = lastClickedLoadout ?: return
+        loadoutEquipped.match(event.text, "name") { [loadoutName] ->
             if (item.cleanName != loadoutName) return@match
 
             swapLoadout(slot)

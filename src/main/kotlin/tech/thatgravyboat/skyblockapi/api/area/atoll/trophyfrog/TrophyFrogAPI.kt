@@ -41,14 +41,14 @@ public object TrophyFrogAPI {
     internal fun onChat(event: ChatReceivedEvent.Pre) {
         val content = event.text.trim()
         matchWhen(content) {
-            case(singleTrophyFrogCaughtRegex, "type", "tier") { (type, tier) ->
+            case(singleTrophyFrogCaughtRegex, "type", "tier") { [type, tier] ->
                 val fishTier = TrophyTier.valueOf(tier)
                 val type = TrophyFrogType.getByDisplayName(type) ?: return@case
 
                 TrophyFrogStorage.addCaught(type, fishTier)
                 TrophyCaughtEvent.Frog(type, fishTier).post()
             }
-            case(multiTrophyFrogCaughtRegex, "type", "tier", "amount") { (type, tier, amount) ->
+            case(multiTrophyFrogCaughtRegex, "type", "tier", "amount") { [type, tier, amount] ->
                 val fishTier = TrophyTier.valueOf(tier)
                 val type = TrophyFrogType.getByDisplayName(type) ?: return@case
                 val amount = amount.toIntOrNull() ?: return@case
@@ -71,7 +71,7 @@ public object TrophyFrogAPI {
         val caught = mutableMapOf<TrophyTier, Int>()
         event.item.getRawLore().forEach {
             trophyFrogDescription.match(it, "tier", "amount") { match ->
-                val (tierName) = match
+                val [tierName] = match
                 val amount = match["amount"] ?: "0"
                 val tier = TrophyTier.getByName(tierName)
                 caught[tier] = amount.toInt()

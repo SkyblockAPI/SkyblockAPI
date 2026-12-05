@@ -37,7 +37,7 @@ public abstract class SkillTreeAPI<
     protected open val levelRegex: Regex = inventoryGroup.create("level", "Level (?<level>\\d+)(?:/\\d+)?")
     protected open val disabledRegex: Regex = inventoryGroup.create("disabled", "DISABLED|Click to select!")
     //? if < 26.4
-    protected open val mainItemRegex: Regex = inventoryGroup.create("mainitem", "Heart of the $identifier")
+    //protected open val mainItemRegex: Regex = inventoryGroup.create("mainitem", "Heart of the $identifier")
     protected open val tokensRegex: Regex = inventoryGroup.create("tokens", "Tokens? of the $identifier: (?<tokens>\\d+)")
     protected open val spentTokensRegex: Regex = inventoryGroup.create("tokens.spent", "\\s*-\\s*(?<tokens>[\\d,.]+) Tokens? of the $identifier")
     protected open val tierRegex: Regex = inventoryGroup.create("tier", "Tier (?<tier>\\d+)")
@@ -86,12 +86,12 @@ public abstract class SkillTreeAPI<
 
         var maxTokens = 0
         checkItem(MAIN_SLOT) {
-            tokensRegex.anyMatch(getRawLore(), "tokens") { (tokens) ->
+            tokensRegex.anyMatch(getRawLore(), "tokens") { [tokens] ->
                 maxTokens += tokens.toIntValue()
             }
         }
         checkItem(RESET_SLOT) {
-            spentTokensRegex.anyMatch(getRawLore(), "tokens") { (tokens) ->
+            spentTokensRegex.anyMatch(getRawLore(), "tokens") { [tokens] ->
                 val spentTokens = tokens.toIntValue()
                 storage.spentTokens = spentTokens
                 maxTokens += spentTokens
@@ -134,7 +134,7 @@ public abstract class SkillTreeAPI<
 
     context(event: InventoryChangeEvent)
     protected open fun onPresetsInventory() {
-        val (id, loadoutName) = getLoadoutIdAndName(event, this.fork("Presets Region")) ?: return
+        val [id, loadoutName] = getLoadoutIdAndName(event, this.fork("Presets Region")) ?: return
         storage.updateLoadout(id, loadoutName)
     }
 

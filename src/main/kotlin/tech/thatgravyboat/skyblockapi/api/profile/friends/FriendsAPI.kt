@@ -4,7 +4,7 @@ import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.suggestion.SuggestionProvider
 import me.owdding.ktmodules.Module
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.HoverEvent
 import tech.thatgravyboat.skyblockapi.api.data.stored.FriendStorage
@@ -104,7 +104,9 @@ public object FriendsAPI {
             return
         }
         if (handleFriendsList(components)) return
-        components.any(::handleSingleLine)
+        for (component in components) {
+            if (handleSingleLine(component)) break
+        }
     }
 
     @Subscription(GuildEvent.Join::class, GuildEvent.Leave::class)
@@ -119,7 +121,7 @@ public object FriendsAPI {
 
     private fun handleFriendsList(components: List<Component>): Boolean {
         val secondLine = components[1]
-        return pageFriendsListRegex.find(secondLine.stripped, "current", "max") { (current, max) ->
+        return pageFriendsListRegex.find(secondLine.stripped, "current", "max") { [current, max] ->
             val currentPos = current.toIntValue()
             val maxPos = max.toIntValue()
             if (maxPage == 0) maxPage = maxPos
@@ -171,23 +173,23 @@ public object FriendsAPI {
 
     private fun handleMessage(component: Component): Boolean {
         val message = component.stripped
-        friendJoinLeaveRegex.findThenNull(message, "name", "action") { (name, action) ->
+        friendJoinLeaveRegex.findThenNull(message, "name", "action") { [name, action] ->
             val friend = FriendStorage.addIfAbsent(name)
             val joined = action == "joined"
 
             if (joined) FriendEvent.Join(friend).post()
             else FriendEvent.Leave(friend).post()
         } ?: return true
-        addedFriendRegex.findThenNull(message, "name") { (name) ->
+        addedFriendRegex.findThenNull(message, "name") { [name] ->
             FriendStorage.updateFriend(name = name, bestFriend = false)
         } ?: return true
-        removedFriendRegex.findThenNull(message, "name") { (name) ->
+        removedFriendRegex.findThenNull(message, "name") { [name] ->
             FriendStorage.removeFriend(name)
         } ?: return true
-        addedBestFriendRegex.findThenNull(message, "name") { (name) ->
+        addedBestFriendRegex.findThenNull(message, "name") { [name] ->
             FriendStorage.updateFriend(name = name, bestFriend = true)
         } ?: return true
-        removeBestFriendRegex.findThenNull(message, "name") { (name) ->
+        removeBestFriendRegex.findThenNull(message, "name") { [name] ->
             FriendStorage.updateFriend(name = name, bestFriend = false)
         } ?: return true
         return false
@@ -197,7 +199,7 @@ public object FriendsAPI {
     internal fun onCommandsRegistration(event: RegisterSkyblockApiCommandsEvent) {
         val provider = SuggestionProvider<FabricClientCommandSource> { _, builder ->
             val friends = friends.map { it.name }
-            SharedSuggestionProvider.suggest(friends, builder)
+            SuggestionContext.suggest(friends, builder)
         }
         event.register("friends") {
             then("add name", StringArgumentType.string()) {
@@ -223,17 +225,17 @@ public object FriendsAPI {
                         return@callback
                     }
                     Text.sendDebug("Friends (${friends.size}):")
-                    friends.forEach { friend ->
-                        Text.sendDebug(" - ${friend.name}") {
-                            if (friend.bestFriend) {
+                    friends.forEach { (val name, val bestFriend, val nickname) ->
+                        Text.sendDebug(" - $name") {
+                            if (bestFriend) {
                                 val friendText = Text.of(" (Best Friend)") {
                                     this.color = TextColor.GREEN
                                     this.bold = true
                                 }
                                 append(friendText)
                             }
-                            if (friend.nickname != null) {
-                                val friendText = Text.of(" (Nick: ${friend.nickname})") {
+                            if (nickname != null) {
+                                val friendText = Text.of(" (Nick: $nickname)") {
                                     this.color = TextColor.YELLOW
                                 }
                                 append(friendText)

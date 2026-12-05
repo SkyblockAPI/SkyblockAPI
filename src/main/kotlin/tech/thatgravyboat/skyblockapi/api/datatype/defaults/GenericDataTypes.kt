@@ -90,11 +90,11 @@ public object GenericDataTypes {
     }
 
     //? if < 26.4 {
-    @Deprecated("All enrichments are now in theory strength", ReplaceWith("HAS_ENRICHMENT"))
+    /*@Deprecated("All enrichments are now in theory strength", ReplaceWith("HAS_ENRICHMENT"))
     public val ENRICHMENT: DataType<SkyBlockId> = DataType.of("enrichment") {
         val id = it.unsafeTag?.getStringOrNull("talisman_enrichment") ?: return@of null
         SkyBlockId.item("talisman_enrichment_$id")
-    }//?}
+    }*///?}
     public val GILDED_GIFTED_COINS: DataType<Long> = DataType.simple("gilded_gifted_coins")
     public val THUNDER_CHARGE: DataType<Int> = DataType.simple("thunder_charge")
     public val PELTS_EARNED: DataType<Long> = DataType.simple("pelts_earned")
@@ -160,9 +160,9 @@ public object GenericDataTypes {
     }*///?}
 
     public val BOOSTER_TIERS: DataType<Map<String, Int>> = DataType.of("booster_tiers") {
-        it.unsafeTag?.getCompound("booster_tiers")?.getOrNull()?.entrySet()?.associate { (k, v) ->
+        it.unsafeTag?.getCompound("booster_tiers")?.getOrNull()?.entrySet()?.associate { [k, v] ->
             k to v.asInt().getOrElse { 0 }
-        } ?: emptyMap()
+        }.orEmpty()
     }
 
     public val WET_BOOK: DataType<Int> = DataType.simple("wet_book", "wet_book_count")
@@ -175,8 +175,8 @@ public object GenericDataTypes {
         DataType.of("visible_item") { it.get(DataComponents.ITEM_MODEL)?.let(BuiltInRegistries.ITEM::getOptional)?.getOrNull() }
     public val CLEAN_NAME: DataType<String> = DataType.of("clean_name") { it.hoverName.stripped }
 
-    public val VINYLS: DataType<List<SkyBlockId>> = DataType.of("vinyls") {
-        val map = it.unsafeTag?.getCompoundOrEmpty("vinyls")?.takeUnless { it.isEmpty } ?: return@of null
+    public val VINYLS: DataType<List<SkyBlockId>> = DataType.of("vinyls") { item ->
+        val map = item.unsafeTag?.getCompoundOrEmpty("vinyls")?.takeUnless { it.isEmpty } ?: return@of null
         map.values().mapNotNull { it.asString()?.map(SkyBlockId::item)?.getOrNull() }
     }
 
@@ -188,8 +188,8 @@ public object GenericDataTypes {
     public val DOWSING_MODE: DataType<String> = DataType.simple("dowsing_mode")
     public val HONEY_POT_USES: DataType<Int> = DataType.simple("honey_pot_uses")
 
-    public val CAKE_BAG_YEARS: DataType<List<Int>> = DataType.of("cake_bag_years") {
-        val thing = it.unsafeTag?.getList("new_year_cake_bag_data")?.getOrNull() ?: return@of null
+    public val CAKE_BAG_YEARS: DataType<List<Int>> = DataType.of("cake_bag_years") { item ->
+        val thing = item.unsafeTag?.getList("new_year_cake_bag_data")?.getOrNull() ?: return@of null
         val bytes = thing.map { it.asByte().getOrNull() ?: return@of null }.toByteArray()
         val tag = NbtIo.readUnnamedTag(DataInputStream(GZIPInputStream(ByteArrayInputStream(bytes))), NbtAccounter.unlimitedHeap())
 

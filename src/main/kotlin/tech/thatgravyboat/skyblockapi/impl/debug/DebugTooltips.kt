@@ -51,7 +51,16 @@ public object DebugTooltips {
             InputConstants.KEY_LEFT -> if (index == 0) keys.size - 1 else index - 1
             else -> return
         }
+        event.cancel()
         lastDataType = keys[index]
+    }
+
+    @Subscription
+    internal fun onKeyNavigated(event: ScreenKeyPressedEvent.Navigation) {
+        if (!isEnabled) return
+        if (keys.isEmpty()) return
+        if (!McScreen.isAltDown) return
+        event.cancel()
     }
 
     @Subscription(priority = Subscription.LOWEST)
@@ -119,11 +128,11 @@ public object DebugTooltips {
 
             event.add(CommonText.EMPTY)
 
-            val itemValue = event.item.getItemValue()
-            event.add(Text.of("Value: ${itemValue.rawPrice.toFormattedString()}-${itemValue.price.toFormattedString()}", TextColor.DARK_GRAY))
+            (val rawPrice, val price, val entryTree) = event.item.getItemValue()
+            event.add(Text.of("Value: ${rawPrice.toFormattedString()}-${price.toFormattedString()}", TextColor.DARK_GRAY))
             event.add(Text.of("Sources: ([Shift] for all)", TextColor.DARK_GRAY))
 
-            val sources = itemValue.entryTree.sortedByDescending { it.price }
+            val sources = entryTree.sortedByDescending { it.price }
             val sourcesToShow = sources.filter { it.price > 0L }.takeUnless { McScreen.isShiftDown } ?: sources
 
             sourcesToShow.map { entry ->

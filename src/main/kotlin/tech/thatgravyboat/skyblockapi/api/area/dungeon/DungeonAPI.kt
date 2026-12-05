@@ -139,7 +139,7 @@ public object DungeonAPI {
     @Subscription
     @OnlyIn(SkyBlockIsland.THE_CATACOMBS)
     internal fun onAreaChange(event: AreaChangeEvent) {
-        dungeonFloorRegex.find(event.new.name, "floor") { (floor) ->
+        dungeonFloorRegex.find(event.new.name, "floor") { [floor] ->
             dungeonFloor = DungeonFloor.getByName(floor)
             val floor = dungeonFloor ?: return@find
             DungeonEnterEvent(floor).post()
@@ -150,10 +150,10 @@ public object DungeonAPI {
     @OnlyIn(SkyBlockIsland.THE_CATACOMBS)
     internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
         for (line in event.added) {
-            timeRegex.findThenNull(line, "time") { (time) ->
+            timeRegex.findThenNull(line, "time") { [time] ->
                 this.time = time.parseDuration() ?: return@findThenNull
             } ?: continue
-            roomIdRegex.findThenNull(line, "id") { (roomId) ->
+            roomIdRegex.findThenNull(line, "id") { [roomId] ->
                 this.roomId = roomId
             } ?: continue
         }
@@ -173,7 +173,7 @@ public object DungeonAPI {
             return
         }
         if (!inBoss && dungeonFloor != DungeonFloor.E) {
-            bossStartRegex.findThenNull(message, "boss") { (boss) ->
+            bossStartRegex.findThenNull(message, "boss") { [boss] ->
                 if (boss == "The Watcher") return@findThenNull
                 inBoss = dungeonFloor?.chatBossName == boss
             } ?: return
@@ -184,10 +184,10 @@ public object DungeonAPI {
         }
 
         matchWhen(event.text) {
-            case(keyObtainedRegex, "type") { (type) ->
+            case(keyObtainedRegex, "type") { [type] ->
                 handleGetKey(type)
             }
-            case(keyPickedUpRegex, "type") { (type) ->
+            case(keyPickedUpRegex, "type") { [type] ->
                 handleGetKey(type)
             }
             case(witherDoorOpenRegex) {
@@ -230,7 +230,7 @@ public object DungeonAPI {
         // first column
         val firstColumn = event.new.firstOrNull() ?: return
         val first = firstColumn.firstOrNull() ?: return
-        partyAmountRegex.find(first.stripped, "amount") { (amount) ->
+        partyAmountRegex.find(first.stripped, "amount") { [amount] ->
             this.partySize = amount.toIntValue()
         }
 
@@ -239,7 +239,7 @@ public object DungeonAPI {
 
         for (line in firstColumn) {
             val stripped = line.stripped
-            classRegex.findThenNull(stripped, "name", "class", "level") { (name, dungeonClass, level) ->
+            classRegex.findThenNull(stripped, "name", "class", "level") { [name, dungeonClass, level] ->
                 val dungeonPlayer = teammates.find { it.name == name }
                 if (dungeonPlayer != null) {
                     dungeonPlayer.index = currentIndex++
@@ -258,7 +258,7 @@ public object DungeonAPI {
                 teammates += player
                 player.index = currentIndex++
             } ?: continue
-            deadTeammateRegex.find(stripped, "name") { (name) ->
+            deadTeammateRegex.find(stripped, "name") { [name] ->
                 var dungeonPlayer = teammates.find { it.name == name }
                 if (dungeonPlayer == null) {
                     dungeonPlayer = DungeonPlayer(name, null, null)
@@ -271,7 +271,7 @@ public object DungeonAPI {
 
         val secondColumn = event.new.getOrNull(1) ?: return
         for (line in secondColumn) {
-            milestoneRegex.findThenNull(line.stripped, "milestone") { (milestone) ->
+            milestoneRegex.findThenNull(line.stripped, "milestone") { [milestone] ->
                 this.milestone = milestoneCharToInt(milestone.first())
             } ?: break
         }

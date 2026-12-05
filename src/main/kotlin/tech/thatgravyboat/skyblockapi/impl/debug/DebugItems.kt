@@ -27,7 +27,6 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.bold
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 import tech.thatgravyboat.skyblockapi.utils.text.TextUtils.splitLines
 import java.util.function.BiFunction
-import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 import kotlin.time.Duration.Companion.seconds
@@ -42,7 +41,7 @@ public object DebugItems {
     public var entriesSize: Int = 0
     public var lastItem: ItemStack? = null
     public var lastSet: Instant = DISTANT_PAST
-    public val toggledEntries: MutableSet<ItemDebugCategory> = mutableSetOf<ItemDebugCategory>()
+    public val toggledEntries: MutableSet<ItemDebugCategory> = mutableSetOf()
 
     public fun updateItem(new: ItemStack?) {
         val entries = new?.getEntries()
@@ -85,7 +84,7 @@ public object DebugItems {
             InputConstants.KEY_C -> McClient.clipboard = buildString {
                 append("```")
                 if (McScreen.isControlDown) {
-                    entries.asMap().forEach { (category, components) ->
+                    entries.asMap().forEach { [category, components] ->
                         append("## ").appendLine(category)
                         appendLine(components.joinToString("\n"))
                     }
@@ -96,7 +95,19 @@ public object DebugItems {
                 }
                 append("```")
             }
+            else -> return
         }
+
+        event.cancel()
+    }
+
+
+    @Subscription
+    internal fun onKeyNavigated(event: ScreenKeyPressedEvent.Navigation) {
+        if (!isEnabled) return
+        if (!McScreen.isShiftDown) return
+        if (lastItem?.getEntries() == null) return
+        event.cancel()
     }
 
     @Subscription
@@ -157,7 +168,7 @@ public object DebugItems {
                     Text.of("]") { this.color = TextColor.DARK_GRAY },
                 ),
             )
-            entries.asMap().entries.forEachIndexed { index, (category, entries) ->
+            entries.asMap().entries.forEachIndexed { index, [category, entries] ->
                 val isExpanded = toggledEntries.contains(category)
                 val isSelected = index == selectedIndex
                 event.add(Text.of {
@@ -176,7 +187,7 @@ public object DebugItems {
                 if (!isExpanded) return@forEachIndexed
                 for (component in entries) {
                     val lines = component.splitLines()
-                    for ((index, item) in lines.withIndex()) {
+                    for ([index, item] in lines.withIndex()) {
                         if (index == lines.lastIndex && item.stripped.isBlank()) break
                         event.add(Text.of {
                             this.color = TextColor.GRAY
@@ -195,7 +206,6 @@ public object DebugItems {
 public fun ItemDebugAccessor.getEntries(): Multimap<ItemDebugCategory, Component>? = this.`skyblockapi$getEntries`()
 public fun ItemStack.getEntries(): Multimap<ItemDebugCategory, Component>? = this.`skyblockapi$getEntries`()
 
-@OptIn(ExperimentalContracts::class)
 public inline fun ItemDebugAttachable.addDebug(category: ItemDebugCategory, entry: () -> Component) {
     contract {
         callsInPlace(entry, InvocationKind.AT_MOST_ONCE)
@@ -204,7 +214,6 @@ public inline fun ItemDebugAttachable.addDebug(category: ItemDebugCategory, entr
     this.`skyblockapi$addEntry`(category, entry())
 }
 
-@OptIn(ExperimentalContracts::class)
 @JvmName("categoryAddDebug")
 context(category: ItemDebugCategory)
 public inline fun ItemDebugAttachable.addDebug(entry: () -> Component) {
@@ -214,7 +223,6 @@ public inline fun ItemDebugAttachable.addDebug(entry: () -> Component) {
     addDebug(category, entry)
 }
 
-@OptIn(ExperimentalContracts::class)
 @JvmName("categoryAddDebugString")
 context(category: ItemDebugCategory)
 public inline fun ItemDebugAttachable.addDebugString(entry: () -> String) {
@@ -224,7 +232,6 @@ public inline fun ItemDebugAttachable.addDebugString(entry: () -> String) {
     addStringDebug(category, entry)
 }
 
-@OptIn(ExperimentalContracts::class)
 public inline fun ItemDebugAttachable.addStringDebug(category: ItemDebugCategory, entry: () -> String) {
     contract {
         callsInPlace(entry, InvocationKind.AT_MOST_ONCE)
@@ -234,7 +241,7 @@ public inline fun ItemDebugAttachable.addStringDebug(category: ItemDebugCategory
 
 
 //? if < 26.4 {
-@JvmName("addDebug")
+/*@JvmName("addDebug")
 @Deprecated(message = "Use interface method instead!")
 public fun ItemStack.addDebug0(category: ItemDebugCategory, entry: () -> Component) {
     if (!DebugItems.isEnabled) return
@@ -252,8 +259,7 @@ context(category: ItemDebugCategory) public fun ItemStack.addDebug0(entry: () ->
 @Deprecated(message = "Use interface method instead!")
 @JvmName("categoryAddDebugString")
 context(category: ItemDebugCategory) public fun ItemStack.addDebugString0(entry: () -> String): Unit = addStringDebug(category, entry)
-//?}
-
+*///?}
 
 public fun interface ItemDebugAttachable {
     @Suppress("FunctionName")

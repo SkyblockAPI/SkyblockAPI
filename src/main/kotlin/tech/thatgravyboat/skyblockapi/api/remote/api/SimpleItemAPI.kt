@@ -44,7 +44,7 @@ public object SimpleItemAPI {
             return when {
                 key.isPet -> {
                     if (clean.contains(":")) {
-                        val (petId, rarity) = clean.split(":")
+                        val [petId, rarity] = clean.split(":")
                         val sbRarity = SkyBlockRarity.fromNameOrNull(rarity)
                         if (sbRarity != null) {
                             val pet = SkyBlockPetsRepo.getLazyItemStack {
@@ -72,7 +72,7 @@ public object SimpleItemAPI {
 
                 key.isRune -> SkyBlockRunesRepo.getLazyItemStack {
                     if (clean.contains(":")) {
-                        val (runeId, level) = clean.split(":")
+                        val [runeId, level] = clean.split(":")
                         this.id = runeId
                         this.tier = level.toIntOrNull()
                     } else {
@@ -82,7 +82,7 @@ public object SimpleItemAPI {
 
                 key.isEnchantment -> SkyBlockEnchantmentsRepo.getLazyItemStack {
                     if (clean.contains(":")) {
-                        val (enchantmentId, level) = clean.split(":")
+                        val [enchantmentId, level] = clean.split(":")
                         this.id = enchantmentId
                         this.level = level.toIntOrNull()
                     } else {
@@ -92,7 +92,7 @@ public object SimpleItemAPI {
 
                 key.isPotion -> SkyBlockPotionsRepo.getLazyItemStack {
                     if (clean.contains(":")) {
-                        val (potionId, level) = clean.split(":")
+                        val [potionId, level] = clean.split(":")
                         this.id = potionId
                         this.level = level.toIntOrNull()
                     } else {
@@ -154,17 +154,17 @@ public object SimpleItemAPI {
     }
 
     private fun List<Pair<String, SkyBlockId>>.applyFiltered() = this
-        .apply { ids.addAll(this.map { (_, id) -> id }) }
-        .filter { (_, id) -> id !in unobtainableIds }
+        .apply { ids.addAll(this.map { [_, id] -> id }) }
+        .filter { [_, id] -> id !in unobtainableIds }
         .toMap()
         .let(names::putAll)
 
     private fun setupCache() {
         val start = currentInstant()
         cache.clear()
-        RepoAPI.pets().pets().entries.map { (id, data) -> data.name() to pet(id) }.applyFiltered()
+        RepoAPI.pets().pets().entries.map { [id, data] -> data.name() to pet(id) }.applyFiltered()
 
-        RepoAPI.runes().runes().entries.flatMap { (id, data) ->
+        RepoAPI.runes().runes().entries.flatMap { [id, data] ->
             data.mapNotNull { rune ->
                 @Suppress("DEPRECATION")
                 rune.name().stripColor() to rune(id, rune.tier())
@@ -172,13 +172,13 @@ public object SimpleItemAPI {
         }.applyFiltered()
 
 
-        RepoAPI.enchantments().enchantments().flatMap { (id, enchantments) ->
-            enchantments.levels().map { (_, enchantment) ->
+        RepoAPI.enchantments().enchantments().flatMap { [id, enchantments] ->
+            enchantments.levels().map { [_, enchantment] ->
                 "${enchantments.name()} ${enchantment.literalLevel()}" to enchantment("$id:${enchantment.level()}")
             }
         }.applyFiltered()
 
-        RepoAPI.attributes().attributes().flatMap { (_, attribute) ->
+        RepoAPI.attributes().attributes().flatMap { [_, attribute] ->
             val id = attribute.id
             if (id.isNotBlank()) {
                 ids.add(attribute(id))
@@ -195,13 +195,13 @@ public object SimpleItemAPI {
             )
         }.applyFiltered()
 
-        RepoAPI.potions().potions().flatMap { (_, potion) ->
-            potion.levels.entries.map { (_, level) ->
+        RepoAPI.potions().potions().flatMap { [_, potion] ->
+            potion.levels.entries.map { [_, level] ->
                 "${potion.name()} ${level.literalLevel}" to potion(potion.type, potion.internalPotion, level.level)
             }
         }.applyFiltered()
 
-        RepoAPI.items().items().entries.mapNotNull { (id, element) ->
+        RepoAPI.items().items().entries.mapNotNull { [id, element] ->
             val components = element.getPath("['components'].['minecraft:custom_name'].['text']") ?: return@mapNotNull null
             components.asString.stripColor() to item(id)
         }.applyFiltered()

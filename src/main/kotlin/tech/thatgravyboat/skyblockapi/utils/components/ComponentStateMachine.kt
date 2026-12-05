@@ -179,9 +179,9 @@ public data class ForkPart(
 ) : ComponentStateMachinePart<ForkPart.State> {
 
     //? if < 26.4 {
-    @Deprecated("Only for binary compat", level = DeprecationLevel.HIDDEN)
+    /*@Deprecated("Only for binary compat", level = DeprecationLevel.HIDDEN)
     public constructor(forks: List<StateMachinePosition<*>>) : this(forks.map { it.part }, Unit)
-    //?}
+    *///?}
 
     public data class State(
         var state: StateMachinePosition<*>? = null,
@@ -210,13 +210,14 @@ public data class ForkPart(
 
 public data class OptionalPart(
     //? if <= 26.3
-    @get:JvmName("newPart")
+    //@get:JvmName("newPart")
     val part: ComponentStateMachinePart<*>,
 ) : ComponentStateMachinePart<StateMachinePosition<*>> {
     public constructor(part: StateMachinePosition<*>) : this(part.part)
 
     //? if <= 26.3
-    @get:JvmName("part") val _part: StateMachinePosition<out Any?> get() = StateMachinePosition(part)
+    //@get:JvmName("part")
+    val _part: StateMachinePosition<out Any?> get() = StateMachinePosition(part)
 
     override fun createState(): StateMachinePosition<*> = StateMachinePosition(part)
 
@@ -276,7 +277,7 @@ public data class CapturingComponentPart(
         }
         val result = state.result
         groupSink.group(name) {
-            result.forEachIndexed { index, (char, style) ->
+            result.forEachIndexed { index, [char, style] ->
                 if (!it.accept(index, style, char.code)) {
                     return@group false
                 }
@@ -287,7 +288,7 @@ public data class CapturingComponentPart(
     }
 }
 
-public class ForkBuilder() : StateMachineBuilder() {
+public class ForkBuilder : StateMachineBuilder() {
 
     public fun branch(builder: StateMachineBuilder.() -> Unit): Unit = add {
         StateMachineBuilder().apply(builder).toPart()
@@ -425,19 +426,21 @@ public class ComponentStateMachine(
 
         }
         context(sink) {
-            val isSuccess = component.visit(
+            //~ if >= 26.4 'visit' -> 'visitUnbounded' {
+            val isSuccess = component.visitUnbounded(
                 { style, contents ->
                     for (char in contents) {
                         val result = current.tryConsume(char, style)
                         if (result.continuation && result.match) {
                             continue
                         }
-                        return@visit Optional.of(false)
+                        return@visitUnbounded Optional.of(false)
                     }
-                    return@visit Optional.empty()
+                    return@visitUnbounded Optional.empty()
                 },
                 EMPTY,
             )
+            //~}
             current.end()
             sink.flush()
 

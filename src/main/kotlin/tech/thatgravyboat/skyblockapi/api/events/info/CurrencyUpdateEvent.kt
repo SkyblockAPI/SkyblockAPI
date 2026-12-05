@@ -11,7 +11,7 @@ public sealed class CurrencyUpdateEvent<N : Number>(public val new: N, public va
     public class Bits(new: Long, old: Long) : CurrencyUpdateEvent<Long>(new, old)
     public class Motes(new: Long, old: Long) : CurrencyUpdateEvent<Long>(new, old)
     public class Brass(new: Long, old: Long) : CurrencyUpdateEvent<Long>(new, old) {
-        //? if < 26.4 {
+        //? if < 27.1 {
         override fun post(bus: EventBus): Boolean {
             @Suppress("DEPRECATION")
             Copper(new, old).post()
@@ -24,7 +24,7 @@ public sealed class CurrencyUpdateEvent<N : Number>(public val new: N, public va
     public class NorthStars(new: Long, old: Long) : CurrencyUpdateEvent<Long>(new, old)
     public class Gems(new: Long, old: Long) : CurrencyUpdateEvent<Long>(new, old)
 
-    //? if < 26.4 {
+    //? if < 27.1 {
     @Deprecated("Use CurrencyUpdateEvent.Brass instead", ReplaceWith("CurrencyUpdateEvent.Brass"))
     public class Copper(new: Long, old: Long) : CurrencyUpdateEvent<Long>(new, old)
     //?}

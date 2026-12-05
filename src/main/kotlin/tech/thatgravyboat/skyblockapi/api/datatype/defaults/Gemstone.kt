@@ -77,7 +77,7 @@ public fun parseGemstones(tag: CompoundTag?): List<GemstoneSlotData>? {
         GemstoneSlot.entries.find { slot ->
             key.substringBeforeLast("_").equals(slot.name, ignoreCase = true)
         }?.let { it to key }
-    }.map { (slot, key) ->
+    }.map { [slot, key] ->
         if (slot.gemstones.size == 1) {
             return@map GemstoneSlotData(slot.gemstones.first(), slot, gems.get(key).getQuality())
         }

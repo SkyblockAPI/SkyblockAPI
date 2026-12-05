@@ -88,7 +88,7 @@ public object RiftAPI {
     @Subscription
     @OnlyIn(SkyBlockIsland.THE_RIFT)
     internal fun onScoreboardChange(event: ScoreboardUpdateEvent) {
-        effigiesRegex.anyMatch(event.newComponents, "e1", "e2", "e3", "e4", "e5", "e6") { (one, two, three, four, five, six) ->
+        effigiesRegex.anyMatch(event.newComponents, "e1", "e2", "e3", "e4", "e5", "e6") { [one, two, three, four, five, six] ->
             effieges[0].enabled = one.style.color?.value == TextColor.RED
             effieges[1].enabled = two.style.color?.value == TextColor.RED
             effieges[2].enabled = three.style.color?.value == TextColor.RED
@@ -102,23 +102,23 @@ public object RiftAPI {
     @OnlyWidget(TabWidget.GOOD_TO_KNOW)
     @OnlyIn(SkyBlockIsland.THE_RIFT)
     internal fun onTabWidgetChange(event: TabWidgetChangeEvent) {
-        visitedRiftRegex.anyFound(event.new, "visited") { (visited) ->
+        visitedRiftRegex.anyFound(event.new, "visited") { [visited] ->
             timesVisted = visited.toIntValue()
         }
 
-        lifetimeMotesRegex.anyFound(event.new, "motes") { (motes) ->
+        lifetimeMotesRegex.anyFound(event.new, "motes") { [motes] ->
             lifetimeMotes = motes.parseFormattedLong()
         }
 
-        timecharmsRegex.anyFound(event.new, "current", "max") { (current, max) ->
+        timecharmsRegex.anyFound(event.new, "current", "max") { [current, max] ->
             timecharms = Pair(current.toIntValue(), max.toIntValue())
         }
 
-        enigmaSoulsRegex.anyFound(event.new, "current", "max") { (current, max) ->
+        enigmaSoulsRegex.anyFound(event.new, "current", "max") { [current, max] ->
             enigmaSouls = Pair(current.toIntValue(), max.toIntValue())
         }
 
-        monetezumaRegex.anyFound(event.new, "current", "max") { (current, max) ->
+        monetezumaRegex.anyFound(event.new, "current", "max") { [current, max] ->
             monetezuma = Pair(current.toIntValue(), max.toIntValue())
         }
     }

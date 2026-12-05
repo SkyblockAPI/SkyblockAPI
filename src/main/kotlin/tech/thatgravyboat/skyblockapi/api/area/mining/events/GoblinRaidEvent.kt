@@ -35,10 +35,10 @@ public class GoblinRaidEvent : MiningEvent {
         @Subscription
         internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
             val miningEvent = MiningEventsAPI.event as? GoblinRaidEvent ?: return
-            killsRegex.anyMatch(event.added, "kills") { (kills) ->
+            killsRegex.anyMatch(event.added, "kills") { [kills] ->
                 miningEvent.kills = kills.toIntValue()
             }
-            remainingRegex.anyMatch(event.added, "remaining") { (remaining) ->
+            remainingRegex.anyMatch(event.added, "remaining") { [remaining] ->
                 miningEvent.remaining = remaining.toIntValue()
             }
         }

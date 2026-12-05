@@ -25,7 +25,7 @@ public object ProfileLevelEventHandler {
     internal fun onTabWidgetChange(event: TabWidgetChangeEvent) {
         if (event.widget != TabWidget.PROFILE) return
         val level = event.new.getOrNull(1) ?: return
-        levelRegex.match(level, "level", "xp", "nextXp") { (level, xp, nextXp) ->
+        levelRegex.match(level, "level", "xp", "nextXp") { [level, xp, nextXp] ->
             val newLevel = level.toIntOrNull() ?: return@match
             val newXp = xp.toIntOrNull() ?: return@match
             val newXpToNextLevel = nextXp.toIntOrNull() ?: return@match
