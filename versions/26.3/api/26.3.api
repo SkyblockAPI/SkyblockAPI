@@ -2559,6 +2559,65 @@ public final class tech/thatgravyboat/skyblockapi/api/events/chat/ChatReceivedEv
 	public fun getText ()Ljava/lang/String;
 }
 
+public abstract class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
+	public fun <init> ()V
+	public fun getColoredText ()Ljava/lang/String;
+	public abstract fun getComponent ()Lnet/minecraft/network/chat/Component;
+	public fun getText ()Ljava/lang/String;
+}
+
+public abstract class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent {
+	public fun <init> (Lnet/minecraft/network/chat/Component;)V
+	public fun getComponent ()Lnet/minecraft/network/chat/Component;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle$Cancelled : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle {
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle$Post : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle {
+	public fun getComponent ()Lnet/minecraft/network/chat/Component;
+	public fun setComponent (Lnet/minecraft/network/chat/Component;)V
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle$Pre : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle, tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent$Cancellable {
+	public fun cancel ()V
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle$Sent : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle {
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public abstract class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent {
+	public fun <init> (Lnet/minecraft/network/chat/Component;)V
+	public fun getComponent ()Lnet/minecraft/network/chat/Component;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title$Cancelled : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title {
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title$Post : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title {
+	public fun getComponent ()Lnet/minecraft/network/chat/Component;
+	public fun setComponent (Lnet/minecraft/network/chat/Component;)V
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title$Pre : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title, tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent$Cancellable {
+	public fun cancel ()V
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title$Sent : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title {
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/events/dungeon/DungeonEnterEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
 	public fun <init> (Ltech/thatgravyboat/skyblockapi/api/area/dungeon/DungeonFloor;)V
 	public final fun component1 ()Ltech/thatgravyboat/skyblockapi/api/area/dungeon/DungeonFloor;
