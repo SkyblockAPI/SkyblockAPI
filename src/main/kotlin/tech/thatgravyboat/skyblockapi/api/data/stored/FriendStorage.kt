@@ -26,6 +26,10 @@ internal object FriendStorage {
         }
     }
 
+    /**
+     * Returns a pair of Friend and Boolean, where Friend is the one with the specified uuid/name,
+     * and the Boolean is `true` if this function created/updated said friend
+     */
     fun updateFriend(
         name: String,
         uuid: UUID? = null,
