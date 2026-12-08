@@ -36,6 +36,7 @@ public object MaxwellPowers : RegisterableValues<MaxwellPower>() {
         return getOrCreate(key) { MaxwellPower(name, key) }
     }
 
+    // Default powers
     public val NO_POWER: MaxwellPower = register("NO_POWER", "No Power")
     public val FORTUITOUS: MaxwellPower = register("FORTUITOUS", "Fortuitous")
     public val PRETTY: MaxwellPower = register("PRETTY", "Pretty")
@@ -47,11 +48,12 @@ public object MaxwellPowers : RegisterableValues<MaxwellPower>() {
     public val INSPIRED: MaxwellPower = register("INSPIRED", "Inspired")
     public val OMINOUS: MaxwellPower = register("OMINOUS", "Ominous")
     public val PREPARED: MaxwellPower = register("PREPARED", "Prepared")
+
     public val SILKY: MaxwellPower = register("LUXURIOUS_SPOOL", "Silky")
     public val SWEET: MaxwellPower = register("ROCK_CANDY", "Sweet")
     public val BLOODY: MaxwellPower = register("BEATING_HEART", "Bloody")
     public val ITCHY: MaxwellPower = register("FURBALL", "Itchy")
-    public val SIGHTED: MaxwellPower = register("ENDER_MONACLE", "Sighted")
+    public val SIGHTED: MaxwellPower = register("ENDER_MONOCLE", "Sighted")
     public val ADEPT: MaxwellPower = register("END_STONE_SHULKER", "Adept")
     public val MYTHICAL: MaxwellPower = register("OBSIDIAN_TABLET", "Mythical")
     public val FORCEFUL: MaxwellPower = register("ACACIA_BIRDHOUSE", "Forceful")
@@ -69,4 +71,5 @@ public object MaxwellPowers : RegisterableValues<MaxwellPower>() {
     public val SANGUISUGE: MaxwellPower = register("DISPLACED_LEECH", "Sanguisuge")
     public val FROZEN: MaxwellPower = register("GLACITE_SHARD", "Frozen")
     public val BUTTERY: MaxwellPower = register("SUNFLOWER_BUTTER", "Buttery")
+    public val LABGROWN: MaxwellPower = register("DIAMOND_FLESH", "Labgrown")
 }
