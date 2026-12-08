@@ -2955,6 +2955,11 @@ public final class tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdate
 	public fun <init> (JJ)V
 }
 
+public final class tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent$Brass : tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent {
+	public fun <init> (JJ)V
+	public fun post (Ltech/thatgravyboat/skyblockapi/api/events/base/EventBus;)Z
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent$Companion {
 	public final fun diffDouble (Ltech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent;)D
 	public final fun diffLong (Ltech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent;)J
@@ -4527,11 +4532,13 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getCOMBAT_SETTLEMENT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCOMMUNITY_CENTER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCONTINUUM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCOPPER_MINE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCOURTYARD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCRIMSON_FIELDS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCRIMSON_ISLE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCRYPTS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCRYSTAL_NUCLEUS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCULT_LIBRARY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDARK_THICKET ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDEEP_CAVERNS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDESERT_MOUNTAIN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4563,6 +4570,7 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getEINARYS_EMPORIUM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getELECTION_ROOM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getEMPTY_BANK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getENCHANTED_CULTGROUNDS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getEVERGREEN_PLATEAU ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFAIRYLOSOPHER_TOWER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFAIRY_GROTTO ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4589,6 +4597,9 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getGOBLIN_BURROWS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGOBLIN_HOLDOUT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGOBLIN_QUEENS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGOLD_MINE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGOLEMFORGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGOLEMHEART_MINE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGRANDMAS_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGRANDPA_WOLFS_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGRAND_LIBRARY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4607,6 +4618,7 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getIGRUPANS_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getINFESTED_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getIRONMANS_GUILD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getIRON_MINE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getJAKES_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getJERRY_POND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getJUNGLE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4661,12 +4673,16 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getPALACE_BRIDGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPET_CARE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPHOTON_PATHWAY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPICKAXES_AND_MORE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPIGLIN_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPIGMENS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPLHLEGBLAST_POOL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPOPPY_GARDEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPRECURSOR_REMNANTS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPRIVATE_ISLAND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRABBIT_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRAMPARTS_QUARRY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getREDSTONE_CAVERNS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRED_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getREEFGUARD_DEPTHS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getREEFGUARD_PASS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4674,10 +4690,12 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getREGALIA_ROOM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRIFT_GALLERY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRIFT_GALLERY_ENTRANCE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getROCK_PETTING_ZOO ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getROYAL_MINES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getROYAL_PALACE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getROYAL_QUARTERS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRUINS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getRUSTY_CLOSET ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSAFARI_ZONE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSAFARI_ZONE_ENTRANCE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSAVANNA_WOODLAND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4696,6 +4714,7 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getSHIFTED_TAVERN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSIDE_EMBER_WAY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSLIMEHILL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getSLIMEHOLD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSMOLDERING_TOMB ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSOUL_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSOUTH_REACHES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4743,6 +4762,7 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getTHE_END ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_FORGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_LIFT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_MINT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_MIST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_MOUNTAINTOP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_OBSERVATORY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4815,14 +4835,18 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockBiomes : 
 	public final fun getBOG ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getCAVERN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getDARK_FOREST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
+	public final fun getDIAMOND_RESERVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getFOREST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getGRAVEYARD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getHAUNTED ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getICY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getICY_CAVES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
+	public final fun getLAPIS_RESERVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getLOTUS_ATOLL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getMIDNIGHT_FOREST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getMOONGLADE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
+	public final fun getPIGLINS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
+	public final fun getSLIMEHILL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getSPIDERS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getSPRUCE_FOREST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getSkyBlockBiome (Lnet/minecraft/resources/Identifier;)Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
@@ -5010,6 +5034,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyA
 	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyAPI;
 	public final fun getBank ()J
 	public final fun getBits ()J
+	public final fun getBrass ()J
 	public final fun getCoopBank ()J
 	public final fun getCopper ()J
 	public final fun getGems ()J
@@ -5043,6 +5068,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyD
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyData;DLtech/thatgravyboat/skyblockapi/api/profile/currency/PurseType;JJJJJJJJJJILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyData;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBits ()J
+	public final fun getBrass ()J
 	public final fun getCoopBank ()J
 	public final fun getCopper ()J
 	public final fun getGems ()J
@@ -5056,6 +5082,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyD
 	public final fun getSowdust ()J
 	public fun hashCode ()I
 	public final fun setBits (J)V
+	public final fun setBrass (J)V
 	public final fun setCoopBank (J)V
 	public final fun setCopper (J)V
 	public final fun setGems (J)V
