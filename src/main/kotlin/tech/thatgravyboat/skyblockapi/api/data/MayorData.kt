@@ -57,17 +57,27 @@ public object MayorCandidates {
     public val PAUL: MayorCandidate = register("Paul", MayorPerks.MARAUDER, MayorPerks.EZPZ, MayorPerks.BENEDICTION)
 
     // Special Mayors
-    public val SCORPIUS: MayorCandidate = register("Scorpius", MayorPerks.BRIBE, MayorPerks.DARKER_AUCTIONS, isSpecial = true)
+    @Suppress("DEPRECATION")
+    public val SCORPIUS: MayorCandidate = register(
+        "Scorpius",
+        //? if < 27.1 {
+        MayorPerks.BRIBE,
+        MayorPerks.DARKER_AUCTIONS,//?}
+        isSpecial = true,
+    )
     public val JERRY: MayorCandidate = register("Jerry", MayorPerks.PERKPOCALYPSE, MayorPerks.STATSPOCALYPSE, MayorPerks.JERRYPOCALYPSE, isSpecial = true)
     public val DERPY: MayorCandidate = register("Derpy", MayorPerks.TURBO_MINIONS, MayorPerks.QUAD_TAXES, MayorPerks.DOUBLE_MOBS_HP, MayorPerks.MOAR_SKILLZ, isSpecial = true)
+
+    @Suppress("DEPRECATION")
     public val AURA: MayorCandidate = register(
         "Aura",
+        //? if < 27.1 {
         MayorPerks.FUNDRAISING,
         MayorPerks.MINION_UNION,
         MayorPerks.UNIVERSAL_INCOME,
         MayorPerks.WORK_BETTER,
         MayorPerks.WORK_HARDER,
-        MayorPerks.WORK_SMARTER,
+        MayorPerks.WORK_SMARTER,//?}
         isSpecial = true,
     )
     //endregion
@@ -208,8 +218,12 @@ public object MayorPerks {
     public val BENEDICTION: MayorPerk = register("Benediction")
 
     // Scorpius
+    //? if < 27.1 {
+    @Deprecated("Removed Perk")
     public val BRIBE: MayorPerk = register("Bribe")
-    public val DARKER_AUCTIONS: MayorPerk = register("Darker Auctions")
+
+    @Deprecated("Removed Perk")
+    public val DARKER_AUCTIONS: MayorPerk = register("Darker Auctions")//?}
 
     // Jerry
     public val PERKPOCALYPSE: MayorPerk = register("Perkpocalypse")
@@ -223,12 +237,24 @@ public object MayorPerks {
     public val MOAR_SKILLZ: MayorPerk = register("MOAR SKILLZ!!!", id = "MOAR_SKILLZ")
 
     // Aura
+    //? if < 27.1 {
+    @Deprecated("Removed Perk")
     public val FUNDRAISING: MayorPerk = register("Fundraising")
+
+    @Deprecated("Removed Perk")
     public val MINION_UNION: MayorPerk = register("Minion Union")
+
+    @Deprecated("Removed Perk")
     public val UNIVERSAL_INCOME: MayorPerk = register("Universal Income")
+
+    @Deprecated("Removed Perk")
     public val WORK_BETTER: MayorPerk = register("Work Better")
+
+    @Deprecated("Removed Perk")
     public val WORK_HARDER: MayorPerk = register("Work Harder")
-    public val WORK_SMARTER: MayorPerk = register("Work Smarter")
+
+    @Deprecated("Removed Perk")
+    public val WORK_SMARTER: MayorPerk = register("Work Smarter")//?}
     //endregion
 
     public fun reset(): Unit = perks.forEach { it.active = false }
