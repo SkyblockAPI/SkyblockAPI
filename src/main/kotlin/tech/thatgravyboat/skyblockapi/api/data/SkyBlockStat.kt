@@ -79,7 +79,11 @@ public enum class SkyBlockStat(
     // Misc Stats
     SPEED('', TextColor.WHITE),
     MAGIC_FIND('', TextColor.AQUA),
-    PET_LUCK('', TextColor.LIGHT_PURPLE),
+
+    //? if < 27.1 {
+    @Deprecated("Pet Luck has been removed")
+    PET_LUCK('', TextColor.LIGHT_PURPLE),//?}
+    PET_GROWTH('', TextColor.LIGHT_PURPLE),
     HEAT_RESISTANCE('', TextColor.RED),
     COLD_RESISTANCE('', TextColor.AQUA),
     RESPIRATION('', TextColor.DARK_AQUA),
