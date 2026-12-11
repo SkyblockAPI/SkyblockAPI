@@ -11,7 +11,6 @@ import tech.thatgravyboat.skyblockapi.api.events.misc.PlayerCacheUpdate
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
 import tech.thatgravyboat.skyblockapi.api.events.time.TickEvent
 import tech.thatgravyboat.skyblockapi.helpers.McClient
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugString
 import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
 import tech.thatgravyboat.skyblockapi.utils.extentions.since
@@ -19,7 +18,7 @@ import tech.thatgravyboat.skyblockapi.utils.regex.CommonRegexes
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findAll
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
-import tech.thatgravyboat.skyblockapi.utils.regex.component.findOrNull
+import tech.thatgravyboat.skyblockapi.utils.regex.component.find
 import tech.thatgravyboat.skyblockapi.utils.regex.component.toComponentRegex
 import tech.thatgravyboat.skyblockapi.utils.regex.findWhen
 import tech.thatgravyboat.skyblockapi.utils.text.Text
@@ -141,12 +140,7 @@ public object GuildAPI {
         currentGuildListMessageMembers.addAll(current)
     }
 
-    // replace this with the actual kotlin function when that gets added in kotlin 2.5
-    private inline fun Boolean.onTrue(action: () -> Unit) {
-        if (this) action()
-    }
-
-    private inline fun debugMessage(message: () -> String) = debugString(debug, message)
+    private inline fun debugMessage(message: () -> String) = debug.message(message)
 
 
     @Subscription(receiveCancelled = true)
@@ -169,14 +163,14 @@ public object GuildAPI {
             return
         }
 
-        guildMessageRegex.findOrNull(event.component, "name") { [name] ->
+        guildMessageRegex.find(event.component, "name") { [name] ->
             val username = name.stripped
-            val uuid = CommonRegexes.getUuidFromViewProfile(name) ?: return@findOrNull
+            val uuid = CommonRegexes.getUuidFromViewProfile(name) ?: return@find
             val [_, updated] = GuildStorage.ensureMemberAdded(username, uuid)
             if (updated) debugMessage { "Added/Updated member: $name [uuid: $uuid]" }
             else debugMessage { "Member already exists: $name [uuid: $uuid]" }
             PlayerCacheStorage.updatePlayer(uuid, username)
-        } ?: return
+        }.onTrue { return }
 
         findWhen(text) {
             case(guildOnlineJoinLeaveRegex, "name", "action") { [name, action] ->

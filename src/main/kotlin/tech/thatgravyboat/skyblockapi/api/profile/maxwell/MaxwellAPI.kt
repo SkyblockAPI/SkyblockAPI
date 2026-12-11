@@ -24,7 +24,6 @@ import tech.thatgravyboat.skyblockapi.impl.debug.ItemDebugAttachable
 import tech.thatgravyboat.skyblockapi.impl.debug.ItemDebugCategory
 import tech.thatgravyboat.skyblockapi.impl.debug.addDebugString
 import tech.thatgravyboat.skyblockapi.utils.container.ContainerRegion
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugString
 import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.addIfNotNull
 import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
@@ -220,18 +219,18 @@ public data object MaxwellAPI : ItemDebugCategory {
         if (newStone != null) run {
             val newMaxwellPower = MaxwellPowers.getByName(newStone)
             MaxwellStorage.updatePower(newMaxwellPower)
-            debugString(loadoutDebug) { "Set power stone to ${newMaxwellPower.internalName}" }
+            loadoutDebug.message { "Set power stone to ${newMaxwellPower.internalName}" }
         }
 
         val newTuningTemplate = event.new?.tunings?.value
         if (newTuningTemplate != null) run {
             val newTemplate = tuningTemplates.find { it.index == newTuningTemplate }
             if (newTemplate == null) {
-                debugString(loadoutDebug) { "Unknown tuning template $newTemplate" }
+                loadoutDebug.message { "Unknown tuning template $newTemplate" }
                 return@run
             }
             MaxwellStorage.updateTunings(newTemplate.tunings)
-            debugString(loadoutDebug) {
+            loadoutDebug.message {
                 "Set new tunings to template #$newTuningTemplate: ${newTemplate.tunings}"
             }
         }
@@ -298,7 +297,7 @@ public data object MaxwellAPI : ItemDebugCategory {
         if (itemModel == Items.DYE.gray) {
             val familyName = RepoAccessoryData.getFamilyFromItemName(item.cleanName)?.name
             if (familyName == null) {
-                debugString(missingFamiliesToggle) { "Unknown accessory family for accessory ${item.cleanName}" }
+                missingFamiliesToggle.message { "Unknown accessory family for accessory ${item.cleanName}" }
                 event.addDebugString { "Unknown accessory family" }
                 return true
             }
@@ -307,12 +306,12 @@ public data object MaxwellAPI : ItemDebugCategory {
 
         } else if (isAccessory(item)) {
             val id = item.getSkyBlockId() ?: run {
-                debugString(missingFamiliesToggle) { "Accessory without id: ${item.cleanName}" }
+                missingFamiliesToggle.message { "Accessory without id: ${item.cleanName}" }
                 return true
             }
             val family = RepoAccessoryData.getFamilyFromItemId(id)
             val familyName = family?.name ?: run {
-                debugString(missingFamiliesToggle) { "Unknown accessory family for accessory ${item.cleanName} [${id.rootId}]" }
+                missingFamiliesToggle.message { "Unknown accessory family for accessory ${item.cleanName} [${id.rootId}]" }
                 event.addDebugString { "Unknown accessory family for ${id.rootId}, using id as family" }
 
                 return@run id.cleanId
@@ -322,7 +321,7 @@ public data object MaxwellAPI : ItemDebugCategory {
             MaxwellStorage.updateAccessory(familyName, item)
             event.addDebugString { "Accessory of family $familyName" + if (tier != null) " (tier $tier)" else "" }
         } else {
-            debugString(missingFamiliesToggle) { "Unknown item in accessory bag gui: ${item.cleanName}" }
+            missingFamiliesToggle.message { "Unknown item in accessory bag gui: ${item.cleanName}" }
         }
         return true
     }

@@ -32,7 +32,6 @@ import tech.thatgravyboat.skyblockapi.impl.tagkey.ItemTag
 import tech.thatgravyboat.skyblockapi.utils.codecs.CodecUtils
 import tech.thatgravyboat.skyblockapi.utils.codecs.IncludedCodecs
 import tech.thatgravyboat.skyblockapi.utils.command.mapped
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugComponent
 import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
 import tech.thatgravyboat.skyblockapi.utils.devutils.entries.DebugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.asInt
@@ -342,7 +341,7 @@ public data object AttributeAPI : ItemDebugCategory {
     }
 
     internal fun addOwnedAttributeAmount(id: SkyBlockId, amount: Int) {
-        debugComponent(debugToggle) {
+        debugToggle.message {
             Text.of("Owned ") {
                 append(id.toItem().hoverName)
                 if (amount >= 0) {
@@ -363,7 +362,7 @@ public data object AttributeAPI : ItemDebugCategory {
     internal fun removeOwnedAttributeAmount(id: SkyBlockId, amount: Int) = addOwnedAttributeAmount(id, -amount)
 
     internal fun addSyphonedAttributeAmount(id: SkyBlockId, amount: Int) {
-        debugComponent(debugToggle) {
+        debugToggle.message {
             Text.of("Syphoned ") {
                 append(id.toItem().hoverName)
                 if (amount >= 0) {
@@ -484,7 +483,7 @@ public data object AttributeAPI : ItemDebugCategory {
             used.add(id)
             val data = getData(id)
             if (data.syphoned != amount && data.lastUpdated.since() >= 5.minutes) {
-                debugComponent(debugToggle) {
+                debugToggle.message {
                     Text.of("Set syphoned from pv ") {
                         append(id.toItem().hoverName)
                         append(" +$amount") { this.color = TextColor.GREEN }
@@ -506,7 +505,7 @@ public data object AttributeAPI : ItemDebugCategory {
             used.add(id)
             val data = getData(id)
             if (data.owned != amount && data.lastUpdated.since() >= 5.minutes) {
-                debugComponent(debugToggle) {
+                debugToggle.message {
                     Text.of("Set owned from pv ") {
                         append(id.toItem().hoverName)
                         append(" +$amount") { this.color = TextColor.GREEN }
