@@ -2926,6 +2926,7 @@ public final class tech/thatgravyboat/skyblockapi/api/events/info/TabWidget : ja
 	public static final field JACOBS_CONTEST Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field MINING_EVENT Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field MINIONS Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
+	public static final field MIRIA_CONTEST Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field MOONGLADE_BEACON Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field PARTY Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field PESTS Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
