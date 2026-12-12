@@ -23,7 +23,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI;
 import tech.thatgravyboat.skyblockapi.api.events.render.HudElement;
 import tech.thatgravyboat.skyblockapi.api.events.render.RenderHudElementEvent;
-import tech.thatgravyboat.skyblockapi.api.events.render.RenderHudEvent;
 import tech.thatgravyboat.skyblockapi.api.item.VisualItemAccessor;
 
 //? if <26.4
@@ -40,17 +39,6 @@ public abstract class HudMixin {
 
     @Shadow
     private int toolHighlightTimer;
-
-    @Inject(method = "extractSleepOverlay", at = @At("HEAD"))
-    //~ if >=26.4 ', DeltaTracker delta, CallbackInfo' -> ', CallbackInfo'
-    private void onRenderSleepOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-        if (this.isHidden()) {
-            return;
-        }
-        //~ if >=26.4 'delta' -> 'graphics.deltaTracker()'
-        float partialTicks = graphics.deltaTracker().getGameTimeDeltaPartialTick(false);
-        new RenderHudEvent(graphics, partialTicks).post(SkyBlockAPI.getEventBus());
-    }
 
     @WrapWithCondition(
         method = "extractHotbarAndDecorations",

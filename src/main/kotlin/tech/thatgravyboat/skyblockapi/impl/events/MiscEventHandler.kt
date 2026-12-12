@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents
 import net.fabricmc.fabric.api.event.Event
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback
@@ -35,6 +37,7 @@ import tech.thatgravyboat.skyblockapi.api.events.level.RightClickEntityEvent
 import tech.thatgravyboat.skyblockapi.api.events.level.RightClickItemEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.ServerDisconnectEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterCommandsEvent
+import tech.thatgravyboat.skyblockapi.api.events.render.RenderHudEvent
 import tech.thatgravyboat.skyblockapi.api.events.render.RenderWorldEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.ItemDebugTooltipEvent
 import tech.thatgravyboat.skyblockapi.api.events.time.TickEvent
@@ -109,6 +112,17 @@ public object MiscEventHandler {
             blocksClicked.put(pos, Unit)
             lastBlockClicked = pos
             InteractionResult.PASS
+        }
+
+        HudElementRegistry.attachElementBefore(
+            VanillaHudElements.SLEEP,
+            SkyBlockAPI.id("render_gui"),
+            //~ if >= 26.4 'graphics, delta' -> 'graphics'
+        ) { graphics ->
+            if (McClient.hud.isHidden) return@attachElementBefore
+            //~ if >= 26.4 'delta' -> 'graphics.deltaTracker()'
+            val partialTicks: Float = graphics.deltaTracker().getGameTimeDeltaPartialTick(false)
+            RenderHudEvent(graphics, partialTicks).post(SkyBlockAPI.eventBus)
         }
 
         LevelRenderEvents.BEFORE_GIZMOS.register { ctx ->
