@@ -54,6 +54,7 @@ public enum class TabWidget(@Language("RegExp") regex: String) {
 
     // Foraging
     AGATHA_CONTEST("Agatha's Contest:"),
+    MIRIA_CONTEST("Miria's Contest:"),
     STARBORN_TEMPLE("Starborn Temple:"),
     FOREST_WHISPERS("Forest Whispers: (?<amount>[\\dkmbKMB,.]+)"),
     DESERT_WHISPERS("Desert Whispers: (?<amount>[\\dkmbKMB,.]+)"),
