@@ -1,12 +1,12 @@
 package tech.thatgravyboat.skyblockapi.utils.extentions
 
-import net.minecraft.client.gui.components.inventory.SlotGroup
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.world.inventory.Slot
 import tech.thatgravyboat.skyblockapi.mixins.accessors.AbstractContainerScreenAccessor
 
-//? if >= 26.4
+//? if >= 26.4 {
 import net.minecraft.client.gui.components.inventory.SlotWidget
+import net.minecraft.client.gui.components.inventory.SlotGroup//?}
 
 /**
  * This contains extensions of which accessors or interfaces are injected on vanilla classes.
