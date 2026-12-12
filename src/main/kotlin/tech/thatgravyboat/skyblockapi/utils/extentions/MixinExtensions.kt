@@ -13,16 +13,16 @@ import net.minecraft.client.gui.components.inventory.SlotGroup//?}
  */
 
 public fun AbstractContainerScreen<*>.getHoveredSlot(): Slot? {
-    //? if < 26.4
-    //return (this as AbstractContainerScreenAccessor).hoveredSlot
-    //? else
+    //? if >= 26.4 {
     return this.children().flatMap {
         when (it) {
             is SlotWidget -> listOf(it)
             is SlotGroup -> it.children()
             else -> emptyList()
         }
-    }.find { it.isHovered }?.slot()
+    }.find { it.isHighlighted }?.slot()
+    //?} else
+    //return (this as AbstractContainerScreenAccessor).hoveredSlot
 }
 
 public val AbstractContainerScreen<*>.left: Int get() = (this as AbstractContainerScreenAccessor).leftPos
