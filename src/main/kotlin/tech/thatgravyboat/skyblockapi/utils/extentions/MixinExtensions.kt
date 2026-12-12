@@ -1,5 +1,6 @@
 package tech.thatgravyboat.skyblockapi.utils.extentions
 
+import net.minecraft.client.gui.components.inventory.SlotGroup
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.world.inventory.Slot
 import tech.thatgravyboat.skyblockapi.mixins.accessors.AbstractContainerScreenAccessor
@@ -15,7 +16,13 @@ public fun AbstractContainerScreen<*>.getHoveredSlot(): Slot? {
     //? if < 26.4
     //return (this as AbstractContainerScreenAccessor).hoveredSlot
     //? else
-    return this.children().filterIsInstance<SlotWidget>().find { it.isHovered }?.slot()
+    return this.children().flatMap {
+        when (it) {
+            is SlotWidget -> listOf(it)
+            is SlotGroup -> it.children()
+            else -> emptyList()
+        }
+    }.find { it.isHovered }?.slot()
 }
 
 public val AbstractContainerScreen<*>.left: Int get() = (this as AbstractContainerScreenAccessor).leftPos
