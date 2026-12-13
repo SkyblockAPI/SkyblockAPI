@@ -116,6 +116,7 @@ tasks.named<ProcessResources>("processResources") {
     val replacements = mapOf(
         "version" to project.version,
         "minecraft_range" to range,
+        "fabric_api" to versionedCatalog.versions["fabric.api"],
         "fabric_lang_kotlin" to versionedCatalog.versions["fabric.language.kotlin"],
         "hypixel_mod_api" to versionedCatalog.versions["hypixel.modapi.fabric"],
         "fabric_loader" to versionedCatalog.versions["fabric.loader"],
