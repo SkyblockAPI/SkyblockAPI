@@ -23,7 +23,6 @@ import tech.thatgravyboat.skyblockapi.utils.devutils.entries.DebugSelect
 import tech.thatgravyboat.skyblockapi.utils.devutils.entries.DebugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.mapValuesNotNull
 import tech.thatgravyboat.skyblockapi.utils.text.Text
-import tech.thatgravyboat.skyblockapi.utils.text.Text.send
 import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import java.nio.file.Path
@@ -308,29 +307,30 @@ public abstract class DevUtils {
     public abstract val commandName: String
     public abstract fun send(component: MutableComponent)
 
+    @Deprecated("Use the function inside DebugToggle instead", ReplaceWith("toggle.message(provider)"))
     @JvmName("debugMessageString")
     public inline fun debugString(toggle: DebugToggle, provider: () -> String) {
         contract {
             callsInPlace(provider, InvocationKind.AT_MOST_ONCE)
         }
-        debugMessage(toggle) { Text.of(provider()) }
+        toggle.message(provider)
     }
 
+    @Deprecated("Use the function inside DebugToggle instead", ReplaceWith("toggle.message(provider)"))
     @JvmName("debugMessageComponent")
     public inline fun debugComponent(toggle: DebugToggle, provider: () -> Component) {
         contract {
             callsInPlace(provider, InvocationKind.AT_MOST_ONCE)
         }
-        debugMessage(toggle) { provider().copy() }
+        toggle.message(provider)
     }
 
+    @Deprecated("Use the function inside DebugToggle instead", ReplaceWith("toggle.message(provider)"))
     public inline fun debugMessage(toggle: DebugToggle, provider: () -> MutableComponent) {
         contract {
             callsInPlace(provider, InvocationKind.AT_MOST_ONCE)
         }
-        if (toggle.get()) {
-            Text.join("<", toggle.prefix, "> ", provider()).send()
-        }
+        toggle.message(provider)
     }
 
     init {

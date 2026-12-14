@@ -16,19 +16,23 @@ import tech.thatgravyboat.skyblockapi.api.events.hypixel.GuildEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.ServerDisconnectEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.PlayerCacheUpdate
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
+import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
+import tech.thatgravyboat.skyblockapi.utils.extentions.pluralize
 import tech.thatgravyboat.skyblockapi.utils.extentions.toIntValue
 import tech.thatgravyboat.skyblockapi.utils.regex.CommonRegexes
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.find
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findGroup
-import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findThenNull
 import tech.thatgravyboat.skyblockapi.utils.regex.component.find
 import tech.thatgravyboat.skyblockapi.utils.regex.component.toComponentRegex
+import tech.thatgravyboat.skyblockapi.utils.regex.findWhen
 import tech.thatgravyboat.skyblockapi.utils.text.Text
+import tech.thatgravyboat.skyblockapi.utils.text.Text.clickToCopyClipboard
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.bold
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
+import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.hover
 import tech.thatgravyboat.skyblockapi.utils.text.TextUtils.splitLines
 import java.util.UUID
 
@@ -47,6 +51,10 @@ public object FriendsAPI {
     private val removedFriendRegex = regexGroup.create(
         "remove",
         "^You removed (?:\\[.+] )?(?<name>[a-zA-Z0-9_]+) from your friends list!",
+    )
+    private val otherRemoveFriendRegex = regexGroup.create(
+        "other.remove",
+        "^(?:\\[.+] )?(?<name>[a-zA-Z0-9_]+) removed you from their friends list!"
     )
 
     private val addedBestFriendRegex = regexGroup.create(
@@ -91,10 +99,25 @@ public object FriendsAPI {
     public fun getFriend(name: String): Friend? = FriendStorage.getFriend(name)
 
     // Dealing with friends list
-    private var currentPage: Int = 0
-    private var maxPage: Int = 0
+    private val seenPages = mutableSetOf<Int>()
+    private var maxPage: Int? = null
     private var isInFriendsList = false
     private val foundFriends: MutableSet<String> = mutableSetOf()
+
+    private val debug = debugToggle("friends_api", "Allows you to see what messages get detected by FriendsAPI, and what they do")
+
+    /** Sends [message] as a debug message with some information about [friend] as hover */
+    private inline fun friendDebugMessage(friend: Friend, message: () -> String) {
+        debug.message {
+            Text.of(message()) {
+                hover = Text.multiline(
+                    "uuid: ${friend.uuid}",
+                    "bestFriend: ${friend.bestFriend}",
+                    "nick: ${friend.nickname}",
+                )
+            }
+        }
+    }
 
     @Subscription(priority = Int.MIN_VALUE)
     internal fun onChat(event: ChatReceivedEvent.Pre) {
@@ -113,10 +136,21 @@ public object FriendsAPI {
     private fun onGuildMember() = resetListSearch()
 
     private fun resetListSearch() {
-        currentPage = 0
-        maxPage = 0
+        if (isInFriendsList) debug.message { "Resetting friend list search state" }
+        seenPages.clear()
+        maxPage = null
         isInFriendsList = false
         foundFriends.clear()
+    }
+
+    private fun updateFriend(name: String, bestFriend: Boolean) {
+        val [friend, updated] = FriendStorage.updateFriend(
+            name = name,
+            uuid = PlayerCacheStorage.getPlayerUUID(name),
+            bestFriend = bestFriend
+        )
+        if (updated) friendDebugMessage(friend) { "Updated friend: ${friend.name}" }
+        else friendDebugMessage(friend) { "Didn't update friend: ${friend.name}" }
     }
 
     private fun handleFriendsList(components: List<Component>): Boolean {
@@ -124,12 +158,16 @@ public object FriendsAPI {
         return pageFriendsListRegex.find(secondLine.stripped, "current", "max") { [current, max] ->
             val currentPos = current.toIntValue()
             val maxPos = max.toIntValue()
-            if (maxPage == 0) maxPage = maxPos
 
-            if (maxPos != maxPage || currentPage + 1 != currentPos) {
+            seenPages.add(currentPos)
+            if (maxPage == null) {
+                debug.message { "Starting friend list search state with $maxPos pages" }
+                maxPage = maxPos
+            }
+
+            if (maxPos != maxPage) {
                 resetListSearch()
             } else {
-                currentPage = currentPos
                 maxPage = maxPos
                 isInFriendsList = true
             }
@@ -155,12 +193,21 @@ public object FriendsAPI {
                     if (uuid != null) PlayerCacheStorage.updatePlayer(uuid, name)
                     else uuid = PlayerCacheStorage.getPlayerUUID(name)
 
-                    FriendStorage.updateFriend(name, uuid, isBestFriend, nick)
+                    val [friend, updated] = FriendStorage.updateFriend(name, uuid, isBestFriend, nick)
+                    if (updated) friendDebugMessage(friend) { "Updated friend: ${friend.name}" }
+                    else friendDebugMessage(friend) { "Didn't update friend: ${friend.name}" }
                     foundFriends += name
                 }
             }
 
-            if (isInFriendsList && currentPage == maxPage) {
+            if (isInFriendsList && seenPages.size == maxPage) {
+                debug.message {
+                    val friendsToRemove = friends.mapTo(mutableSetOf(), Friend::name) - foundFriends
+                    val size = friendsToRemove.size
+                    Text.of("Finished going through all friends list uninterrupted, removing $size ${pluralize(size, "friend")}") {
+                        if (friendsToRemove.isNotEmpty()) clickToCopyClipboard("Removed friends") { friendsToRemove.joinToString("\n") }
+                    }
+                }
                 FriendStorage.removeFriends { it.name !in foundFriends }
                 resetListSearch()
             }
@@ -168,31 +215,39 @@ public object FriendsAPI {
     }
 
     private fun handleSingleLine(component: Component): Boolean {
-        return handleMessage(component).also { if (it) resetListSearch() }
+        return handleMessage(component.stripped).also { if (it) resetListSearch() }
     }
 
-    private fun handleMessage(component: Component): Boolean {
-        val message = component.stripped
-        friendJoinLeaveRegex.findThenNull(message, "name", "action") { [name, action] ->
-            val friend = FriendStorage.addIfAbsent(name)
-            val joined = action == "joined"
+    private fun handleMessage(message: String): Boolean {
+        return findWhen(message) {
+            case(friendJoinLeaveRegex, "name", "action") { [name, action] ->
+                val friend = FriendStorage.addIfAbsent(name)
+                val joined = action == "joined"
 
-            if (joined) FriendEvent.Join(friend).post()
-            else FriendEvent.Leave(friend).post()
-        } ?: return true
-        addedFriendRegex.findThenNull(message, "name") { [name] ->
-            FriendStorage.updateFriend(name = name, bestFriend = false)
-        } ?: return true
-        removedFriendRegex.findThenNull(message, "name") { [name] ->
-            FriendStorage.removeFriend(name)
-        } ?: return true
-        addedBestFriendRegex.findThenNull(message, "name") { [name] ->
-            FriendStorage.updateFriend(name = name, bestFriend = true)
-        } ?: return true
-        removeBestFriendRegex.findThenNull(message, "name") { [name] ->
-            FriendStorage.updateFriend(name = name, bestFriend = false)
-        } ?: return true
-        return false
+                if (joined) FriendEvent.Join(friend).post()
+                else FriendEvent.Leave(friend).post()
+                friendDebugMessage(friend) { "Online status update: ${friend.name} ($action)" }
+            }
+            case(addedFriendRegex, "name") { [name] ->
+                updateFriend(name, bestFriend = false)
+            }
+            case(removedFriendRegex, "name") { [name] ->
+                val updated = FriendStorage.removeFriend(name)
+                if (updated) debug.message { "Removed friends with name: $name" }
+                else debug.message { "No friends existed with name: $name" }
+            }
+            case(otherRemoveFriendRegex, "name") { [name] ->
+                val updated = FriendStorage.removeFriend(name)
+                if (updated) debug.message { "Removed friends with name: $name" }
+                else debug.message { "No friends existed with name: $name" }
+            }
+            case(addedBestFriendRegex, "name") { [name] ->
+                updateFriend(name, bestFriend = true)
+            }
+            case(removeBestFriendRegex, "name") { [name] ->
+                updateFriend(name, bestFriend = true)
+            }
+        }
     }
 
     @Subscription
@@ -206,7 +261,7 @@ public object FriendsAPI {
                 callback {
                     val name = StringArgumentType.getString(this, "name") ?: return@callback
                     FriendStorage.removeFriend(name)
-                    FriendStorage.addFriend(name)
+                    FriendStorage.forceAddFriend(name)
                     Text.sendDebug("Added $name to friends list.")
                 }
             }

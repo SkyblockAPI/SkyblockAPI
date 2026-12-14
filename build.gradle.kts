@@ -82,6 +82,7 @@ tasks.withType<KotlinCompile>().configureEach {
             "kotlin.ExperimentalVersionOverloading",
             "kotlin.time.ExperimentalTime",
             "kotlin.contracts.ExperimentalContracts",
+            "kotlin.ExperimentalStdlibApi",
         )
         allWarningsAsErrors = true
         extraWarnings = true

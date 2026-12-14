@@ -9,7 +9,10 @@ import net.minecraft.world.item.component.ResolvableProfile
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.impl.events.chat.setMessageId
 import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
+import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.appendLine
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
+import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.hover
+import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.onClick
 
 public object Text {
 
@@ -92,6 +95,23 @@ public object Text {
             init.invoke(this)
         }
 
+    internal fun MutableComponent.clickToCopyClipboard(name: String, clipboard: () -> String) {
+        val hoverText = of("Copy $name to clipboard!")
+        hover = hover?.copy()?.appendLine()?.append(hoverText) ?: hoverText
+        onClick {
+            copyToClipboard(name, clipboard())
+        }
+    }
+
+    internal fun copyToClipboard(name: String, clipboard: String) {
+        McClient.clipboard = clipboard
+        sendDebug("Copied $name to clipboard!") {
+            hover = of("Click to copy again", TextColor.YELLOW)
+            onClick {
+                copyToClipboard(name, clipboard)
+            }
+        }
+    }
     internal fun sendDebug(text: String = "", init: MutableComponent.() -> Unit = {}) = debug(text, init).send()
     internal fun Component.sendWithPrefix() = join(CommonText.PREFIX, CommonText.SPACE, this).send()
     internal fun Component.sendWithPrefix(id: String) = join(CommonText.PREFIX, CommonText.SPACE, this).send(id)

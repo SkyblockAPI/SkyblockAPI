@@ -23,7 +23,6 @@ import tech.thatgravyboat.skyblockapi.helpers.McLevel
 import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.platform.identifier
 import tech.thatgravyboat.skyblockapi.utils.ApiDebug
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugString
 import tech.thatgravyboat.skyblockapi.utils.devutils.debugSelect
 import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
@@ -187,7 +186,7 @@ public object LocationAPI {
             val knownArea = SkyBlockAreas.registeredAreas.entries.find { it.value.name == location } != null
             if (!knownArea) {
                 if (unknownAreas.getOrPut(island, ::mutableSetOf).add(location)) {
-                    debugString(unknownAreasDebug) { "Unknown area detected: '$location'" }
+                    unknownAreasDebug.message { "Unknown area detected: '$location'" }
                 }
             }
         }

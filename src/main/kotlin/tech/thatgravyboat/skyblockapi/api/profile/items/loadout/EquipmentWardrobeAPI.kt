@@ -18,7 +18,6 @@ import tech.thatgravyboat.skyblockapi.api.profile.items.equipment.EquipmentSlot
 import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.LoadoutAPI.loadoutDebug
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.impl.tagkey.ItemTag
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugString
 import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
 import tech.thatgravyboat.skyblockapi.utils.extentions.roundToNextMultipleOf
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
@@ -164,7 +163,7 @@ public object EquipmentWardrobeAPI {
     internal fun onLoadoutSwitch() {
         LoadoutStorage.equipment?.currentSlot = event.new?.equipment.value() ?: return
         if (currentSlot != -1) EquipmentStorage.setEquipment(LoadoutStorage.equipment?.slots[currentSlot!!])
-        debugString(loadoutDebug) { "Setting equipment!" }
+        loadoutDebug.message { "Setting equipment!" }
     }
 
 

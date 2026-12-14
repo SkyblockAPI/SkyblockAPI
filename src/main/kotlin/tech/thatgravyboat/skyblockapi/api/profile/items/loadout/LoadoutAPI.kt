@@ -15,7 +15,6 @@ import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
 import tech.thatgravyboat.skyblockapi.impl.debug.ItemDebugCategory
 import tech.thatgravyboat.skyblockapi.impl.debug.addDebugString
 import tech.thatgravyboat.skyblockapi.utils.container.ContainerRegion
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugString
 import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
 import tech.thatgravyboat.skyblockapi.utils.extentions.get
@@ -187,7 +186,7 @@ public data object LoadoutAPI : ItemDebugCategory {
         val previous = this.storage?.slots?.get(this.storage?.currentSlot)
         this.storage?.currentSlot = new.id
         LoadoutStorage.save()
-        debugString(loadoutDebug) { "Posting event!" }
+        loadoutDebug.message { "Posting event!" }
         LoadoutChangeEvent(previous, new).post()
     }
 
