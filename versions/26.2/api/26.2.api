@@ -10346,6 +10346,8 @@ public final class tech/thatgravyboat/skyblockapi/utils/devutils/entries/DebugTo
 	public final fun getValue (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Z
 	public final fun getValue (Ljava/lang/Void;Lkotlin/reflect/KProperty;)Z
 	public fun hasDescription ()Z
+	public final fun message (Lkotlin/jvm/functions/Function0;)V
+	public final fun messageString (Lkotlin/jvm/functions/Function0;)V
 	public final fun reset ()V
 	public final fun set (Z)V
 	public fun splitLocation ()Ljava/util/List;
