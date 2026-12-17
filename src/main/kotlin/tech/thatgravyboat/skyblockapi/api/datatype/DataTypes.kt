@@ -1,6 +1,8 @@
 package tech.thatgravyboat.skyblockapi.api.datatype
 
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.item.Item
+import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.data.SkyBlockCategory
 import tech.thatgravyboat.skyblockapi.api.data.SkyBlockRarity
 import tech.thatgravyboat.skyblockapi.api.datatype.defaults.GemstoneSlotData
@@ -77,6 +79,15 @@ public object DataTypes {
     public val DOWSING_MODE: DataType<String> = GenericDataTypes.DOWSING_MODE
     public val HONEY_POT_USES: DataType<Int> = GenericDataTypes.HONEY_POT_USES
     public val CAKE_BAG_YEARS: DataType<List<Int>> = GenericDataTypes.CAKE_BAG_YEARS
+    public val CAKE_BAG_ITEMS: DataType<List<ItemStack>> = GenericDataTypes.CAKE_BAG_ITEMS
+    public val BUILDER_RULER_CONTENT: DataType<CompoundTag> = GenericDataTypes.BUILDER_RULER_CONTENT
+    public val BUILDER_RULER_ITEMS: DataType<List<ItemStack>> = GenericDataTypes.BUILDER_RULER_ITEMS
+    public val BUILDER_WAND_CONTENT: DataType<CompoundTag> = GenericDataTypes.BUILDER_WAND_CONTENT
+    public val BUILDER_WAND_ITEMS: DataType<List<ItemStack>> = GenericDataTypes.BUILDER_WAND_ITEMS
+    public val BASKET_OF_SEEDS_CONTENT: DataType<CompoundTag> = GenericDataTypes.BASKET_OF_SEEDS_CONTENT
+    public val BASKET_OF_SEEDS_ITEMS: DataType<List<ItemStack>> = GenericDataTypes.BASKET_OF_SEEDS_ITEMS
+    public val NETHER_WART_POUCH_CONTENT: DataType<CompoundTag> = GenericDataTypes.NETHER_WART_POUCH_CONTENT
+    public val NETHER_WART_POUCH_ITEMS: DataType<List<ItemStack>> = GenericDataTypes.NETHER_WART_POUCH_ITEMS
 
     public val USED_RUNE: DataType<SkyBlockId> = GenericDataTypes.USED_RUNE
     public val HELMET_SKIN: DataType<String> = GenericDataTypes.HELMET_SKIN
