@@ -1,6 +1,7 @@
 package tech.thatgravyboat.skyblockapi.api.location
 
 import me.owdding.ktcodecs.GenerateCodec
+import tech.thatgravyboat.skyblockapi.RemoveNextVersion
 
 @GenerateCodec
 public data class SkyBlockArea(val name: String) {
@@ -79,6 +80,7 @@ public object SkyBlockAreas {
     public val CARNIVAL: SkyBlockArea = register("carnival", "Carnival")
     public val FORAGING_CAMP: SkyBlockArea = register("foraging_camp", "Foraging Camp")
     public val CATACOMBS_ENTRANCE: SkyBlockArea = register("catacombs_entrance", "Catacombs Entrance")
+    public val DARK_AUCTION: SkyBlockArea = register("dark_auction", "Dark Auction")
     //endregion
 
     //region Dungeon Hub
@@ -89,6 +91,8 @@ public object SkyBlockAreas {
     public val WYLD_WOODS: SkyBlockArea = register("wyld_woods", "Wyld Woods")
     public val THE_BASTION: SkyBlockArea = register("the_bastion", "The Bastion")
     public val BROKEN_CAGE: SkyBlockArea = register("broken_cage", "Broken Cage")
+    public val ENIGMAS_CRIB: SkyBlockArea = register("enigmas_crib", "Enigma's Crib")
+    public val PUMPGROTTO: SkyBlockArea = register("pumpgrotto", "Pumpgrotto")
     public val SHIFTED_TAVERN: SkyBlockArea = register("shifted_tavern", "Shifted Tavern")
     public val BLACK_LAGOON: SkyBlockArea = register("black_lagoon", "Black Lagoon")
     public val LAGOON_CAVE: SkyBlockArea = register("lagoon_cave", "Lagoon Cave")
@@ -100,41 +104,57 @@ public object SkyBlockAreas {
     public val DOPLHIN_TRAINER: SkyBlockArea = register("dolphin_trainer", "Dolphin Trainer")
     public val INFESTED_HOUSE: SkyBlockArea = register("infested_house", "Infested House")
     public val DREADFARM: SkyBlockArea = register("dreadfarm", "Dreadfarm")
+    public val GREAT_BEANSTALK: SkyBlockArea = register("great_beanstalk", "Great Beanstalk")
     public val MIRRORVERSE: SkyBlockArea = register("mirrorverse", "Mirrorverse")
     public val CAKE_HOUSE: SkyBlockArea = register("cake_house", "Cake House")
     public val VILLAGE_PLAZA: SkyBlockArea = register("village_plaza", "Village Plaza")
+    public val LONELY_TERRACE: SkyBlockArea = register("lonely_terrace", "Lonely Terrace")
     public val MURDER_HOUSE: SkyBlockArea = register("murder_house", "Murder House")
     public val TAYLORS: SkyBlockArea = register("taylors", "Taylor's")
     public val HALF_EATEN_CAVE: SkyBlockArea = register("half_eaten_cave", "Half-Eaten Cave")
+    public val YOUR_ISLAND: SkyBlockArea = register("your_island", "\"Your\" Island")
     public val BOOK_IN_A_BOOK: SkyBlockArea = register("book_in_a_book", "Book in a Book")
+    public val DEJA_VU_ALLEY: SkyBlockArea = register("deja_vu_alley", "Déjà Vu Alley")
     public val EMPTY_BANK: SkyBlockArea = register("empty_bank", "Empty Bank")
     public val BARRIER_STREET: SkyBlockArea = register("barrier_street", "Barrier Street")
     public val BARRY_CENTER: SkyBlockArea = register("barry_center", "Barry Center")
     public val BARRY_HQ: SkyBlockArea = register("barry_hq", "Barry HQ")
     public val RIFT_GALLERY: SkyBlockArea = register("rift_gallery", "Rift Gallery")
     public val RIFT_GALLERY_ENTRANCE: SkyBlockArea = register("rift_gallery_entrance", "Rift Gallery Entrance")
+    public val LIVING_CAVE: SkyBlockArea = register("living_cave", "Living Cave")
+    public val LIVING_STILLNESS: SkyBlockArea = register("living_stillness", "Living Stillness")
     public val THE_MOUNTAINTOP: SkyBlockArea = register("the_mountaintop", "The Mountaintop")
     public val WIZARDMAN_BUREAU: SkyBlockArea = register("wizardman_bureau", "Wizardman Bureau")
     public val THE_VENTS: SkyBlockArea = register("the_vents", "The Vents")
     public val CEREBRAL_CITADEL: SkyBlockArea = register("cerebral_citadel", "Cerebral Citadel")
     public val WALK_OF_FAME: SkyBlockArea = register("walk_of_fame", "Walk of Fame")
+    public val WIZARDMAN_BRAWL: SkyBlockArea = register("wizardman_brawl", "Wizardman Brawl")
     public val TRIAL_GROUNDS: SkyBlockArea = register("trial_grounds", "Trial Grounds")
     public val CONTINUUM: SkyBlockArea = register("continuum", "Continuum")
     public val TIME_CHAMBER: SkyBlockArea = register("time_chamber", "Time Chamber")
+    public val TIME_TORN_ISLES: SkyBlockArea = register("time_torn_isles", "Time-Torn Isles")
+    public val ROSES_END: SkyBlockArea = register("roses_end", "Rose's End")
 
     //region Rift-Slayer
     public val PHOTON_PATHWAY: SkyBlockArea = register("photon_pathway", "Photon Pathway")
     public val STILLGORE_CHATEAU: SkyBlockArea = register("stillgore_chateau", "Stillgore Château")
     public val OUBLIETTE: SkyBlockArea = register("oubliette", "Oubliette")
-    public val FAIRYLOSOPHER_TOWER: SkyBlockArea = register("fairylosopher_tower", "Fairylosopher Tower")
+
+    //? if < 27.1 {
+    @Deprecated(message = "Use FAIRYLOSOPHY_TOWER instead", replaceWith = ReplaceWith("SkyBlockAreas.FAIRYLOSOPHY_TOWER"))
+    public val FAIRYLOSOPHER_TOWER: SkyBlockArea get() = FAIRYLOSOPHY_TOWER
+    //? }
+
+    public val FAIRYLOSOPHY_TOWER: SkyBlockArea = register("fairylosophy_tower", "Fairylosophy Tower")
     //endregion
     //endregion
 
-    //region Dwarves
+    //region Glacite Tunnels
     public val BASECAMP: SkyBlockArea = register("basecamp", "Dwarven Base Camp")
     public val FOSSIL_RESEARCH: SkyBlockArea = register("fossil_research", "Fossil Research Center")
     public val GLACITE_TUNNELS: SkyBlockArea = register("glacite_tunnels", "Glacite Tunnels")
     public val GREAT_LAKE: SkyBlockArea = register("great_lake", "Great Glacite Lake")
+    public val GRANDPA_WOLFS_CAVE: SkyBlockArea = register("grandpa_wolfs_cave", "Grandpa Wolf's Cave")
     //endregion
 
     //region Crimson
@@ -144,6 +164,7 @@ public object SkyBlockAreas {
     public val CRIMSON_ISLE: SkyBlockArea = register("crimson_isle", "Crimson Isle")
     public val CRIMSON_FIELDS: SkyBlockArea = register("crimson_fields", "Crimson Fields")
     public val BURNING_DESERT: SkyBlockArea = register("burning_desert", "Burning Desert")
+    public val BARBARIAN_OUTPOST: SkyBlockArea = register("barbarian_outpost", "Barbarian Outpost")
     public val DRAGONTAIL: SkyBlockArea = register("dragontail", "Dragontail")
     public val DRAGONTAIL_BLACKSMITH: SkyBlockArea = register("dragontail_blacksmith", "Dragontail Blacksmith")
     public val DRAGONTAIL_BANK: SkyBlockArea = register("dragontail_bank", "Dragontail Bank")
@@ -161,6 +182,7 @@ public object SkyBlockAreas {
     public val FORGOTTEN_SKULL: SkyBlockArea = register("forgotten_skull", "Forgotten Skull")
     public val SCARLETON: SkyBlockArea = register("scarleton", "Scarleton")
     public val COURTYARD: SkyBlockArea = register("courtyard", "Courtyard")
+    public val MAGE_COUNCIL: SkyBlockArea = register("mage_council", "Mage Council")
     public val SCARLETON_BANK: SkyBlockArea = register("scarleton_bank", "Scarleton Bank")
     public val SCARLETON_PLAZA: SkyBlockArea = register("scarleton_plaza", "Scarleton Plaza")
     public val SCARLETON_AUCTION_HOUSE: SkyBlockArea = register("scarleton_auction_house", "Scarleton Auction House")
@@ -181,6 +203,7 @@ public object SkyBlockAreas {
     public val MAGE_OUTPOST: SkyBlockArea = register("mage_outpost", "Mage Outpost")
     public val PLHLEGBLAST_POOL: SkyBlockArea = register("plhlegblast_pool", "Plhlegblast Pool")
     public val AURAS_LAB: SkyBlockArea = register("auras_lab", "Aura's Lab")
+    public val RUINS_OF_ASHFANG: SkyBlockArea = register("ruins_of_ashfang", "Ruins of Ashfang")
     //endregion
 
     //region Jerry
@@ -253,6 +276,8 @@ public object SkyBlockAreas {
     // Golemforge
     public val GOLEMFORGE: SkyBlockArea = register("golemforge", "Golemforge")
     public val GOLEMHEART_MINE: SkyBlockArea = register("golemheart_mine", "Golemheart Mine")
+    public val GOLEMFORGE_BANK: SkyBlockArea = register("golemforge_bank", "Golemforge Bank")
+    public val COLES_HOME: SkyBlockArea = register("coles_home", "Cole's Home")
     public val ROCK_PETTING_ZOO: SkyBlockArea = register("rock_petting_zoo", "Rock Petting Zoo")
     public val POPPY_GARDEN: SkyBlockArea = register("poppy_garden", "Poppy Garden")
     public val RUSTY_CLOSET: SkyBlockArea = register("rusty_closet", "Rusty's Closet")
@@ -264,11 +289,15 @@ public object SkyBlockAreas {
 
     //region Deep Caverns
     public val DEEP_CAVERNS: SkyBlockArea = register("deep_caverns", "Deep Caverns")
+    public val HIDDEN_CAVERN: SkyBlockArea = register("hidden_cavern", "Hidden Cavern")
     public val LAPIS_QUARRY: SkyBlockArea = register("lapis_quarry", "Lapis Quarry")
     public val ENCHANTED_CULTGROUNDS: SkyBlockArea = register("enchanted_cultgrounds", "Enchanted Cultgrounds")
+    public val ENCHANTING_SHOP: SkyBlockArea = register("enchanting_shop", "Enchanting Shop")
     public val CULT_LIBRARY: SkyBlockArea = register("cult_library", "Cult Library")
+    public val CULT_BATHS: SkyBlockArea = register("cult_baths", "Cult Baths")
     public val REDSTONE_CAVERNS: SkyBlockArea = register("redstone_caverns", "Redstone Caverns")
     public val PIGLIN_DEN: SkyBlockArea = register("piglin_den", "Piglin's Den")
+    public val PIGLIN_DEN_BANK: SkyBlockArea = register("piglin_den_bank", "Piglin's Den Bank")
     public val SLIMEHILL: SkyBlockArea = register("slimehill", "Slimehill")
     public val SLIMEHOLD: SkyBlockArea = register("slimehold", "Slimehold")
     public val DIAMOND_RESERVE: SkyBlockArea = register("diamond_reserve", "Diamond Reserve")
@@ -285,6 +314,7 @@ public object SkyBlockAreas {
     //endregion
 
     //region Crystal Hollows
+    public val CRYSTAL_HOLLOWS: SkyBlockArea = register("crystal_hollows", "Crystal Hollows")
     public val CRYSTAL_NUCLEUS: SkyBlockArea = register("crystal_nucleus", "Crystal Nucleus")
     public val GOBLIN_HOLDOUT: SkyBlockArea = register("goblin_holdout", "Goblin Holdout")
     public val GOBLIN_QUEENS_DEN: SkyBlockArea = register("goblin_queens_den", "Goblin Queen's Den")
@@ -308,6 +338,7 @@ public object SkyBlockAreas {
     public val LOTUS_ATOLL: SkyBlockArea = register("lotus_atoll", "Lotus Atoll")
     public val LOTUS_EATERS_CAVE: SkyBlockArea = register("lotus_eaters_cave", "Lotus Eater's Cave")
     public val LOTUS_HIGHLANDS: SkyBlockArea = register("lotus_highlands", "Lotus Highlands")
+    public val TEWTIL_TUNNEL: SkyBlockArea = register("tewtil_tunnel", "Tewtil Tunnel")
     //endregion
 
     //region Galatea
@@ -349,6 +380,7 @@ public object SkyBlockAreas {
     public val FOREST_TEMPLE: SkyBlockArea = register("forest_temple", "Forest Temple")
     public val TRANQUILITY_SANCTUM: SkyBlockArea = register("tranquility_sanctum", "Tranquility Sanctum")
     public val TRANQUIL_PASS: SkyBlockArea = register("tranquil_pass", "Tranquil Pass")
+    public val RESTLESS_CAVE: SkyBlockArea = register("restless_cave", "Restless Cave")
     //endregion
 
     //region Dwarven Mines
@@ -378,11 +410,15 @@ public object SkyBlockAreas {
     public val GOBLIN_BURROWS: SkyBlockArea = register("goblin_burrows", "Goblin Burrows")
     public val IRONMANS_GUILD: SkyBlockArea = register("ironmans_guild", "Ironman's Guild")
     public val GATES_TO_THE_MINES: SkyBlockArea = register("gates_to_the_mines", "Gates to the Mines")
-    public val GRANDPA_WOLFS_CAVE: SkyBlockArea = register("grandpa_wolfs_cave", "Grandpa Wolf's Cave")
     //endregion
 
     //region Torrhus Canyon
-    public val SAFARI_ZONE_ENTRANCE: SkyBlockArea = register("safari_zone_entrance", "Safari Zone Entrance")
+    //? if < 27.1 {
+    @Deprecated("Use CRITTER_SAFARI_ENTRANCE instead", ReplaceWith("SkyBlockAreas.CRITTER_SAFARI_ENTRANCE"))
+    @RemoveNextVersion
+    public val SAFARI_ZONE_ENTRANCE: SkyBlockArea get() = CRITTER_SAFARI_ENTRANCE
+    //? }
+    public val CRITTER_SAFARI_ENTRANCE: SkyBlockArea = register("critter_safari_entrance", "Critter Safari Entrance")
     public val TORRHUS_CANYON: SkyBlockArea = register("torrhus_canyon", "Torrhus Canyon")
     public val TORRHUS_HEIGHTS: SkyBlockArea = register("torrhus_heights", "Torrhus Heights")
     public val TORRHUS_SPRINGS: SkyBlockArea = register("torrhus_springs", "Torrhus Springs")
@@ -393,10 +429,15 @@ public object SkyBlockAreas {
     public val ANTS_CAVE: SkyBlockArea = register("ants_cave", "Ant's Cave")
     public val DESERT_TEMPLE: SkyBlockArea = register("desert_temple", "Desert Temple")
     public val MIRIAS_HUT: SkyBlockArea = register("mirias_hut", "Miria's Hut")
+    public val PANGOLIN_HIDEAWAY: SkyBlockArea = register("pangolin_hideaway", "Pangolin Hideaway")
     //endregion
 
     //region Safari
-    public val SAFARI_ZONE: SkyBlockArea = register("safari_zone", "Safari Zone")
+    //? if < 27.1 {
+    @Deprecated("Use CRITTER_SAFARI instead", ReplaceWith("SkyBlockAreas.CRITTER_SAFARI"))
+    public val SAFARI_ZONE: SkyBlockArea get() = CRITTER_SAFARI
+    //? }
+    public val CRITTER_SAFARI: SkyBlockArea = register("critter_safari", "Critter Safari")
     //endregion
 
     //region Dungeons
