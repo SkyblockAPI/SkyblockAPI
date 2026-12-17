@@ -149,7 +149,7 @@ public object SkyBlockAreas {
     //endregion
     //endregion
 
-    //region Dwarves
+    //region Glacite Tunnels
     public val BASECAMP: SkyBlockArea = register("basecamp", "Dwarven Base Camp")
     public val FOSSIL_RESEARCH: SkyBlockArea = register("fossil_research", "Fossil Research Center")
     public val GLACITE_TUNNELS: SkyBlockArea = register("glacite_tunnels", "Glacite Tunnels")
