@@ -142,10 +142,9 @@ public object SkyBlockAreas {
 
     //? if < 27.1 {
     @Deprecated(message = "Use FAIRYLOSOPHY_TOWER instead", replaceWith = ReplaceWith("SkyBlockAreas.FAIRYLOSOPHY_TOWER"))
-    @RemoveNextVersion
     public val FAIRYLOSOPHER_TOWER: SkyBlockArea get() = FAIRYLOSOPHY_TOWER
-
     //? }
+
     public val FAIRYLOSOPHY_TOWER: SkyBlockArea = register("fairylosophy_tower", "Fairylosophy Tower")
     //endregion
     //endregion
