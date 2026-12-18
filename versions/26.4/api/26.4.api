@@ -9145,6 +9145,7 @@ public final class tech/thatgravyboat/skyblockapi/utils/extentions/GuiGraphicsEx
 	public static final fun scissor (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Lkotlin/jvm/functions/Function0;)V
 	public static final fun translated (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ljava/lang/Number;Ljava/lang/Number;Lkotlin/jvm/functions/Function0;)V
 	public static synthetic fun translated$default (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Ljava/lang/Number;Ljava/lang/Number;Lkotlin/jvm/functions/Function0;ILjava/lang/Object;)V
+	public static final fun withMousePos (Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILkotlin/jvm/functions/Function0;)V
 }
 
 public final class tech/thatgravyboat/skyblockapi/utils/extentions/InstantExtensionsKt {
