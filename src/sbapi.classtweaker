@@ -8,3 +8,8 @@ transitive-inject-interface net/minecraft/world/item/ItemStack tech/thatgravyboa
 accessible class net/minecraft/client/gui/components/ScrollableLayout$Container
 accessible field net/minecraft/client/gui/components/ScrollableLayout container Lnet/minecraft/client/gui/components/ScrollableLayout$Container;
 accessible field net/minecraft/client/renderer/state/gui/GuiRenderState firstStratumAfterBlur I
+
+mutable field net/minecraft/client/gui/GuiGraphicsExtractor mouseX I
+accessible field net/minecraft/client/gui/GuiGraphicsExtractor mouseX I
+mutable field net/minecraft/client/gui/GuiGraphicsExtractor mouseY I
+accessible field net/minecraft/client/gui/GuiGraphicsExtractor mouseY I
