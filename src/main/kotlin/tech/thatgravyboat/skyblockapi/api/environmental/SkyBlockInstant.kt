@@ -72,6 +72,10 @@ public data class SkyBlockInstant(val instant: Instant) {
     public companion object {
 
         public fun now(): SkyBlockInstant = SkyBlockInstant(currentInstant())
+        public fun currentDate(): String {
+            val now = now()
+            return "${now.year}-${now.month}-${now.day}"
+        }
     }
 }
 

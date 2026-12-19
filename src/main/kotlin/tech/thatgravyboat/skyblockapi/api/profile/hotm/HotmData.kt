@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec
 import me.owdding.ktcodecs.Compact
 import me.owdding.ktcodecs.GenerateCodec
 import me.owdding.ktcodecs.OptionalNullable
+import tech.thatgravyboat.skyblockapi.api.profile.skilltree.RotatingPerk
 import tech.thatgravyboat.skyblockapi.api.profile.skilltree.SkillTreeData
 import tech.thatgravyboat.skyblockapi.api.profile.skilltree.SkillTreeLoadout
 import tech.thatgravyboat.skyblockapi.api.profile.skilltree.SkillTreePerk
@@ -16,6 +17,7 @@ internal data class HotmData(
     override var currentLoadoutName: String? = null,
     @Compact
     override val loadouts: MutableList<SkillTreeLoadout<HotmPerk>> = mutableListOf(),
+    override val rotatingPerks: MutableMap<String, RotatingPerk>? = mutableMapOf(),
     override var tier: Int = 0,
     override var maxTokens: Int = 1,
 ) : SkillTreeData<HotmPerk> {
