@@ -4,6 +4,7 @@ import me.owdding.ktmodules.Module
 import net.minecraft.util.StringUtil
 import org.intellij.lang.annotations.Language
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
+import tech.thatgravyboat.skyblockapi.api.data.SkyblockIcon
 import tech.thatgravyboat.skyblockapi.api.data.item.ArmorStack
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
@@ -61,22 +62,22 @@ public object ActionBarEventHandler {
 
     private val types = listOf(
         // §c3,487/3,487
-        ActionBarWidgetType(ActionBarWidget.HEALTH, "§.(?<health>[\\d,]+)/(?<maxhealth>[\\d,]+)[❤\uE010](?:\\+§.[\\d,]+.)?") { old, it ->
+        ActionBarWidgetType(ActionBarWidget.HEALTH, "§.(?<health>[\\d,]+)/(?<maxhealth>[\\d,]+)[❤${SkyblockIcon.HEALTH}](?:\\+§.[\\d,]+.)?") { old, it ->
             HealthActionBarWidgetChangeEvent(it["health"].toIntValue(), it["maxhealth"].toIntValue(), old, it.string)
         },
         // §a435
         // §a133§a Defense
-        ActionBarWidgetType(ActionBarWidget.DEFENSE, "§.(?<defense>[\\d,]+)(?:§.)?[❈\uE008](?: Defense)?") { old, it ->
+        ActionBarWidgetType(ActionBarWidget.DEFENSE, "§.(?<defense>[\\d,]+)(?:§.)?[❈${SkyblockIcon.DEFENSE}](?: Defense)?") { old, it ->
             DefenseActionBarWidgetChangeEvent(it["defense"].toIntValue(), old, it.string)
         },
         // §b527/527
         // §b264/264 Mana
-        ActionBarWidgetType(ActionBarWidget.MANA, "§.(?<mana>[\\d,]+)/(?<maxmana>[\\d,]+)[✎\uE003](?: Mana)?") { old, it ->
+        ActionBarWidgetType(ActionBarWidget.MANA, "§.(?<mana>[\\d,]+)/(?<maxmana>[\\d,]+)[✎${SkyblockIcon.MANA}](?: Mana)?") { old, it ->
             ManaActionBarWidgetChangeEvent(it["mana"].toIntValue(), it["maxmana"].toIntValue(), old, it.string)
         },
         // §3400ʬ
         ActionBarWidgetType(
-            ActionBarWidget.OVERFLOW_MANA, "§.(?<overflow>[\\d,]+)[ʬ\uE017]",
+            ActionBarWidget.OVERFLOW_MANA, "§.(?<overflow>[\\d,]+)[ʬ${SkyblockIcon.OVERFLOW_MANA}]",
             {
                 OverflowManaActionBarWidgetChangeEvent(0, it.string, "")
             },
@@ -117,9 +118,9 @@ public object ActionBarEventHandler {
             )
         },
         // §7⏣ §bLava Springs
-        ActionBarWidgetType(ActionBarWidget.LOCATION, "§.[⏣\uE067] §.(?<location>.+)"),
+        ActionBarWidgetType(ActionBarWidget.LOCATION, "§.[⏣${SkyblockIcon.MASTER_MODE}] §.(?<location>.+)"),
         // §750m40sф Left
-        ActionBarWidgetType(ActionBarWidget.RIFT_TIME, "§.(?<time>.+)[ф\uE020] Left") { old, it ->
+        ActionBarWidgetType(ActionBarWidget.RIFT_TIME, "§.(?<time>.+)[ф${SkyblockIcon.RIFT_TIME}] Left") { old, it ->
             RiftTimeActionBarWidgetChangeEvent(it["time"].parseDuration(), old, it.string)
         },
         // §6Armadillo Energy: §e§l§m               §r §6248.5§e/§6250
@@ -149,7 +150,7 @@ public object ActionBarEventHandler {
         },
         // §9Pressure: ❍8%
         ActionBarWidgetType(
-            ActionBarWidget.PRESSURE, "§9Pressure: [❍\uE01B](?<pressure>\\d+)%",
+            ActionBarWidget.PRESSURE, "§9Pressure: [❍${SkyblockIcon.PRESSURE_RESISTANCE}](?<pressure>\\d+)%",
             {
                 PressureActionBarWidgetChangeEvent(0, it.string, "")
             },
@@ -163,7 +164,7 @@ public object ActionBarEventHandler {
         // §4122/122
         ActionBarWidgetType(
             ActionBarWidget.VITALITY,
-            "§.(?<current>[\\d,]+)/(?<max>[\\d,]+)\uE028",
+            "§.(?<current>[\\d,]+)/(?<max>[\\d,]+)${SkyblockIcon.VITALITY}",
             {
                 VitalityActionBarWidgetChangeEvent(0, 0, it.string, "")
             },
