@@ -827,6 +827,7 @@ public final class tech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/Mine
 	public static final field UMBER Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftType;
 	public static final field VANGUARD Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftType;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getHasVariants ()Z
 	public final fun getId ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 	public static fun valueOf (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftType;
