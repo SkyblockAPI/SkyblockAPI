@@ -17,7 +17,7 @@ internal data class HotmData(
     override var currentLoadoutName: String? = null,
     @Compact
     override val loadouts: MutableList<SkillTreeLoadout<HotmPerk>> = mutableListOf(),
-    override val rotatingPerks: MutableMap<String, RotatingPerk>? = mutableMapOf(),
+    override val rotatingPerks: MutableMap<String, RotatingPerk> = mutableMapOf(),
     override var tier: Int = 0,
     override var maxTokens: Int = 1,
 ) : SkillTreeData<HotmPerk> {
