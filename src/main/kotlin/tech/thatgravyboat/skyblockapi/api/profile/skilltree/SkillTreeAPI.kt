@@ -15,6 +15,7 @@ import tech.thatgravyboat.skyblockapi.impl.debug.ItemDebugCategory
 import tech.thatgravyboat.skyblockapi.impl.tagkey.ItemTag
 import tech.thatgravyboat.skyblockapi.impl.tagkey.ItemTagKey
 import tech.thatgravyboat.skyblockapi.utils.container.ContainerRegion
+import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
 import tech.thatgravyboat.skyblockapi.utils.extentions.getRawLore
 import tech.thatgravyboat.skyblockapi.utils.extentions.toIntValue
@@ -22,6 +23,8 @@ import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.anyMatch
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.matchWhen
+import tech.thatgravyboat.skyblockapi.utils.text.Text
+import tech.thatgravyboat.skyblockapi.utils.text.Text.sendWithPrefix
 
 public abstract class SkillTreeAPI<
     Perk : SkillTreePerk,
@@ -56,6 +59,8 @@ public abstract class SkillTreeAPI<
     protected open val lockedLoadoutRegex: Regex = presetGroup.create("loadout", "LOCKED")
 
     protected open val presetsRegion: ContainerRegion = ContainerRegion(width = 5, height = 1, startRow = 1, startColumn = 2)
+
+    internal val rotatingPerkDebug: Boolean by debugToggle("${identifier.lowercase()}/rotating_perk_debug", "Sends a message whenever a rotating perk is updated")
 
     public open val perks: Map<String, Perk>
         get() = storage.perks
@@ -148,6 +153,7 @@ public abstract class SkillTreeAPI<
     internal fun adjustRotatingPerk(perkBuff: RotatingPerkBuff) {
         if (perkBuff.skillTreeType != type) return
         val detectionDate = SkyBlockInstant.currentDate()
+        if (rotatingPerkDebug) Text.of("rotatingPerk = [${perkBuff.perk}], buff = [${perkBuff.id}]").sendWithPrefix()
         storage.setRotatingPerk(perkBuff.perk, RotatingPerk(perkBuff, detectionDate))
     }
 
