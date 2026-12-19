@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.Items
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
+import tech.thatgravyboat.skyblockapi.api.data.SkyblockIcon
 import tech.thatgravyboat.skyblockapi.api.data.stored.PlotsStorage
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.InventoryTitle
@@ -57,22 +58,22 @@ public object PlotAPI {
 
     private val deskPestsRegex = inventoryGroup.create(
         "pests",
-        "[ൠ\uE07F\uE018] This plot has (?<amount>\\d+) [ൠ\uE07F\uE018] Pests?!",
+        "${SkyblockIcon.PEST} This plot has (?<amount>\\d+) ${SkyblockIcon.PEST} Pests?!",
     )
 
     private val scoreboardPestAmountRegex = scoreboardGroup.create(
         "pest_amount",
-        " [⏣\uE067] (?<text>The Garden) [ൠ\uE07F\uE018] x(?<amount>\\d+)",
+        " [⏣${SkyblockIcon.MASTER_MODE}] (?<text>The Garden) ${SkyblockIcon.PEST} x(?<amount>\\d+)",
     ).toComponentRegex()
 
     private val scoreboardNoPestsRegex = scoreboardGroup.create(
         "no_pests",
-        " [⏣\uE067] (?:The Garden|Plot - .+)",
+        " [⏣${SkyblockIcon.MASTER_MODE}] (?:The Garden|Plot - .+)",
     )
 
     private val scoreboardPlotPestAmountRegex = scoreboardGroup.create(
         "plot_pest_amount",
-        " {3}Plot - (?<name>.+) [ൠ\uE07F\uE018] x(?<amount>\\d+)",
+        " {3}Plot - (?<name>.+) ${SkyblockIcon.PEST} x(?<amount>\\d+)",
     )
 
     private val tablistAliveRegex = tablistGroup.create(
@@ -87,15 +88,15 @@ public object PlotAPI {
 
     private val chatSingularSpawnRegex = chatGroup.create(
         "singular_spawn",
-        "[^:]*! A [ൠ\uE07F\uE018] Pest has appeared in Plot - (?<name>.+)!",
+        "[^:]*! A ${SkyblockIcon.PEST} Pest has appeared in Plot - (?<name>.+)!",
     )
     private val chatPluralSpawnRegex = chatGroup.create(
         "plural_spawn",
-        "[^:]+! (?<amount>\\d+) [ൠ\uE07F\uE018] Pests? have spawned in Plot - (?<name>.+)!",
+        "[^:]+! (?<amount>\\d+) ${SkyblockIcon.PEST} Pests? have spawned in Plot - (?<name>.+)!",
     )
     private val chatOfflineSpawnRegex = chatGroup.create(
         "offline",
-        "[^:]+! While you were offline, [ൠ\uE07F\uE018] Pests? spawned in Plots (?<plots>.*)!",
+        "[^:]+! While you were offline, ${SkyblockIcon.PEST} Pests? spawned in Plots (?<plots>.*)!",
     )
 
     //endregion
