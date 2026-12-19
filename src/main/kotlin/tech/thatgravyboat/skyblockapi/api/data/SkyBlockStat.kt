@@ -119,7 +119,6 @@ public enum class SkyBlockStat(
     @Deprecated("Unused in game, use HUNTING_FORTUNE instead.") HUNTER_FORTUNE(SkyblockIcon.HUNTING_FORTUNE, TextColor.LIGHT_PURPLE),*///?}
     ;
 
-    //? if < 27.1
     public val icon: Char get() = sbIcon.toChar()
 
     constructor(stat: SkyBlockStat) : this(stat.sbIcon, stat.color)
