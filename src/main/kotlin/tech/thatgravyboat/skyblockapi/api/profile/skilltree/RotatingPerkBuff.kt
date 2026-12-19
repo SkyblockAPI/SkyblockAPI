@@ -76,6 +76,3 @@ public enum class BeekeeperPerkBuff(override val chatMessage: String, override v
     override val perk: String = "Beekeeper"
     override val skillTreeType: SkillTreeType<*> = SkillTreeType.Hotf
 }
-
-
-
