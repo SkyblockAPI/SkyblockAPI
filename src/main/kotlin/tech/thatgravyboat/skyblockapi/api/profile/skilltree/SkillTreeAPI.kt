@@ -60,7 +60,10 @@ public abstract class SkillTreeAPI<
 
     protected open val presetsRegion: ContainerRegion = ContainerRegion(width = 5, height = 1, startRow = 1, startColumn = 2)
 
-    internal val rotatingPerkDebug: Boolean by debugToggle("${identifier.lowercase()}/rotating_perk_debug", "Sends a message whenever a rotating perk is updated")
+    internal val rotatingPerkDebug: Boolean by debugToggle(
+        "${identifier.lowercase()}/rotating_perk_debug",
+        "Sends a message whenever a rotating perk is updated",
+    )
 
     public open val perks: Map<String, Perk>
         get() = storage.perks
@@ -71,7 +74,7 @@ public abstract class SkillTreeAPI<
 
     public open val rotatingPerks: Map<String, RotatingPerk>
         get() = storage.rotatingPerks.filter {
-            it.value.detectionDate == SkyBlockInstant.currentDate() && perks[it.value.buff.perk]?.disabled == false
+            it.value.detectionDate == SkyBlockInstant.now().toDateString() && perks[it.value.buff.perk]?.disabled == false
         }
 
     public open val tokens: Int
@@ -152,7 +155,7 @@ public abstract class SkillTreeAPI<
 
     internal fun adjustRotatingPerk(perkBuff: RotatingPerkBuff) {
         if (perkBuff.skillTreeType != type) return
-        val detectionDate = SkyBlockInstant.currentDate()
+        val detectionDate = SkyBlockInstant.now().toDateString()
         if (rotatingPerkDebug) Text.of("rotatingPerk = [${perkBuff.perk}], buff = [${perkBuff.id}]").sendWithPrefix()
         storage.setRotatingPerk(perkBuff.perk, RotatingPerk(perkBuff, detectionDate))
     }
