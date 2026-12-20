@@ -11,9 +11,10 @@ import tech.thatgravyboat.skyblockapi.api.events.location.ServerDisconnectEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.CorpseEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.MineshaftEnteredEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.MineshaftFoundEvent
-import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
+import tech.thatgravyboat.skyblockapi.api.events.misc.DebugBuilder
 import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
 import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockEnchantmentsRepo
+import tech.thatgravyboat.skyblockapi.utils.ApiDebug
 import tech.thatgravyboat.skyblockapi.utils.extentions.addOrPut
 import tech.thatgravyboat.skyblockapi.utils.extentions.parseRomanOrArabic
 import tech.thatgravyboat.skyblockapi.utils.extentions.toIntValue
@@ -22,7 +23,6 @@ import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.anyFound
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findAll
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findOrNull
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
-import tech.thatgravyboat.skyblockapi.utils.text.Text
 
 //? if < 26.4
 //import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.CorpseSpawnEvent
@@ -219,13 +219,16 @@ public object MineshaftAPI {
         mineshaftMayhemBuff = null
     }
 
-    @Subscription
-    internal fun onCommandRegister(event: RegisterSkyblockApiCommandsEvent) {
-        event.register("mineshaft") {
-            thenCallback("mayhem") {
-                Text.sendDebug("Mineshaft Mayhem Buff = ${mineshaftMayhemBuff?.name}")
-            }
-        }
+    @ApiDebug("mineshaft")
+    internal fun debug(builder: DebugBuilder) = with(builder) {
+        fields(
+            ::mineshaftType,
+            ::mineshaftVariant,
+            ::isCrystal,
+            ::scrap,
+            ::corpses,
+            ::mineshaftMayhemBuff
+        )
     }
 
     @Subscription(ServerChangeEvent::class, ServerDisconnectEvent::class)
