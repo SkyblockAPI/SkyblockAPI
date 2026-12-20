@@ -209,6 +209,7 @@ public object DebugTooltips {
             Text.of("${key.id}: ", TextColor.DARK_GRAY),
             splitLines.first(),
         ))
+        // newlines do not work in tooltips, they have to be different components
         if (splitLines.size > 1) {
             val indent = if (withDash) "   " else ""
             splitLines.asSequence().drop(1).forEach {
