@@ -2,8 +2,9 @@ package tech.thatgravyboat.skyblockapi.api.environmental
 
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcon
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.data.SkyBlockStat
-import tech.thatgravyboat.skyblockapi.api.data.SkyblockIcon
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockArea
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockAreas
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
@@ -21,24 +22,24 @@ public enum class WeatherIntensity(public val color: Int, public val displayName
     public val component: MutableComponent = Text.of(displayName, color)
 }
 
-public enum class WeatherType(sbIcon: SkyblockIcon, public val color: Int, weatherName: String? = null) {
-    RAIN(SkyblockIcon.RAIN, TextColor.AQUA),
-    THUNDERSTORM(SkyblockIcon.THUNDERSTORM, TextColor.YELLOW),
-    SMOG(SkyblockIcon.SMOG, TextColor.GRAY),
-    ACID_RAIN(SkyblockIcon.ACID_RAIN, TextColor.GREEN),
-    ASHFALL(SkyblockIcon.ASHFALL, TextColor.DARK_GRAY),
-    HELLSTORM(SkyblockIcon.HELLSTORM, TextColor.RED),
-    MOONFALL(SkyblockIcon.MOONFALL, TextColor.BLUE),
-    TROPICAL_RAIN(SkyblockIcon.TROPICAL_RAIN, TextColor.AQUA),
-    BLOSSOMING(SkyblockIcon.BLOSSOMING, TextColor.LIGHT_PURPLE),
-    BLOOMING(SkyblockIcon.BLOOMING, TextColor.LIGHT_PURPLE),
-    BREEZE(SkyblockIcon.BREEZE, TextColor.AQUA),
-    MIST(SkyblockIcon.MIST, TextColor.GRAY),
-    ROCKFALL(SkyblockIcon.ROCKFALL, TextColor.GRAY),
-    SNOWSTORM(SkyblockIcon.SNOWSTORM, TextColor.WHITE),
-    WISPFALL(SkyblockIcon.WISPFALL, TextColor.GRAY),
-    VOIDSTORM(SkyblockIcon.VOIDSTORM, TextColor.DARK_PURPLE),
-    BLIZZARD(SkyblockIcon.BLIZZARD, TextColor.WHITE),
+public enum class WeatherType(sbIcon: SkyBlockIcon, public val color: Int, weatherName: String? = null) {
+    RAIN(SkyBlockIcons.Weather.RAIN, TextColor.AQUA),
+    THUNDERSTORM(SkyBlockIcons.Weather.THUNDERSTORM, TextColor.YELLOW),
+    SMOG(SkyBlockIcons.Weather.SMOG, TextColor.GRAY),
+    ACID_RAIN(SkyBlockIcons.Weather.ACID_RAIN, TextColor.GREEN),
+    ASHFALL(SkyBlockIcons.Weather.ASHFALL, TextColor.DARK_GRAY),
+    HELLSTORM(SkyBlockIcons.Weather.HELLSTORM, TextColor.RED),
+    MOONFALL(SkyBlockIcons.Weather.MOONFALL, TextColor.BLUE),
+    TROPICAL_RAIN(SkyBlockIcons.Weather.TROPICAL_RAIN, TextColor.AQUA),
+    BLOSSOMING(SkyBlockIcons.Weather.BLOSSOMING, TextColor.LIGHT_PURPLE),
+    BLOOMING(SkyBlockIcons.Weather.BLOOMING, TextColor.LIGHT_PURPLE),
+    BREEZE(SkyBlockIcons.Weather.BREEZE, TextColor.AQUA),
+    MIST(SkyBlockIcons.Weather.MIST, TextColor.GRAY),
+    ROCKFALL(SkyBlockIcons.Weather.ROCKFALL, TextColor.GRAY),
+    SNOWSTORM(SkyBlockIcons.Weather.SNOWSTORM, TextColor.WHITE),
+    WISPFALL(SkyBlockIcons.Weather.WISPFALL, TextColor.GRAY),
+    VOIDSTORM(SkyBlockIcons.Weather.VOIDSTORM, TextColor.DARK_PURPLE),
+    BLIZZARD(SkyBlockIcons.Weather.BLIZZARD, TextColor.WHITE),
     ;
 
     public val icon: Char = sbIcon.toChar()

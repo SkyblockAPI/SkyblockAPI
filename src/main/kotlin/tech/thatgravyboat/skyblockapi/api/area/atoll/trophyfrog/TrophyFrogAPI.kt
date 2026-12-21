@@ -1,7 +1,7 @@
 package tech.thatgravyboat.skyblockapi.api.area.atoll.trophyfrog
 
 import me.owdding.ktmodules.Module
-import tech.thatgravyboat.skyblockapi.api.data.SkyblockIcon
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.data.stored.TrophyFrogStorage
 import tech.thatgravyboat.skyblockapi.api.datatype.defaults.trophy.TrophyTier
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
@@ -24,12 +24,12 @@ public object TrophyFrogAPI {
 
     private val singleTrophyFrogCaughtRegex = chatGroup.create(
         "frog_caught_single",
-        "${SkyblockIcon.TROPHY_CHANCE} TROPHY FROG! You caught(?: an?)? (?<type>.+?) (?<tier>${TrophyTier.entries.joinToString("|", transform = { it.name })})!",
+        "${SkyBlockIcons.Stats.TROPHY_CHANCE} TROPHY FROG! You caught(?: an?)? (?<type>.+?) (?<tier>${TrophyTier.entries.joinToString("|", transform = { it.name })})!",
     )
 
     private val multiTrophyFrogCaughtRegex = chatGroup.create(
         "frog_caught_multi",
-        "${SkyblockIcon.TROPHY_CHANCE} TROPHY FROG! You caught(?: an?)? (?<type>.+?) (?<tier>${TrophyTier.entries.joinToString("|", transform = { it.name })})!",
+        "${SkyBlockIcons.Stats.TROPHY_CHANCE} TROPHY FROG! You caught(?: an?)? (?<type>.+?) (?<tier>${TrophyTier.entries.joinToString("|", transform = { it.name })})!",
     )
 
     private val trophyFrogDescription = inventoryGroup.create(
