@@ -1,4 +1,3 @@
-
 package tech.thatgravyboat.skyblockapi.api.data
 
 import net.minecraft.network.chat.Component
