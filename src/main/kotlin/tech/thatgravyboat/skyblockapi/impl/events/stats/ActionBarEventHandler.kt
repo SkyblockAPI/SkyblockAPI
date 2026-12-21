@@ -62,22 +62,22 @@ public object ActionBarEventHandler {
 
     private val types = listOf(
         // §c3,487/3,487
-        ActionBarWidgetType(ActionBarWidget.HEALTH, "§.(?<health>[\\d,]+)/(?<maxhealth>[\\d,]+)[❤${SkyBlockIcons.Stats.HEALTH}](?:\\+§.[\\d,]+.)?") { old, it ->
+        ActionBarWidgetType(ActionBarWidget.HEALTH, "§.(?<health>[\\d,]+)/(?<maxhealth>[\\d,]+)${SkyBlockIcons.Stats.HEALTH}(?:\\+§.[\\d,]+.)?") { old, it ->
             HealthActionBarWidgetChangeEvent(it["health"].toIntValue(), it["maxhealth"].toIntValue(), old, it.string)
         },
         // §a435
         // §a133§a Defense
-        ActionBarWidgetType(ActionBarWidget.DEFENSE, "§.(?<defense>[\\d,]+)(?:§.)?[❈${SkyBlockIcons.Stats.DEFENSE}](?: Defense)?") { old, it ->
+        ActionBarWidgetType(ActionBarWidget.DEFENSE, "§.(?<defense>[\\d,]+)(?:§.)?${SkyBlockIcons.Stats.DEFENSE}(?: Defense)?") { old, it ->
             DefenseActionBarWidgetChangeEvent(it["defense"].toIntValue(), old, it.string)
         },
         // §b527/527
         // §b264/264 Mana
-        ActionBarWidgetType(ActionBarWidget.MANA, "§.(?<mana>[\\d,]+)/(?<maxmana>[\\d,]+)[✎${SkyBlockIcons.Stats.MANA}](?: Mana)?") { old, it ->
+        ActionBarWidgetType(ActionBarWidget.MANA, "§.(?<mana>[\\d,]+)/(?<maxmana>[\\d,]+)${SkyBlockIcons.Stats.MANA}(?: Mana)?") { old, it ->
             ManaActionBarWidgetChangeEvent(it["mana"].toIntValue(), it["maxmana"].toIntValue(), old, it.string)
         },
         // §3400ʬ
         ActionBarWidgetType(
-            ActionBarWidget.OVERFLOW_MANA, "§.(?<overflow>[\\d,]+)[ʬ${SkyBlockIcons.Stats.OVERFLOW_MANA}]",
+            ActionBarWidget.OVERFLOW_MANA, "§.(?<overflow>[\\d,]+)${SkyBlockIcons.Stats.OVERFLOW_MANA}",
             {
                 OverflowManaActionBarWidgetChangeEvent(0, it.string, "")
             },
@@ -118,9 +118,9 @@ public object ActionBarEventHandler {
             )
         },
         // §7⏣ §bLava Springs
-        ActionBarWidgetType(ActionBarWidget.LOCATION, "§.[⏣${SkyBlockIcons.Icons.LOCATION}] §.(?<location>.+)"),
+        ActionBarWidgetType(ActionBarWidget.LOCATION, "§.${SkyBlockIcons.Icons.LOCATION} §.(?<location>.+)"),
         // §750m40sф Left
-        ActionBarWidgetType(ActionBarWidget.RIFT_TIME, "§.(?<time>.+)[ф${SkyBlockIcons.Stats.RIFT_TIME}] Left") { old, it ->
+        ActionBarWidgetType(ActionBarWidget.RIFT_TIME, "§.(?<time>.+)${SkyBlockIcons.Stats.RIFT_TIME} Left") { old, it ->
             RiftTimeActionBarWidgetChangeEvent(it["time"].parseDuration(), old, it.string)
         },
         // §6Armadillo Energy: §e§l§m               §r §6248.5§e/§6250
@@ -150,7 +150,7 @@ public object ActionBarEventHandler {
         },
         // §9Pressure: ❍8%
         ActionBarWidgetType(
-            ActionBarWidget.PRESSURE, "§9Pressure: [❍${SkyBlockIcons.Stats.PRESSURE_RESISTANCE}](?<pressure>\\d+)%",
+            ActionBarWidget.PRESSURE, "§9Pressure: ${SkyBlockIcons.Stats.PRESSURE_RESISTANCE}(?<pressure>\\d+)%",
             {
                 PressureActionBarWidgetChangeEvent(0, it.string, "")
             },

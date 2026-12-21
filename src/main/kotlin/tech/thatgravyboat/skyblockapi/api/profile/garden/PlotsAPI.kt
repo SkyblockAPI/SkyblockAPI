@@ -64,12 +64,12 @@ public object PlotAPI {
 
     private val scoreboardPestAmountRegex = scoreboardGroup.create(
         "pest_amount",
-        " [⏣${SkyBlockIcons.Icons.LOCATION}] (?<text>The Garden) $PEST_ICON x(?<amount>\\d+)",
+        " ${SkyBlockIcons.Icons.LOCATION} (?<text>The Garden) $PEST_ICON x(?<amount>\\d+)",
     ).toComponentRegex()
 
     private val scoreboardNoPestsRegex = scoreboardGroup.create(
         "no_pests",
-        " [⏣${SkyBlockIcons.Icons.LOCATION}] (?:The Garden|Plot - .+)",
+        " ${SkyBlockIcons.Icons.LOCATION} (?:The Garden|Plot - .+)",
     )
 
     private val scoreboardPlotPestAmountRegex = scoreboardGroup.create(
