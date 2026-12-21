@@ -118,7 +118,7 @@ public object ActionBarEventHandler {
             )
         },
         // §7⏣ §bLava Springs
-        ActionBarWidgetType(ActionBarWidget.LOCATION, "§.[⏣${SkyblockIcon.MASTER_MODE}] §.(?<location>.+)"),
+        ActionBarWidgetType(ActionBarWidget.LOCATION, "§.[⏣${SkyblockIcon.LOCATION}] §.(?<location>.+)"),
         // §750m40sф Left
         ActionBarWidgetType(ActionBarWidget.RIFT_TIME, "§.(?<time>.+)[ф${SkyblockIcon.RIFT_TIME}] Left") { old, it ->
             RiftTimeActionBarWidgetChangeEvent(it["time"].parseDuration(), old, it.string)

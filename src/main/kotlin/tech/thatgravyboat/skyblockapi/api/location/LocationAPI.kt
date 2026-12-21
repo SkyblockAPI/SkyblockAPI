@@ -45,7 +45,7 @@ public object LocationAPI {
 
     private val locationRegex = RegexGroup.SCOREBOARD.create(
         "location",
-        " *[⏣ф${SkyblockIcon.MASTER_MODE}${SkyblockIcon.RIFT_TIME}] " +
+        " *[⏣ф${SkyblockIcon.LOCATION}${SkyblockIcon.RIFT_TIME}] " +
             "*(?<location>(?:\\s?[^[ൠ${SkyblockIcon.PEST}]\\s]+)*)" +
             "(?: [ൠ${SkyblockIcon.PEST}] x\\d)?",
     )

@@ -112,7 +112,7 @@ public value class SkyblockIcon private constructor(private val icon: Char) {
         public val UNDEAD: SkyblockIcon = SkyblockIcon('\uE084')
         public val WITHER: SkyblockIcon = SkyblockIcon('\uE085')
         public val WOODLAND: SkyblockIcon = SkyblockIcon('\uE086')
-        public val MASTER_MODE: SkyblockIcon = SkyblockIcon('\uE067')
+        public val LOCATION: SkyblockIcon = SkyblockIcon('\uE067')
         public val RAIN: SkyblockIcon = SkyblockIcon('\uE09A')
         public val THUNDERSTORM: SkyblockIcon = SkyblockIcon('\uE100')
         public val SMOG: SkyblockIcon = SkyblockIcon('\uE09D')
