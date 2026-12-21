@@ -65,7 +65,7 @@ public object SkyBlockIcons {
         public val PULL: SkyBlockIcon = register('\ue02d')
         public val TIMBER: SkyBlockIcon = register('\ue02e')
         public val BLOODFRENZY: SkyBlockIcon = register('\ue02f')
-        public val TRACKING: SkyBlockIcon = register('\ue077')
+        public val TRACKING: SkyBlockIcon = Mobs.ELUSIVE
         public val FARMING_FORTUNE: SkyBlockIcon = Skills.FARMING
         public val WHEAT_FORTUNE: SkyBlockIcon = FARMING_FORTUNE
         public val CARROT_FORTUNE: SkyBlockIcon = FARMING_FORTUNE
