@@ -1523,6 +1523,202 @@ public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Modi
 	public final fun byName (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Modifier;
 }
 
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcon {
+	public static final synthetic fun box-impl (C)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcon;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (CLjava/lang/Object;)Z
+	public static final fun equals-impl0 (CC)Z
+	public fun hashCode ()I
+	public static fun hashCode-impl (C)I
+	public static final fun toChar-impl (C)C
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (C)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Emblems {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Emblems;
+	public final fun getGUILTY_VOTE-iL-vHF8 ()C
+	public final fun getINNOCENT_VOTE-iL-vHF8 ()C
+	public final fun getVOTE-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Icons {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Icons;
+	public final fun getCHECKMARK-iL-vHF8 ()C
+	public final fun getDOWN_ARROW-iL-vHF8 ()C
+	public final fun getFRAGGED_ENRICHMENT-iL-vHF8 ()C
+	public final fun getHYPIXEL_ADMINS-iL-vHF8 ()C
+	public final fun getLEFT_ARROW-iL-vHF8 ()C
+	public final fun getLOCATION-iL-vHF8 ()C
+	public final fun getLOCK-iL-vHF8 ()C
+	public final fun getPEACE_SIGN-iL-vHF8 ()C
+	public final fun getRIGHT_ARROW-iL-vHF8 ()C
+	public final fun getUP_ARROW-iL-vHF8 ()C
+	public final fun getX-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Mobs {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Mobs;
+	public final fun getAIRBORNE-iL-vHF8 ()C
+	public final fun getANIMAL-iL-vHF8 ()C
+	public final fun getAQUATIC-iL-vHF8 ()C
+	public final fun getARCANE-iL-vHF8 ()C
+	public final fun getARTHROPOD-iL-vHF8 ()C
+	public final fun getCONSTRUCT-iL-vHF8 ()C
+	public final fun getCRITTER-iL-vHF8 ()C
+	public final fun getCUBIC-iL-vHF8 ()C
+	public final fun getELUSIVE-iL-vHF8 ()C
+	public final fun getENDER-iL-vHF8 ()C
+	public final fun getFROZEN-iL-vHF8 ()C
+	public final fun getGLACIAL-iL-vHF8 ()C
+	public final fun getHUMANOID-iL-vHF8 ()C
+	public final fun getINFERNAL-iL-vHF8 ()C
+	public final fun getMAGMATIC-iL-vHF8 ()C
+	public final fun getMYTHOLOGICAL-iL-vHF8 ()C
+	public final fun getPEST-iL-vHF8 ()C
+	public final fun getSHIELDED-iL-vHF8 ()C
+	public final fun getSKELETAL-iL-vHF8 ()C
+	public final fun getSPOOKY-iL-vHF8 ()C
+	public final fun getSUBTERRANEAN-iL-vHF8 ()C
+	public final fun getTIMID-iL-vHF8 ()C
+	public final fun getUNDEAD-iL-vHF8 ()C
+	public final fun getWITHER-iL-vHF8 ()C
+	public final fun getWOODLAND-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Skills {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Skills;
+	public final fun getALCHEMY-iL-vHF8 ()C
+	public final fun getCARPENTRY-iL-vHF8 ()C
+	public final fun getCOMBAT-iL-vHF8 ()C
+	public final fun getENCHANTING-iL-vHF8 ()C
+	public final fun getFARMING-iL-vHF8 ()C
+	public final fun getFISHING-iL-vHF8 ()C
+	public final fun getFORAGING-iL-vHF8 ()C
+	public final fun getHUNTING-iL-vHF8 ()C
+	public final fun getMINING-iL-vHF8 ()C
+	public final fun getRUNECRAFTING-iL-vHF8 ()C
+	public final fun getSOCIAL-iL-vHF8 ()C
+	public final fun getTAMING-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Stats {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Stats;
+	public final fun getABILITY_DAMAGE-iL-vHF8 ()C
+	public final fun getALCHEMY_WISDOM-iL-vHF8 ()C
+	public final fun getATTACK_SPEED-iL-vHF8 ()C
+	public final fun getBLOCK_FORTUNE-iL-vHF8 ()C
+	public final fun getBLOODFRENZY-iL-vHF8 ()C
+	public final fun getBONUS_PEST_CHANCE-iL-vHF8 ()C
+	public final fun getBREAKING_POWER-iL-vHF8 ()C
+	public final fun getCACTUS_FORTUNE-iL-vHF8 ()C
+	public final fun getCARPENTRY_WISDOM-iL-vHF8 ()C
+	public final fun getCARROT_FORTUNE-iL-vHF8 ()C
+	public final fun getCHARM_CHANCE-iL-vHF8 ()C
+	public final fun getCOCOA_BEANS_FORTUNE-iL-vHF8 ()C
+	public final fun getCOLD-iL-vHF8 ()C
+	public final fun getCOLD_RESISTANCE-iL-vHF8 ()C
+	public final fun getCOMBAT_WISDOM-iL-vHF8 ()C
+	public final fun getCRIT_CHANCE-iL-vHF8 ()C
+	public final fun getCRIT_DAMAGE-iL-vHF8 ()C
+	public final fun getDEFENSE-iL-vHF8 ()C
+	public final fun getDOUBLE_HOOK_CHANCE-iL-vHF8 ()C
+	public final fun getDWARVEN_METAL_FORTUNE-iL-vHF8 ()C
+	public final fun getENCHANTING_WISDOM-iL-vHF8 ()C
+	public final fun getFARMING_FORTUNE-iL-vHF8 ()C
+	public final fun getFARMING_WISDOM-iL-vHF8 ()C
+	public final fun getFEAR-iL-vHF8 ()C
+	public final fun getFEROCITY-iL-vHF8 ()C
+	public final fun getFIG_FORTUNE-iL-vHF8 ()C
+	public final fun getFISHING_SPEED-iL-vHF8 ()C
+	public final fun getFISHING_WISDOM-iL-vHF8 ()C
+	public final fun getFORAGING_FORTUNE-iL-vHF8 ()C
+	public final fun getFORAGING_WISDOM-iL-vHF8 ()C
+	public final fun getGEMSTONE_FORTUNE-iL-vHF8 ()C
+	public final fun getGEMSTONE_SPREAD-iL-vHF8 ()C
+	public final fun getHEALTH-iL-vHF8 ()C
+	public final fun getHEALTH_REGEN-iL-vHF8 ()C
+	public final fun getHEAT-iL-vHF8 ()C
+	public final fun getHEAT_RESISTANCE-iL-vHF8 ()C
+	public final fun getHELIX_FORTUNE-iL-vHF8 ()C
+	public final fun getHUNTING_FORTUNE-iL-vHF8 ()C
+	public final fun getHUNTING_WISDOM-iL-vHF8 ()C
+	public final fun getINTELLIGENCE-iL-vHF8 ()C
+	public final fun getMACHINE_FUEL-iL-vHF8 ()C
+	public final fun getMAGIC_FIND-iL-vHF8 ()C
+	public final fun getMANA-iL-vHF8 ()C
+	public final fun getMANGROVE_FORTUNE-iL-vHF8 ()C
+	public final fun getMELON_FORTUNE-iL-vHF8 ()C
+	public final fun getMENDING-iL-vHF8 ()C
+	public final fun getMINING_FORTUNE-iL-vHF8 ()C
+	public final fun getMINING_SPEED-iL-vHF8 ()C
+	public final fun getMINING_SPREAD-iL-vHF8 ()C
+	public final fun getMINING_WISDOM-iL-vHF8 ()C
+	public final fun getMOONFLOWER_FORTUNE-iL-vHF8 ()C
+	public final fun getMUSHROOM_FORTUNE-iL-vHF8 ()C
+	public final fun getNETHER_STALK_FORTUNE-iL-vHF8 ()C
+	public final fun getORE_FORTUNE-iL-vHF8 ()C
+	public final fun getOVERBLOOM-iL-vHF8 ()C
+	public final fun getOVERFLOW_MANA-iL-vHF8 ()C
+	public final fun getPET_GROWTH-iL-vHF8 ()C
+	public final fun getPOTATO_FORTUNE-iL-vHF8 ()C
+	public final fun getPRESSURE_RESISTANCE-iL-vHF8 ()C
+	public final fun getPRISTINE-iL-vHF8 ()C
+	public final fun getPULL-iL-vHF8 ()C
+	public final fun getPUMPKIN_FORTUNE-iL-vHF8 ()C
+	public final fun getRESPIRATION-iL-vHF8 ()C
+	public final fun getRIFT_DAMAGE-iL-vHF8 ()C
+	public final fun getRIFT_HEALTH-iL-vHF8 ()C
+	public final fun getRIFT_MANA_REGEN-iL-vHF8 ()C
+	public final fun getRIFT_TIME-iL-vHF8 ()C
+	public final fun getRUNECRAFTING_WISDOM-iL-vHF8 ()C
+	public final fun getSEA_CREATURE_CHANCE-iL-vHF8 ()C
+	public final fun getSOCIAL_WISDOM-iL-vHF8 ()C
+	public final fun getSPEED-iL-vHF8 ()C
+	public final fun getSTRENGTH-iL-vHF8 ()C
+	public final fun getSUGAR_CANE_FORTUNE-iL-vHF8 ()C
+	public final fun getSUNFLOWER_FORTUNE-iL-vHF8 ()C
+	public final fun getSWEEP-iL-vHF8 ()C
+	public final fun getSWING_RANGE-iL-vHF8 ()C
+	public final fun getTAMING_WISDOM-iL-vHF8 ()C
+	public final fun getTIMBER-iL-vHF8 ()C
+	public final fun getTRACKING-iL-vHF8 ()C
+	public final fun getTREASURE_CHANCE-iL-vHF8 ()C
+	public final fun getTROPHY_CHANCE-iL-vHF8 ()C
+	public final fun getTRUE_DEFENSE-iL-vHF8 ()C
+	public final fun getVITALITY-iL-vHF8 ()C
+	public final fun getWHEAT_FORTUNE-iL-vHF8 ()C
+	public final fun getWILD_ROSE_FORTUNE-iL-vHF8 ()C
+	public final fun getWISDOM-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Weather {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Weather;
+	public final fun getACID_RAIN-iL-vHF8 ()C
+	public final fun getASHFALL-iL-vHF8 ()C
+	public final fun getBLIZZARD-iL-vHF8 ()C
+	public final fun getBLOOMING-iL-vHF8 ()C
+	public final fun getBLOSSOMING-iL-vHF8 ()C
+	public final fun getBREEZE-iL-vHF8 ()C
+	public final fun getHELLSTORM-iL-vHF8 ()C
+	public final fun getMIST-iL-vHF8 ()C
+	public final fun getMOONFALL-iL-vHF8 ()C
+	public final fun getRAIN-iL-vHF8 ()C
+	public final fun getROCKFALL-iL-vHF8 ()C
+	public final fun getSMOG-iL-vHF8 ()C
+	public final fun getSNOWSTORM-iL-vHF8 ()C
+	public final fun getTHUNDERSTORM-iL-vHF8 ()C
+	public final fun getTROPICAL_RAIN-iL-vHF8 ()C
+	public final fun getUNSURE-iL-vHF8 ()C
+	public final fun getVOIDSTORM-iL-vHF8 ()C
+	public final fun getWISPFALL-iL-vHF8 ()C
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockRarity : java/lang/Enum {
 	public static final field ADMIN Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockRarity;
 	public static final field COMMON Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockRarity;
