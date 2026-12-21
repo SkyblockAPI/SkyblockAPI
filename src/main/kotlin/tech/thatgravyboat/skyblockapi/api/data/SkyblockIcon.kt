@@ -30,7 +30,7 @@ public value class SkyblockIcon private constructor(private val icon: Char) {
         public val GEMSTONE_SPREAD: SkyblockIcon = SkyblockIcon('\uE00F')
         public val PRISTINE: SkyblockIcon = SkyblockIcon('\uE01C')
         public val MINING_FORTUNE: SkyblockIcon = SkyblockIcon('\uE053')
-        public val BONUS_PEST_CHANCE: SkyblockIcon = SkyblockIcon('\uE07F')
+        public val BONUS_PEST_CHANCE: SkyblockIcon = SkyblockIcon('\uE019')
         public val OVERBLOOM: SkyblockIcon = SkyblockIcon('\uE02B')
         public val FARMING_FORTUNE: SkyblockIcon = SkyblockIcon('\uE051')
         public val WHEAT_FORTUNE: SkyblockIcon = FARMING_FORTUNE
@@ -104,7 +104,7 @@ public value class SkyblockIcon private constructor(private val icon: Char) {
         public val INFERNAL: SkyblockIcon = SkyblockIcon('\uE07C')
         public val MAGMATIC: SkyblockIcon = SkyblockIcon('\uE07D')
         public val MYTHOLOGICAL: SkyblockIcon = SkyblockIcon('\uE07E')
-        public val PEST: SkyblockIcon = BONUS_PEST_CHANCE
+        public val PEST: SkyblockIcon = SkyblockIcon('\uE07f')
         public val SHIELDED: SkyblockIcon = SkyblockIcon('\uE080')
         public val SKELETAL: SkyblockIcon = SkyblockIcon('\uE081')
         public val SPOOKY: SkyblockIcon = SkyblockIcon('\uE082')
