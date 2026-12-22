@@ -3,6 +3,7 @@ package tech.thatgravyboat.skyblockapi.api.area.slayer
 import me.owdding.ktmodules.Module
 import net.minecraft.world.entity.Entity
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.entity.ComponentAttachEvent
@@ -48,7 +49,7 @@ public object SlayerAPI {
     )
     private val questStarted = chatSlayerGroup.create("started", "\\s+SLAYER QUEST STARTED!")
     private val questCompleted = chatSlayerGroup.create("completed", "\\s+SLAYER QUEST COMPLETE!")
-    private val nametagRegex = nameTagGroup.create("nametag", "\\[Lv\\d+] . .*?(?:Hits |[❤\uE010])(?: |[✯\uE01A])?")
+    private val nametagRegex = nameTagGroup.create("nametag", "\\[Lv\\d+] . .*?(?:Hits |${SkyBlockIcons.Stats.HEALTH})(?: |${SkyBlockIcons.Stats.MAGIC_FIND})?")
     internal val slayerOwnerRegex = nameTagGroup.create("owner", "(?<name>\\w+)'s? SLAYER BOSS")
 
     public var type: SlayerType? = null

@@ -10,6 +10,7 @@ import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.repolib.api.RepoAPI
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.data.SkyBlockRarity
 import tech.thatgravyboat.skyblockapi.api.data.stored.AttributeStorage
 import tech.thatgravyboat.skyblockapi.api.datatype.DataTypes
@@ -126,8 +127,8 @@ public data object AttributeAPI : ItemDebugCategory {
 
     private val sentToHuntingBoxRegex = chatGroup.create("sent_to_hunting_box", "You sent (?<amount>an?|\\d+) (?<shard>.*? Shard)s? to your Hunting Box.")
 
-    private val fishingRegex = chatGroup.create("fishing", "^\uE025 .*? CATCH! You caught (?:an?|an a) (?<name>.*) Shard!$")
-    private val fishingMultipleRegex = chatGroup.create("fishing_multiple", "^\uE025 .*? CATCH! You caught (?<name>.*) Shard! x(?<amount>\\d+)$")
+    private val fishingRegex = chatGroup.create("fishing", "^${SkyBlockIcons.Stats.TREASURE_CHANCE} .*? CATCH! You caught (?:an?|an a) (?<name>.*) Shard!$")
+    private val fishingMultipleRegex = chatGroup.create("fishing_multiple", "^${SkyBlockIcons.Stats.TREASURE_CHANCE} .*? CATCH! You caught (?<name>.*) Shard! x(?<amount>\\d+)$")
 
     private val capturedRegex = chatGroup.create(
         "capture",

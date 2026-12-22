@@ -8,33 +8,33 @@ import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
 
 @Suppress("unused")
 public enum class SkyBlockStat(
-    public val icon: Char,
+    private val sbIcon: SkyBlockIcon,
     public val color: Int,
     name: String? = null,
 ) {
     // Combat stats
-    HEALTH('', TextColor.RED),
-    DEFENSE('', TextColor.GREEN),
-    STRENGTH('', TextColor.RED),
-    INTELLIGENCE('', TextColor.AQUA),
-    CRIT_DAMAGE('', TextColor.BLUE),
-    CRIT_CHANCE('', TextColor.BLUE),
-    ATTACK_SPEED('', TextColor.YELLOW),
-    ABILITY_DAMAGE('', TextColor.RED),
-    TRUE_DEFENSE('', TextColor.WHITE),
-    FEROCITY('', TextColor.RED),
-    HEALTH_REGEN('', TextColor.RED),
-    VITALITY('', TextColor.DARK_RED),
-    MENDING('', TextColor.GREEN),
-    SWING_RANGE('', TextColor.YELLOW),
+    HEALTH(SkyBlockIcons.Stats.HEALTH, TextColor.RED),
+    DEFENSE(SkyBlockIcons.Stats.DEFENSE, TextColor.GREEN),
+    STRENGTH(SkyBlockIcons.Stats.STRENGTH, TextColor.RED),
+    INTELLIGENCE(SkyBlockIcons.Stats.INTELLIGENCE, TextColor.AQUA),
+    CRIT_DAMAGE(SkyBlockIcons.Stats.CRIT_DAMAGE, TextColor.BLUE),
+    CRIT_CHANCE(SkyBlockIcons.Stats.CRIT_CHANCE, TextColor.BLUE),
+    ATTACK_SPEED(SkyBlockIcons.Stats.ATTACK_SPEED, TextColor.YELLOW),
+    ABILITY_DAMAGE(SkyBlockIcons.Stats.ABILITY_DAMAGE, TextColor.RED),
+    TRUE_DEFENSE(SkyBlockIcons.Stats.TRUE_DEFENSE, TextColor.WHITE),
+    FEROCITY(SkyBlockIcons.Stats.FEROCITY, TextColor.RED),
+    HEALTH_REGEN(SkyBlockIcons.Stats.HEALTH_REGEN, TextColor.RED),
+    VITALITY(SkyBlockIcons.Stats.VITALITY, TextColor.DARK_RED),
+    MENDING(SkyBlockIcons.Stats.MENDING, TextColor.GREEN),
+    SWING_RANGE(SkyBlockIcons.Stats.SWING_RANGE, TextColor.YELLOW),
 
     // Mining Stats
-    BREAKING_POWER('', TextColor.DARK_GREEN),
-    MINING_SPEED('', TextColor.GOLD),
-    MINING_SPREAD('', TextColor.YELLOW),
-    GEMSTONE_SPREAD('', TextColor.YELLOW),
-    PRISTINE('', TextColor.DARK_PURPLE),
-    GENERIC_MINING_FORTUNE('', TextColor.GOLD), // helper
+    BREAKING_POWER(SkyBlockIcons.Stats.BREAKING_POWER, TextColor.DARK_GREEN),
+    MINING_SPEED(SkyBlockIcons.Stats.MINING_SPEED, TextColor.GOLD),
+    MINING_SPREAD(SkyBlockIcons.Stats.MINING_SPREAD, TextColor.YELLOW),
+    GEMSTONE_SPREAD(SkyBlockIcons.Stats.GEMSTONE_SPREAD, TextColor.YELLOW),
+    PRISTINE(SkyBlockIcons.Stats.PRISTINE, TextColor.DARK_PURPLE),
+    GENERIC_MINING_FORTUNE(SkyBlockIcons.Stats.MINING_FORTUNE, TextColor.GOLD), // helper
     MINING_FORTUNE(GENERIC_MINING_FORTUNE),
     ORE_FORTUNE(GENERIC_MINING_FORTUNE),
     BLOCK_FORTUNE(GENERIC_MINING_FORTUNE),
@@ -42,9 +42,9 @@ public enum class SkyBlockStat(
     GEMSTONE_FORTUNE(GENERIC_MINING_FORTUNE),
 
     // Farming Stats
-    BONUS_PEST_CHANCE('', TextColor.DARK_GREEN),
-    OVERBLOOM('', TextColor.YELLOW),
-    GENERIC_FARMING_FORTUNE('', TextColor.GOLD), // helper
+    BONUS_PEST_CHANCE(SkyBlockIcons.Stats.BONUS_PEST_CHANCE, TextColor.DARK_GREEN),
+    OVERBLOOM(SkyBlockIcons.Stats.OVERBLOOM, TextColor.YELLOW),
+    GENERIC_FARMING_FORTUNE(SkyBlockIcons.Stats.FARMING_FORTUNE, TextColor.GOLD), // helper
     FARMING_FORTUNE(GENERIC_FARMING_FORTUNE),
     WHEAT_FORTUNE(GENERIC_FARMING_FORTUNE),
     CARROT_FORTUNE(GENERIC_FARMING_FORTUNE),
@@ -61,43 +61,43 @@ public enum class SkyBlockStat(
     WILD_ROSE_FORTUNE(GENERIC_FARMING_FORTUNE),
 
     // Foraging Stats
-    SWEEP('', TextColor.DARK_GREEN),
-    GENERIC_FORAGING_FORTUNE('', TextColor.GOLD), // Helper
+    SWEEP(SkyBlockIcons.Stats.SWEEP, TextColor.DARK_GREEN),
+    GENERIC_FORAGING_FORTUNE(SkyBlockIcons.Stats.FORAGING_FORTUNE, TextColor.GOLD), // helper
     FORAGING_FORTUNE(GENERIC_FORAGING_FORTUNE),
     FIG_FORTUNE(GENERIC_FORAGING_FORTUNE),
     MANGROVE_FORTUNE(GENERIC_FORAGING_FORTUNE),
     HELIX_FORTUNE(GENERIC_FORAGING_FORTUNE),
-    TIMBER('', TextColor.DARK_RED),
+    TIMBER(SkyBlockIcons.Stats.TIMBER, TextColor.DARK_RED),
 
     // Fishing Stats
-    FISHING_SPEED('', TextColor.AQUA),
-    SEA_CREATURE_CHANCE('', TextColor.DARK_AQUA),
-    DOUBLE_HOOK_CHANCE('', TextColor.BLUE),
-    TROPHY_CHANCE('', TextColor.GOLD),
-    TREASURE_CHANCE('', TextColor.GOLD),
+    FISHING_SPEED(SkyBlockIcons.Stats.FISHING_SPEED, TextColor.AQUA),
+    SEA_CREATURE_CHANCE(SkyBlockIcons.Stats.SEA_CREATURE_CHANCE, TextColor.DARK_AQUA),
+    DOUBLE_HOOK_CHANCE(SkyBlockIcons.Stats.DOUBLE_HOOK_CHANCE, TextColor.BLUE),
+    TROPHY_CHANCE(SkyBlockIcons.Stats.TROPHY_CHANCE, TextColor.GOLD),
+    TREASURE_CHANCE(SkyBlockIcons.Stats.TREASURE_CHANCE, TextColor.GOLD),
 
     // Misc Stats
-    SPEED('', TextColor.WHITE),
-    MAGIC_FIND('', TextColor.AQUA),
+    SPEED(SkyBlockIcons.Stats.SPEED, TextColor.WHITE),
+    MAGIC_FIND(SkyBlockIcons.Stats.MAGIC_FIND, TextColor.AQUA),
 
     //? if < 27.1 {
     @Deprecated("Pet Luck has been removed")
-    PET_LUCK('', TextColor.LIGHT_PURPLE),//?}
-    PET_GROWTH('', TextColor.LIGHT_PURPLE),
-    HEAT_RESISTANCE('', TextColor.RED),
-    COLD_RESISTANCE('', TextColor.AQUA),
-    RESPIRATION('', TextColor.DARK_AQUA),
-    PRESSURE_RESISTANCE('', TextColor.BLUE),
-    FEAR('', TextColor.DARK_PURPLE),
-    TRACKING('', TextColor.LIGHT_PURPLE),
+    PET_LUCK(SkyBlockIcons.Stats.PET_GROWTH, TextColor.LIGHT_PURPLE),//?}
+    PET_GROWTH(SkyBlockIcons.Stats.PET_GROWTH, TextColor.LIGHT_PURPLE),
+    HEAT_RESISTANCE(SkyBlockIcons.Stats.HEAT_RESISTANCE, TextColor.RED),
+    COLD_RESISTANCE(SkyBlockIcons.Stats.COLD_RESISTANCE, TextColor.AQUA),
+    RESPIRATION(SkyBlockIcons.Stats.RESPIRATION, TextColor.DARK_AQUA),
+    PRESSURE_RESISTANCE(SkyBlockIcons.Stats.PRESSURE_RESISTANCE, TextColor.BLUE),
+    FEAR(SkyBlockIcons.Stats.FEAR, TextColor.DARK_PURPLE),
+    TRACKING(SkyBlockIcons.Stats.TRACKING, TextColor.LIGHT_PURPLE),
 
     // Hunting Stats
-    PULL('', TextColor.AQUA),
-    HUNTING_FORTUNE('', TextColor.LIGHT_PURPLE),
-    CHARM_CHANCE('❣', TextColor.AQUA),
+    PULL(SkyBlockIcons.Stats.PULL, TextColor.AQUA),
+    HUNTING_FORTUNE(SkyBlockIcons.Stats.HUNTING_FORTUNE, TextColor.LIGHT_PURPLE),
+    CHARM_CHANCE(SkyBlockIcons.Stats.CHARM_CHANCE, TextColor.AQUA),
 
     // Wisdom Stats
-    GENERIC_WISDOM('☯', TextColor.DARK_AQUA), // helper
+    GENERIC_WISDOM(SkyBlockIcons.Stats.WISDOM, TextColor.DARK_AQUA), // helper
     COMBAT_WISDOM(GENERIC_WISDOM),
     MINING_WISDOM(GENERIC_WISDOM),
     FARMING_WISDOM(GENERIC_WISDOM),
@@ -113,18 +113,20 @@ public enum class SkyBlockStat(
 
     // Misc Stats
     //? if < 26.3 {
-    /*@Deprecated("Unused in game, use TROPHY_CHANCE instead.") TROPHY_FISH_CHANCE('♔', TextColor.GOLD),
-    @Deprecated("Unused in game, use HUNTING_FORTUNE instead.") SYPHON_LUCK('♣', TextColor.LIGHT_PURPLE),
-    @Deprecated("Unused in game, use HUNTING_FORTUNE instead.") HUNTER_FORTUNE('', TextColor.LIGHT_PURPLE),*///?}
+    /*@Deprecated("Unused in game, use TROPHY_CHANCE instead.") TROPHY_FISH_CHANCE(SkyBlockIcons.Stats.TROPHY_CHANCE, TextColor.GOLD),
+    @Deprecated("Unused in game, use HUNTING_FORTUNE instead.") SYPHON_LUCK(SkyBlockIcons.Stats.HUNTING_FORTUNE, TextColor.LIGHT_PURPLE),
+    @Deprecated("Unused in game, use HUNTING_FORTUNE instead.") HUNTER_FORTUNE(SkyBlockIcons.Stats.HUNTING_FORTUNE, TextColor.LIGHT_PURPLE),*///?}
     ;
 
-    constructor(stat: SkyBlockStat) : this(stat.icon, stat.color)
+    public val icon: Char get() = sbIcon.toChar()
+
+    constructor(stat: SkyBlockStat) : this(stat.sbIcon, stat.color)
 
     private val displayName: String = name ?: toFormattedName()
 
     override fun toString(): String = displayName
 
-    public val displayText: Component = Text.of("$icon $displayName") {
+    public val displayText: Component = Text.of("$sbIcon $displayName") {
         this@of.color = this@SkyBlockStat.color
     }
 

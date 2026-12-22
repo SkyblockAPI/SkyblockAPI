@@ -33,8 +33,8 @@ public inline fun GuiGraphicsExtractor.scaled(x: Number = 1, y: Number = 1, acti
 
 //? if >= 26.4 {
 public inline fun GuiGraphicsExtractor.withMousePos(mouseX: Int, mouseY: Int, action: () -> Unit) {
-    val oldX = mouseX()
-    val oldY = mouseY()
+    val oldX = this.mouseX
+    val oldY = this.mouseY
     this.mouseX = mouseX
     this.mouseY = mouseY
     action()

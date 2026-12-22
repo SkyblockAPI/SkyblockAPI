@@ -2,6 +2,7 @@ package tech.thatgravyboat.skyblockapi.api.location
 
 import me.owdding.ktmodules.Module
 import net.hypixel.data.type.GameType
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
@@ -44,12 +45,14 @@ public object LocationAPI {
 
     private val locationRegex = RegexGroup.SCOREBOARD.create(
         "location",
-        " *[⏣ф\uE067\uE020] *(?<location>(?:\\s?[^[ൠ\uE07F\uE018]\\s]+)*)(?: [[ൠ\uE07F\uE018]\uE018] x\\d)?",
+        " *[${SkyBlockIcons.Icons.LOCATION}${SkyBlockIcons.Stats.RIFT_TIME}] " +
+            "*(?<location>(?:\\s?[^${SkyBlockIcons.Mobs.PEST}\\s]+)*)" +
+            "(?: ${SkyBlockIcons.Mobs.PEST} x\\d)?",
     )
 
     private val guestRegex = RegexGroup.SCOREBOARD.create(
         "guest",
-        "^ *\u270C *\\((?<guests>\\d+)/(?<max>\\d+)\\) *$",
+        "^ *${SkyBlockIcons.Icons.PEACE_SIGN} *\\((?<guests>\\d+)/(?<max>\\d+)\\) *$",
     )
 
     private val playerCountRegex = RegexGroup.TABLIST.create(
