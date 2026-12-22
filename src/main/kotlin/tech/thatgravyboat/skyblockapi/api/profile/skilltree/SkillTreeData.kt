@@ -7,6 +7,7 @@ import me.owdding.ktcodecs.OptionalInt
 internal interface SkillTreeData<Perk : SkillTreePerk> {
     public var currentLoadoutName: String?
     public val loadouts: MutableList<SkillTreeLoadout<Perk>>
+    public val rotatingPerks: MutableMap<String, RotatingPerk>
     public var tier: Int
     public var maxTokens: Int
 
@@ -34,3 +35,9 @@ public interface SkillTreePerk {
     public val unlocked: Boolean
     public val disabled: Boolean
 }
+
+@GenerateCodec
+public data class RotatingPerk(
+    val buff: RotatingPerkBuff,
+    val detectionDate: String,
+)

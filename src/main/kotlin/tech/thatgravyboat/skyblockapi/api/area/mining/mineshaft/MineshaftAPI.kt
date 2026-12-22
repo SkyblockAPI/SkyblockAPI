@@ -11,18 +11,21 @@ import tech.thatgravyboat.skyblockapi.api.events.location.ServerDisconnectEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.CorpseEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.MineshaftEnteredEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.MineshaftFoundEvent
+import tech.thatgravyboat.skyblockapi.api.events.misc.DebugBuilder
 import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
 import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockEnchantmentsRepo
+import tech.thatgravyboat.skyblockapi.utils.ApiDebug
+import tech.thatgravyboat.skyblockapi.utils.extentions.addOrPut
+import tech.thatgravyboat.skyblockapi.utils.extentions.parseRomanOrArabic
 import tech.thatgravyboat.skyblockapi.utils.extentions.toIntValue
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.anyFound
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findAll
+import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findOrNull
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
 
 //? if < 26.4
 //import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.CorpseSpawnEvent
-import tech.thatgravyboat.skyblockapi.utils.extentions.addOrPut
-import tech.thatgravyboat.skyblockapi.utils.extentions.parseRomanOrArabic
 
 @Module
 public object MineshaftAPI {
@@ -73,6 +76,16 @@ public object MineshaftAPI {
         "LUCKY! Your Resourceful perk saved your key from being consumed!",
     )
 
+    // MAYHEM! You received a  Cold Resistance buff from your Mineshaft Mayhem perk!
+    // MAYHEM! You received a  Mining Speed buff from your Mineshaft Mayhem perk!
+    // MAYHEM! You received a  Mining Fortune buff from your Mineshaft Mayhem perk!
+    // MAYHEM! Your Suspicious Scrap chance was buffed by your Mineshaft Mayhem perk!
+    // MAYHEM! Your Pickaxe Ability cooldown was reduced from your Mineshaft Mayhem perk!
+    private val mineshaftMayhemEffectRegex = chatGroup.create(
+        "mayhemEffect",
+        "^MAYHEM! Your? (?<buff>[^!]+) (?:from|by) your Mineshaft Mayhem perk!$",
+    )
+
     public var mineshaftType: MineshaftType? = null
         private set
 
@@ -86,6 +99,9 @@ public object MineshaftAPI {
         private set
 
     public var corpses: List<Corpse> = listOf()
+        private set
+
+    public var mineshaftMayhemBuff: MineshaftMayhemBuff? = null
         private set
 
 
@@ -133,6 +149,15 @@ public object MineshaftAPI {
             this.mineshaftVariant = MineshaftVariant.fromId(variant).takeUnless { _ -> this.mineshaftType == MineshaftType.LITTLE }
             MineshaftEnteredEvent(mineshaftType, mineshaftVariant).post()
         }
+    }
+
+    @Subscription
+    @OnlyIn(MINESHAFT)
+    internal fun onMineshaftChat(event: ChatReceivedEvent.Pre) {
+        if (mineshaftMayhemBuff != null) return
+        mineshaftMayhemEffectRegex.findOrNull(event.text, "buff") { [buff] ->
+            mineshaftMayhemBuff = MineshaftMayhemBuff.fromChat(buff)
+        } ?: return
     }
 
     @Subscription
@@ -191,6 +216,19 @@ public object MineshaftAPI {
         corpses = listOf()
         mineshaftType = null
         mineshaftVariant = null
+        mineshaftMayhemBuff = null
+    }
+
+    @ApiDebug("mineshaft")
+    internal fun debug(builder: DebugBuilder) = with(builder) {
+        fields(
+            ::mineshaftType,
+            ::mineshaftVariant,
+            ::isCrystal,
+            ::scrap,
+            ::corpses,
+            ::mineshaftMayhemBuff
+        )
     }
 
     @Subscription(ServerChangeEvent::class, ServerDisconnectEvent::class)
