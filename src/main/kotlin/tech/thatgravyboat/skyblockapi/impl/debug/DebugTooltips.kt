@@ -152,8 +152,6 @@ public object DebugTooltips {
     // Add DataTypes here that should get displayed differently when shown via the "alwaysShown" multiselect
     private fun overrideDataTypeValue(key: DataType<*>, value: Any?): Any? {
         return when (key) {
-            // skyblock ids, they cannot be checked at runtime
-            DataTypes.SKYBLOCK_ID, DataTypes.USED_RUNE, DataTypes.SELECTED_ARROW -> (value as? SkyBlockId)?.id
             // data types that show "current/max"
             DataTypes.SNOWBALLS, DataTypes.DUNGEONBREAKER_CHARGES, DataTypes.FUEL, DataTypes.WATER_LEVEL -> {
                 (value as? Pair<*, *>)?.let { (first, second) ->
@@ -191,6 +189,7 @@ public object DebugTooltips {
                 is Pair<*, *> -> Text.join(
                     "(", formatValue(value.first), ", ", formatValue(value.second), ")"
                 ) { this.color = TextColor.GRAY }
+                is SkyBlockId -> value.id
                 else -> text(value.toString())
             }
         )
