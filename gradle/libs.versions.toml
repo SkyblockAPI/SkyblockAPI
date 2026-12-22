@@ -17,7 +17,7 @@ kotlin-symbol-processor = "2.3.11"
 hypixel-modapi = "1.0.3"
 hypixel-modapi-fabric = "1.0.3+build.1+mc26.1"
 
-skyblockapi-repolib = "4.1.16"
+skyblockapi-repolib = "4.1.17"
 
 # Dev versions
 devauth-fabric = "1.2.2"
