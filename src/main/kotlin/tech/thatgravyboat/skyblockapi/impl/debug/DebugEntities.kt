@@ -33,6 +33,8 @@ import tech.thatgravyboat.skyblockapi.utils.json.Json.toPrettyString
 import tech.thatgravyboat.skyblockapi.utils.json.JsonArray
 import tech.thatgravyboat.skyblockapi.utils.json.JsonObject
 import tech.thatgravyboat.skyblockapi.utils.text.Text
+import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
+import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import kotlin.jvm.optionals.getOrNull
 
 @Module
@@ -73,7 +75,9 @@ public object DebugEntities {
         }
 
         if (json.isEmpty) {
-            Text.sendDebug("No entities matched the filter: $query")
+            Text.sendDebug("No entities matched the filter: ") {
+                append(query, TextColor.GOLD)
+            }
             return
         }
 
@@ -81,14 +85,12 @@ public object DebugEntities {
 
         if (includeAttachments) run {
             @Suppress("UNCHECKED_CAST")
-            val codec = CodecUtils.map(Codec.STRING, CodecUtils.list(IncludedCodecs.COMPONENT)) as Codec<Map<String, List<Component>>>
-
             val attachments = filteredEntities.mapNotNull { entity ->
                 val lines = entity.getAttachedLines()
                 if (lines.isEmpty()) return@mapNotNull null
                 // we convert entity id to string because json cannot have ints as keys
                 entity.id.toString() to lines
-            }.toMap().toJson(codec)
+            }.toMap().toJson(CodecUtils.codec())
 
             if (attachments == null) {
                 Text.sendDebug("Failed to copy entity attachments!")
@@ -107,7 +109,9 @@ public object DebugEntities {
 
         Text.sendDebug("Copied ${json.size()} entities ") {
             if (includeAttachments) append("and attachments ")
-            append("to clipboard with filter: $filter")
+            append("to clipboard with filter: ") {
+                append(query, TextColor.GOLD)
+            }
         }
         McClient.clipboard = data.toPrettyString()
     }
