@@ -3,6 +3,7 @@ package tech.thatgravyboat.skyblockapi.impl.debug
 import com.mojang.blaze3d.platform.InputConstants
 import me.owdding.ktmodules.Module
 import net.minecraft.network.chat.Component
+import net.minecraft.util.StringRepresentable
 import tech.thatgravyboat.skyblockapi.api.datatype.DataType
 import tech.thatgravyboat.skyblockapi.api.datatype.DataTypes
 import tech.thatgravyboat.skyblockapi.api.datatype.getDataTypes
@@ -11,6 +12,7 @@ import tech.thatgravyboat.skyblockapi.api.events.screen.ItemDebugTooltipEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.ItemTooltipEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.ScreenKeyPressedEvent
 import tech.thatgravyboat.skyblockapi.api.item.calculator.getItemValue
+import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
 import tech.thatgravyboat.skyblockapi.impl.DataTypesRegistry
@@ -22,6 +24,9 @@ import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.bold
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
+import tech.thatgravyboat.skyblockapi.utils.text.TextUtils.splitLines
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
 import kotlin.math.max
 
 @Module
@@ -124,7 +129,7 @@ public object DebugTooltips {
             val key = keys[index]
             val value = types[key]
 
-            appendDataType(event.tooltip, key, value)
+            appendDataType(event.tooltip, key, value, withDash = true)
 
             event.add(CommonText.EMPTY)
 
@@ -144,27 +149,71 @@ public object DebugTooltips {
         }
     }
 
-    private fun appendDataType(tooltip: MutableList<Component>, key: DataType<*>, value: Any?, withDash: Boolean = true) {
-        if (value is List<*>) {
-            tooltip.add(
-                Text.join(
-                    if (withDash) Text.of(" - ", TextColor.DARK_GRAY) else null,
-                    Text.of("${key.id}: ", TextColor.DARK_GRAY),
-                    Text.of("[", TextColor.GRAY),
-                ),
-            )
-            for (any in value) {
-                tooltip.add(Text.of("   $any,", TextColor.GRAY))
+    // Add DataTypes here that should get displayed differently when shown via the "alwaysShown" multiselect
+    private fun overrideDataTypeValue(key: DataType<*>, value: Any?): Any? {
+        return when (key) {
+            // data types that show "current/max"
+            DataTypes.SNOWBALLS, DataTypes.DUNGEONBREAKER_CHARGES, DataTypes.FUEL, DataTypes.WATER_LEVEL -> {
+                (value as? Pair<*, *>)?.let { (first, second) ->
+                    Text.join(formatValue(first), "/", formatValue(second)) { this.color = TextColor.GRAY }
+                }
             }
-            tooltip.add(Text.of("]", TextColor.GRAY))
-        } else {
-            tooltip.add(
-                Text.join(
-                    if (withDash) Text.of(" - ", TextColor.DARK_GRAY) else null,
-                    Text.of("${key.id}: ", TextColor.DARK_GRAY),
-                    Text.of("$value", TextColor.GRAY),
-                ),
-            )
+            else -> null
+        }
+    }
+
+    private val decimalFormat = DecimalFormat("#,###.##", DecimalFormatSymbols().apply { groupingSeparator = '_'; decimalSeparator = '.' })
+
+    private fun formatValue(value: Any?, indent: String = ""): Component {
+        fun text(string: String) = Text.of(string, TextColor.GRAY)
+        return Text.join(
+            indent,
+            when (value) {
+                null -> text("<null>")
+                is Iterable<*> -> Text.multiline(
+                    "[",
+                    value.map {
+                        Text.join(formatValue(it, indent = " "))
+                    },
+                    "]"
+                ) { this.color = TextColor.GRAY }
+                is Array<*> -> formatValue(value.toList())
+                is Map<*, *> -> formatValue(value.entries.map { (key, value) ->
+                    val key = formatValue(key, indent = " ")
+                    val value = formatValue(value)
+                    Text.join(key, text(" = "), value)
+                })
+                is Component -> value
+                is StringRepresentable -> text(value.serializedName)
+                is Number -> text(decimalFormat.format(value))
+                is Pair<*, *> -> Text.join(
+                    "(", formatValue(value.first), ", ", formatValue(value.second), ")"
+                ) { this.color = TextColor.GRAY }
+                is SkyBlockId -> value.id
+                else -> text(value.toString())
+            }
+        )
+    }
+
+    private fun appendDataType(
+        tooltip: MutableList<Component>,
+        key: DataType<*>,
+        value: Any?,
+        withDash: Boolean,
+    ) {
+        val value = overrideDataTypeValue(key, value) ?: value
+        val splitLines = formatValue(value).splitLines()
+        tooltip.add(Text.join(
+            if (withDash) Text.of(" - ", TextColor.DARK_GRAY) else null,
+            Text.of("${key.id}: ", TextColor.DARK_GRAY),
+            splitLines.first(),
+        ))
+        // newlines do not work in tooltips, they have to be different components
+        if (splitLines.size > 1) {
+            val indent = if (withDash) "   " else ""
+            splitLines.asSequence().drop(1).forEach {
+                tooltip.add(Text.join(indent, it))
+            }
         }
     }
 }
