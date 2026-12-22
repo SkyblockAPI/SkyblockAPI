@@ -47,7 +47,7 @@ private const val THAUMATURGY_STATS_TUNING_SLOT = 51
 private const val BAGS_ACCESSORY_BAG_SLOT = 23
 private const val ACCESSORY_BAG_ACCESSORY_BAG_SLOT = 4
 
-private val thaumaturgyPowerStonesRegion = ContainerRegion(width = 7, height = 5, startRow = 1, startColumn = 1)
+private val thaumaturgyPowerStonesRegion = ContainerRegion(width = 7, height = 4, startRow = 1, startColumn = 1)
 private val tuningGuiRegion = ContainerRegion(width = 4, height = 2, startRow = 2, startColumn = 1)
 private val tuningTemplatesRegion = ContainerRegion(width = 2, height = 4, startRow = 1, startColumn = 6)
 
