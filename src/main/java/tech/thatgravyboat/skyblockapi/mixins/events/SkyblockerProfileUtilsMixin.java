@@ -1,6 +1,7 @@
 package tech.thatgravyboat.skyblockapi.mixins.events;
 
 import com.google.gson.JsonObject;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,7 +15,7 @@ public class SkyblockerProfileUtilsMixin {
     @Inject(method = "fetchProfilesInternal", at = @At("RETURN"))
     private static void onFetchProfilesInternal(
         String uuid,
-        CallbackInfoReturnable<JsonObject> cir
+        CallbackInfoReturnable<@Nullable JsonObject> cir
    ) {
         ImcHandler.onSkyblockerPvOpened(uuid, cir.getReturnValue());
     }

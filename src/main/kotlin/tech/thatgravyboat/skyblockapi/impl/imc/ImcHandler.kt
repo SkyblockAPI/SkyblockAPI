@@ -21,7 +21,8 @@ public object ImcHandler {
 
     @JvmStatic
     @JvmName("onSkyblockerPvOpened")
-    internal fun onSkyblockerPvOpened(uuid: String, profileData: JsonObject) {
+    internal fun onSkyblockerPvOpened(uuid: String, profileData: JsonObject?) {
+        if (profileData == null) return
         if (UUID.fromString(uuid) != McPlayer.uuid) return
         SkyBlockPvOpenedEvent(profileData).post()
     }
