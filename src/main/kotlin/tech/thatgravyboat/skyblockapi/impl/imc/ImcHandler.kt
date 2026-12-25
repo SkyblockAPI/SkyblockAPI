@@ -3,6 +3,7 @@ package tech.thatgravyboat.skyblockapi.impl.imc
 import com.google.gson.JsonObject
 import me.owdding.ktmodules.Module
 import net.fabricmc.loader.api.FabricLoader
+import org.jetbrains.annotations.ApiStatus
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
@@ -16,6 +17,12 @@ public object ImcHandler {
 
     @Subscription
     private fun SkyBlockPvOpenedEvent.onPv() = PV_PROFILE.invoke(this.profileData)
+
+    @JvmStatic
+    @ApiStatus.Internal
+    public fun onSkyblockerPvOpened(profileData: JsonObject) {
+        PV_PROFILE.invoke(profileData)
+    }
 
     @Suppress("UNCHECKED_CAST")
     private fun <T> registerChannel(channel: String): ((T) -> Unit) {
