@@ -8,14 +8,15 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.client.gui.contextualbar.ContextualBar;
-import net.minecraft.client.gui.contextualbar.ExperienceBar;
-import net.minecraft.client.gui.contextualbar.JumpableVehicleBar;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.scores.Objective;
+import org.jetbrains.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -24,6 +25,7 @@ import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI;
 import tech.thatgravyboat.skyblockapi.api.events.render.HudElement;
 import tech.thatgravyboat.skyblockapi.api.events.render.RenderHudElementEvent;
 import tech.thatgravyboat.skyblockapi.api.item.VisualItemAccessor;
+import tech.thatgravyboat.skyblockapi.utils.text.Text;
 
 //? if <26.4
 //import net.minecraft.client.DeltaTracker;
@@ -32,13 +34,13 @@ import tech.thatgravyboat.skyblockapi.api.item.VisualItemAccessor;
 public abstract class HudMixin {
 
     @Shadow
-    private Pair<Enum<?>, ContextualBar> contextualInfoBar;
+    private Pair<Hud.ContextualInfo, ContextualBar> contextualInfoBar;
+    @Unique
+    @Nullable
+    private Pair<Hud.ContextualInfo, ContextualBar> lastHidden;
 
     @Shadow
     public abstract boolean isHidden();
-
-    @Shadow
-    private int toolHighlightTimer;
 
     @WrapWithCondition(
         method = "extractHotbarAndDecorations",
@@ -48,7 +50,7 @@ public abstract class HudMixin {
             target = "Lnet/minecraft/client/gui/Hud;extractItemHotbar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
         )
     )
-    //~ if >= 26.4 ', DeltaTracker deltaTracker)' -> ')'
+        //~ if >=26.4 ', DeltaTracker deltaTracker)' -> ')'
     private boolean onRenderHotbar(Hud instance, GuiGraphicsExtractor graphics) {
         return !new RenderHudElementEvent(HudElement.HOTBAR, graphics).post(SkyBlockAPI.getEventBus());
     }
@@ -62,15 +64,26 @@ public abstract class HudMixin {
         )
     )
     private void onRenderBar(CallbackInfo ci, @Local(argsOnly = true) GuiGraphicsExtractor graphics) {
-        var renderer = this.contextualInfoBar.getSecond();
-        if (renderer instanceof ExperienceBar) {
-            if (new RenderHudElementEvent(HudElement.EXPERIENCE, graphics).post(SkyBlockAPI.getEventBus())) {
+        var renderer = this.contextualInfoBar.getFirst();
+        var type = switch (renderer) {
+            case EXPERIENCE -> HudElement.EXPERIENCE;
+            case JUMPABLE_VEHICLE -> HudElement.JUMP;
+            case LOCATOR -> HudElement.LOCATOR;
+            default -> null;
+        };
+
+        if (this.lastHidden != null && this.lastHidden.getFirst() != this.contextualInfoBar.getFirst()) {
+            this.lastHidden = null;
+        }
+
+        if (type != null && new RenderHudElementEvent(type, graphics).post(SkyBlockAPI.getEventBus())) {
+            if (this.lastHidden == null) {
+                this.lastHidden = this.contextualInfoBar;
                 this.contextualInfoBar = Pair.of(this.contextualInfoBar.getFirst(), ContextualBar.EMPTY);
             }
-        } else if (renderer instanceof JumpableVehicleBar) {
-            if (new RenderHudElementEvent(HudElement.JUMP, graphics).post(SkyBlockAPI.getEventBus())) {
-                this.contextualInfoBar = Pair.of(this.contextualInfoBar.getFirst(), ContextualBar.EMPTY);
-            }
+        } else if (this.lastHidden != null) {
+            this.contextualInfoBar = this.lastHidden;
+            this.lastHidden = null;
         }
     }
 
@@ -81,7 +94,7 @@ public abstract class HudMixin {
             target = "Lnet/minecraft/client/gui/contextualbar/ContextualBar;extractExperienceLevel(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/gui/Font;I)V"
         )
     )
-    private boolean onRenderExperienceLevel(GuiGraphicsExtractor $$0, Font $$1, int $$2) {
+    private boolean onRenderExperienceLevel(GuiGraphicsExtractor graphics, Font font, int experienceLevel) {
         return this.contextualInfoBar.getFirst().ordinal() != 1 || this.contextualInfoBar.getSecond() != ContextualBar.EMPTY;
     }
 
@@ -107,15 +120,15 @@ public abstract class HudMixin {
         Hud instance,
         GuiGraphicsExtractor graphics,
         Player player,
-        int i,
-        int j,
-        int k,
-        int l,
-        float f,
-        int m,
-        int n,
-        int o,
-        boolean bl
+        int xLeft,
+        int yLineBase,
+        int healthRowHeight,
+        int heartOffsetIndex,
+        float maxHealth,
+        int currentHealth,
+        int oldHealth,
+        int absorption,
+        boolean blink
     ) {
         return !new RenderHudElementEvent(HudElement.HEALTH, graphics).post(SkyBlockAPI.getEventBus());
     }
@@ -127,7 +140,7 @@ public abstract class HudMixin {
             target = "Lnet/minecraft/client/gui/Hud;extractArmor(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/world/entity/player/Player;IIII)V"
         )
     )
-    private boolean onRenderArmor(GuiGraphicsExtractor graphics, Player player, int i, int j, int k, int l) {
+    private boolean onRenderArmor(GuiGraphicsExtractor graphics, Player player, int yLineBase, int numHealthRows, int healthRowHeight, int xLeft) {
         return !new RenderHudElementEvent(HudElement.ARMOR, graphics).post(SkyBlockAPI.getEventBus());
     }
 
@@ -149,7 +162,7 @@ public abstract class HudMixin {
             target = "Lnet/minecraft/client/gui/Hud;extractAirBubbles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/world/entity/player/Player;III)V"
         )
     )
-    private boolean onRenderAir(Hud instance, GuiGraphicsExtractor graphics, Player player, int i, int j, int k) {
+    private boolean onRenderAir(Hud instance, GuiGraphicsExtractor graphics, Player player, int vehicleHearts, int yLineAir, int xRight) {
         return !new RenderHudElementEvent(HudElement.AIR, graphics).post(SkyBlockAPI.getEventBus());
     }
 

@@ -13,3 +13,4 @@ mutable field net/minecraft/client/gui/GuiGraphicsExtractor mouseX I
 accessible field net/minecraft/client/gui/GuiGraphicsExtractor mouseX I
 mutable field net/minecraft/client/gui/GuiGraphicsExtractor mouseY I
 accessible field net/minecraft/client/gui/GuiGraphicsExtractor mouseY I
+accessible class net/minecraft/client/gui/Hud$ContextualInfo

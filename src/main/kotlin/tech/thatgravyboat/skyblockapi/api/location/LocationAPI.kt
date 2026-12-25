@@ -242,6 +242,7 @@ public object LocationAPI {
 
     @ApiDebug("LocationAPI", "location")
     internal fun debug(builder: DebugBuilder) = with(builder) {
+        field(::isOnSkyBlock)
         field("island", island?.displayName)
         field("area", area.name)
         field("biome", biome?.biome)
@@ -250,6 +251,7 @@ public object LocationAPI {
         field(::isGuest)
         field(::onHypixel)
         field(::onAlpha)
+        field(::lastServerChange)
     }
 
     @Subscription

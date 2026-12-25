@@ -13,6 +13,7 @@ public enum class HudElement {
     HOTBAR,
     JUMP,
     EXPERIENCE,
+    LOCATOR,
     HEALTH,
     ABSORPTION_HEARTS,
     ARMOR,
