@@ -17,6 +17,8 @@ import tech.thatgravyboat.skyblockapi.api.events.hypixel.ServerChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.ServerDisconnectEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterCommandsEvent.Companion.argument
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.InventoryChangeEvent
@@ -152,10 +154,10 @@ public object SacksAPI {
         SacksStorage.setOwnedSacks(event.inventory.filterContainerItems().filterNot { it.getSkyBlockId() == null })
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    private fun SkyBlockPvOpenedEvent.updateSacks() {
+    private fun ProfileViewerEvent.Opened.updateSacks() {
         val sacks = member.getPath("inventory.sacks_counts") as? JsonObject ?: return
 
         (sacks.keySet().map(SkyBlockId::item) + SacksStorage.counts.keys).forEach { itemId ->
