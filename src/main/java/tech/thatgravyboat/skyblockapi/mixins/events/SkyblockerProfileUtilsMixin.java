@@ -1,6 +1,5 @@
 package tech.thatgravyboat.skyblockapi.mixins.events;
 
-import at.hannibal2.skyhanni.api.ProfileViewerEventWrappers;
 import com.google.gson.JsonObject;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
