@@ -10,6 +10,8 @@ import tech.thatgravyboat.skyblockapi.api.events.base.predicates.InventoryTitle
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.MustBeContainer
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.InventoryChangeEvent
@@ -125,10 +127,10 @@ public object SlayerProgressAPI {
     private fun InventoryChangeEvent.getLoreLines() = this.slot.item.getRawLore()
     private fun InventoryChangeEvent.getLore() = this.getLoreLines().joinToString("\n")
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    internal fun onPv(event: SkyBlockPvOpenedEvent) {
+    internal fun onPv(event: ProfileViewerEvent.Opened) {
         event.member.getPath("slayer.slayer_bosses").asMap { k, v ->
             SlayerType.fromName(k) to v.asJsonObject["xp"].asLong(0)
         }.filter { [key, xp] -> key != null && xp > SlayerStorage.getXp(key) }.mapKeys { it.key!! }.apply {

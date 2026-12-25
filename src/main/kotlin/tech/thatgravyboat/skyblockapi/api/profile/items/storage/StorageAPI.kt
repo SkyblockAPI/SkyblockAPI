@@ -6,6 +6,8 @@ import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.data.stored.PlayerStorageStorage
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.ContainerInitializedEvent
@@ -97,10 +99,10 @@ public object StorageAPI {
         }
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    private fun SkyBlockPvOpenedEvent.parseEnderChest() {
+    private fun ProfileViewerEvent.Opened.parseEnderChest() {
         val rawEnderchestData = member.getPath("inventory.ender_chest_contents") as? JsonObject ?: return
         val enderchestData = rawEnderchestData.parseInvData().takeUnless { it.isEmpty() } ?: return
         val enderchest = enderchestData.chunked(45)
@@ -117,10 +119,10 @@ public object StorageAPI {
         }
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    private fun SkyBlockPvOpenedEvent.parseBackPacks() {
+    private fun ProfileViewerEvent.Opened.parseBackPacks() {
         val rawBackPackData = member.getPath("inventory.backpack_contents") as? JsonObject ?: return
         rawBackPackData.entrySet().forEach { [index, json] ->
             val index = index.toIntValue()
