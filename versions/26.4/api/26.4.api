@@ -3728,6 +3728,7 @@ public final class tech/thatgravyboat/skyblockapi/api/events/render/HudElement :
 	public static final field HEALTH Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
 	public static final field HOTBAR Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
 	public static final field JUMP Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
+	public static final field LOCATOR Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
 	public static final field SCOREBOARD Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public fun toString ()Ljava/lang/String;
