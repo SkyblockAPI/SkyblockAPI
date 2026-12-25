@@ -13,8 +13,9 @@ import tech.thatgravyboat.skyblockapi.impl.imc.ImcHandler;
 public class SkyblockerProfileUtilsMixin {
     @Inject(method = "fetchProfilesInternal", at = @At("RETURN"))
     private static void onFetchProfilesInternal(
+        String uuid,
         CallbackInfoReturnable<JsonObject> cir
    ) {
-        ImcHandler.onSkyblockerPvOpened(cir.getReturnValue());
+        ImcHandler.onSkyblockerPvOpened(uuid, cir.getReturnValue());
     }
 }

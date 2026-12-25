@@ -9,7 +9,7 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.toDashlessString
 import tech.thatgravyboat.skyblockapi.utils.json.getPath
 
 /**
- * This event is fired when the user opens the SkyBlockPv viewer on their own profile.
+ * This event is fired when the user opens the SkyBlockPv/Skyblocker viewer on their own profile.
  *
  * It only contains the currently selected profile, so from the api response:
  * ```json

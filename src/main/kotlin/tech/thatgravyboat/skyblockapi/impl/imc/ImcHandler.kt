@@ -6,6 +6,8 @@ import net.fabricmc.loader.api.FabricLoader
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
+import tech.thatgravyboat.skyblockapi.helpers.McPlayer
+import java.util.UUID
 import java.util.function.Consumer
 
 @Module
@@ -19,8 +21,9 @@ public object ImcHandler {
 
     @JvmStatic
     @JvmName("onSkyblockerPvOpened")
-    internal fun onSkyblockerPvOpened(profileData: JsonObject) {
-        PV_PROFILE.invoke(profileData)
+    internal fun onSkyblockerPvOpened(uuid: String, profileData: JsonObject) {
+        if (UUID.fromString(uuid) != McPlayer.uuid) return
+        SkyBlockPvOpenedEvent(profileData).post()
     }
 
     @Suppress("UNCHECKED_CAST")
