@@ -18,8 +18,8 @@ public object McPlayer {
 
     public val position: Vec3? get() = self?.position()
 
-    public val name: String get() = McClient.self.user.name
-    public val uuid: UUID get() = McClient.self.user.profileId
+    public val name: String get() = McClient.self.gameProfile.name
+    public val uuid: UUID get() = McClient.self.gameProfile.id
     public val skin: PlayerSkin? get() = McClient.self.player?.skin()
 
     public val menu: AbstractContainerMenu? get() = self?.containerMenu
