@@ -12,7 +12,7 @@ import tech.thatgravyboat.skyblockapi.impl.imc.ImcHandler;
 @Pseudo
 @Mixin(targets = "de.hysky.skyblocker.utils.ProfileUtils")
 public class SkyblockerProfileUtilsMixin {
-    @Inject(method = "fetchProfilesInternal", at = @At("RETURN"))
+    @Inject(method = "fetchProfilesInternal", at = @At("RETURN"), require = 0)
     private static void onFetchProfilesInternal(
         String uuid,
         CallbackInfoReturnable<@Nullable JsonObject> cir
