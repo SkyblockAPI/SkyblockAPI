@@ -19,6 +19,8 @@ import tech.thatgravyboat.skyblockapi.api.events.base.predicates.MustBeContainer
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.InventoryChangeEvent
@@ -464,10 +466,10 @@ public data object AttributeAPI : ItemDebugCategory {
         }
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    context(event: SkyBlockPvOpenedEvent)
+    context(event: ProfileViewerEvent.Opened)
     internal fun udpateAttributes() {
         var hasLoadedAny = false
 

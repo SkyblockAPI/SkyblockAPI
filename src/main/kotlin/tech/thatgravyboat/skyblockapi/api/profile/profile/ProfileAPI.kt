@@ -19,6 +19,8 @@ import tech.thatgravyboat.skyblockapi.api.events.location.SkyBlockLocationEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.DebugBuilder
 import tech.thatgravyboat.skyblockapi.api.events.profile.ProfileChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.profile.ProfileLevelChangeEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.ContainerInitializedEvent
@@ -311,9 +313,9 @@ public object ProfileAPI {
         changeProfile(currentProfile, PROFILE_MANAGEMENT)
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
-    internal fun onPvOpen(event: SkyBlockPvOpenedEvent) {
+    internal fun onPvOpen(event: ProfileViewerEvent.Opened) {
         val name = event.getPath("cute_name").asString() ?: return
         val profileType = ProfileType.fromApiName(event.getPath("game_mode").asString())
 

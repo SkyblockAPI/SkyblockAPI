@@ -1,5 +1,6 @@
 package tech.thatgravyboat.skyblockapi.api.events.remote
 
+//? if < 27.1 {
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import org.intellij.lang.annotations.Language
@@ -8,32 +9,8 @@ import tech.thatgravyboat.skyblockapi.helpers.McPlayer
 import tech.thatgravyboat.skyblockapi.utils.extentions.toDashlessString
 import tech.thatgravyboat.skyblockapi.utils.json.getPath
 
-/**
- * This event is fired when the user opens the SkyBlockPv viewer on their own profile.
- *
- * It only contains the currently selected profile, so from the api response:
- * ```json
- * {
- *   "success": true,
- *   "profiles": [
- *      {
- *        "profile_id": "922f4e4d-f914-4453-8693-3dd9b90e7732",
- *        "selected": true,
- *        ...
- *      },
- *      {
- *        "profile_id": "842ace31-138b-4e17-9ef4-5065456069e4",
- *        "selected": false,
- *        ...
- *      }
- *   ]
- * }
- * ```
- * It will only return the JsonObject of the selected profile.
- */
-@SkyBlockPvRequired
+@Deprecated("Use ProfileViewerEvent.Opened instead")
 public data class SkyBlockPvOpenedEvent(val profileData: JsonObject) : SkyBlockEvent() {
-    /** member data of the McPlayer in the currently selected profile */
     val member: JsonObject = profileData.getPath("members.${McPlayer.uuid.toDashlessString()}")?.asJsonObject!!
 
     public fun getPath(@Language("JSONPATH") path: String): JsonElement? = profileData.getPath(path)
@@ -49,4 +26,5 @@ public data class SkyBlockPvOpenedEvent(val profileData: JsonObject) : SkyBlockE
 )
 @Retention(AnnotationRetention.BINARY)
 @Target(AnnotationTarget.CLASS)
-public annotation class SkyBlockPvRequired
+@Deprecated("Use ProfileViewerEvent instead")
+public annotation class SkyBlockPvRequired//?}
