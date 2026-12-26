@@ -3670,6 +3670,50 @@ public final class tech/thatgravyboat/skyblockapi/api/events/remote/MuseumEntry 
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
+	public synthetic fun <init> (Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getModId ()Ljava/lang/String;
+	public final fun getReason ()Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumEntry {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumEntry;
+	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumEntry;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getStacks ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumOpened : tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;)V
+	public final fun getEntries ()Ljava/util/List;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Opened : tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent {
+	public fun <init> (Lcom/google/gson/JsonObject;Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;)V
+	public final fun getMember ()Lcom/google/gson/JsonObject;
+	public final fun getPath (Ljava/lang/String;)Lcom/google/gson/JsonElement;
+	public final fun getProfileData ()Lcom/google/gson/JsonObject;
+	public final fun getProfilePath (Ljava/lang/String;)Lcom/google/gson/JsonElement;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason : java/lang/Enum {
+	public static final field BACKGROUND_SYNC Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+	public static final field OPEN Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+	public static final field OTHER Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+	public static fun values ()[Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+}
+
+public abstract interface annotation class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerRequired : java/lang/annotation/Annotation {
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/events/remote/SkyBlockPvMuseumOpenedEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
 	public fun <init> (Ljava/util/List;)V
 	public final fun component1 ()Ljava/util/List;
@@ -4833,6 +4877,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/StatsAPI {
 	public final fun getMaxMana ()I
 	public final fun getMaxVitality ()I
 	public final fun getOverflowMana ()I
+	public final fun getSpeed ()I
 	public final fun getVitality ()I
 }
 
