@@ -102,7 +102,7 @@ public object StatsAPI {
     private fun onAttributeChange(event: EntityAttributesUpdateEvent) {
         if (event.entity !is LocalPlayer) return
         for ([attribute, changed] in event.changed) {
-            if (attribute.`is`(Attributes.MOVEMENT_SPEED)) {
+            if (attribute == Attributes.MOVEMENT_SPEED) {
                 speed = floor(changed.new.toFloat() * 1000f).toInt()
                 return
             }
