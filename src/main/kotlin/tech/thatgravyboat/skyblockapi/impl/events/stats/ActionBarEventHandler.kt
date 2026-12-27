@@ -26,6 +26,7 @@ import tech.thatgravyboat.skyblockapi.api.events.info.SkillXpLiteralActionBarWid
 import tech.thatgravyboat.skyblockapi.api.events.info.SkillXpPercentActionBarWidgetChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.info.VitalityActionBarWidgetChangeEvent
 import tech.thatgravyboat.skyblockapi.api.remote.hypixel.HypixelSkillAPI
+import tech.thatgravyboat.skyblockapi.utils.Logger
 import tech.thatgravyboat.skyblockapi.utils.extentions.parseDuration
 import tech.thatgravyboat.skyblockapi.utils.extentions.parseFormattedInt
 import tech.thatgravyboat.skyblockapi.utils.extentions.parseFormattedLong
@@ -179,6 +180,10 @@ public object ActionBarEventHandler {
     @Subscription
     @OnlyOnSkyBlock
     internal fun onActionbarReceivedPre(event: ActionBarReceivedEvent.Pre) {
+        if (event.component.siblings.isNotEmpty()) {
+            Logger.warn("Found Components in Actionbar, not replacing/hiding Widgets.")
+            return
+        }
         widgetsToHide.clear()
 
         val parts = event.coloredText.split("     ")
@@ -220,6 +225,10 @@ public object ActionBarEventHandler {
     @Subscription
     @OnlyOnSkyBlock
     internal fun onActionbarReceivedPost(event: ActionBarReceivedEvent.Post) {
+        if (event.component.siblings.isNotEmpty()) {
+            Logger.warn("Found Components in Actionbar, not replacing/hiding Widgets.")
+            return
+        }
         event.component = Text.of(
             event.coloredText.split("     ")
                 .map {
