@@ -40,7 +40,7 @@ public object TrapperAPI {
     @Subscription
     @OnlyIn(SkyBlockIsland.THE_BARN)
     internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        peltsRegex.anyMatch(event.added, "pelts") { (pelts) ->
+        peltsRegex.anyMatch(event.added, "pelts") { [pelts] ->
             this.pelts = pelts.parseFormattedInt()
         }
     }
@@ -49,7 +49,7 @@ public object TrapperAPI {
     @OnlyWidget(TabWidget.TRAPPER)
     @OnlyIn(SkyBlockIsland.THE_BARN)
     internal fun onTabListWidgetUpdate(event: TabWidgetChangeEvent) {
-        peltsTabListRegex.anyMatch(event.new, "pelts") { (pelts) ->
+        peltsTabListRegex.anyMatch(event.new, "pelts") { [pelts] ->
             this.pelts = pelts.parseFormattedInt()
         }
     }
@@ -57,7 +57,7 @@ public object TrapperAPI {
     @Subscription
     @OnlyIn(SkyBlockIsland.THE_BARN)
     internal fun onChatMessage(event: ChatReceivedEvent.Pre) {
-        animalRegex.match(event.text, "type", "location") { (type, location) ->
+        animalRegex.match(event.text, "type", "location") { [type, location] ->
             trackedType = TrapperAnimalType.fromString(type)
             trackedLocation = SkyBlockArea(location)
         }

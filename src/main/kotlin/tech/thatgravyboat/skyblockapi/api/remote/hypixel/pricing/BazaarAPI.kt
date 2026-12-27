@@ -16,7 +16,7 @@ private const val URL = "https://api.hypixel.net/v2/skyblock/bazaar"
 @Module
 public object BazaarAPI {
 
-    public var products: List<BazaarProduct> = listOf<BazaarProduct>()
+    public var products: List<BazaarProduct> = listOf()
         private set
 
     public fun getProduct(skyBlockId: SkyBlockId): BazaarProduct? = getProduct(skyBlockId.bazaarId)

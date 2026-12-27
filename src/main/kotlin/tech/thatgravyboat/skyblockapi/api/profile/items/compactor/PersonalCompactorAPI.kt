@@ -112,7 +112,7 @@ public data object PersonalCompactorAPI : ItemDebugCategory {
                     append(sackThreshold.toString(), if (sackThreshold) TextColor.GREEN else TextColor.RED)
                     appendLine()
 
-                    map.entries.forEach { (id, state) ->
+                    map.entries.forEach { [id, state] ->
                         appendLine()
                         append(" - ", TextColor.GRAY)
                         append(id.cleanId, TextColor.AQUA)

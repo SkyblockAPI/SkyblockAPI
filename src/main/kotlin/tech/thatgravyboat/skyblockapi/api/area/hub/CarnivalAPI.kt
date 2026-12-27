@@ -37,10 +37,10 @@ public object CarnivalAPI {
     @Subscription
     @OnlyIn(SkyBlockIsland.HUB)
     internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        carnivalTokensRegex.anyMatch(event.added, "tokens") { (tokens) ->
+        carnivalTokensRegex.anyMatch(event.added, "tokens") { [tokens] ->
             this.tokens = tokens.parseFormattedInt()
         }
-        carnivalDurationRegex.anyMatch(event.added, "duration") { (duration) ->
+        carnivalDurationRegex.anyMatch(event.added, "duration") { [duration] ->
             this.duration = duration.parseColonDuration() ?: Duration.ZERO
         }
     }

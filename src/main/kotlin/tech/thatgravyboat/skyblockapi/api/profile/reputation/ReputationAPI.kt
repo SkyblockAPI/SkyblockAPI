@@ -45,7 +45,7 @@ public object ReputationAPI {
 
         currentFaction = type
 
-        reputationAmountRegex.anyMatch(event.new, "amount") { (amount) ->
+        reputationAmountRegex.anyMatch(event.new, "amount") { [amount] ->
             currentReputation = amount.toIntValue()
         }
     }

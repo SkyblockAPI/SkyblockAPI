@@ -14,9 +14,9 @@ internal object ForgeStorage {
         IncludedCodecs.INT_KEY,
         RecordCodecBuilder.create {
             it.group(
-                SkyblockAPICodecs.getCodec<SkyBlockId>().fieldOf("id").forGetter { it.skyBlockId },
+                SkyblockAPICodecs.getCodec<SkyBlockId>().fieldOf("id").forGetter(ForgeSlot::skyBlockId),
                 SkyblockAPICodecs.getCodec<Instant>().fieldOf("expiryTime").forGetter(ForgeSlot::expiryTime),
-            ).apply(it) { item, time -> ForgeSlot(item, time) }
+            ).apply(it, ::ForgeSlot)
         },
     )
 

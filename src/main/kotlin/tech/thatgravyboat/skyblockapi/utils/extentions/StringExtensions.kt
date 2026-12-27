@@ -153,8 +153,6 @@ private val cleanPlayerNameRegex = regexGroup.create(
     "(?:(?<rank>\\[.+]) ?)?(?<name>[a-zA-Z0-9_]+)",
 )
 
-private val formattingCodesRegex = Regex("§.")
-
 public fun String.cleanPlayerName(): String {
     return cleanPlayerNameRegex.findGroup(this, "name") ?: this
 }
@@ -179,7 +177,7 @@ public fun Int.toRomanNumeral(subtractive: Boolean = false): String {
     } else {
         var number = this
         val roman = StringBuilder()
-        romanNumerals.entries.reversed().forEach { (letter, value) ->
+        romanNumerals.entries.reversed().forEach { [letter, value] ->
             while (number >= value) {
                 roman.append(letter)
                 number -= value

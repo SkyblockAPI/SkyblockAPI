@@ -11,18 +11,21 @@ import tech.thatgravyboat.skyblockapi.api.events.location.ServerDisconnectEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.CorpseEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.MineshaftEnteredEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.MineshaftFoundEvent
+import tech.thatgravyboat.skyblockapi.api.events.misc.DebugBuilder
 import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
 import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockEnchantmentsRepo
+import tech.thatgravyboat.skyblockapi.utils.ApiDebug
+import tech.thatgravyboat.skyblockapi.utils.extentions.addOrPut
+import tech.thatgravyboat.skyblockapi.utils.extentions.parseRomanOrArabic
 import tech.thatgravyboat.skyblockapi.utils.extentions.toIntValue
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.anyFound
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findAll
+import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findOrNull
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
 
 //? if < 26.4
-import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.CorpseSpawnEvent
-import tech.thatgravyboat.skyblockapi.utils.extentions.addOrPut
-import tech.thatgravyboat.skyblockapi.utils.extentions.parseRomanOrArabic
+//import tech.thatgravyboat.skyblockapi.api.events.location.mineshaft.CorpseSpawnEvent
 
 @Module
 public object MineshaftAPI {
@@ -73,6 +76,16 @@ public object MineshaftAPI {
         "LUCKY! Your Resourceful perk saved your key from being consumed!",
     )
 
+    // MAYHEM! You received a  Cold Resistance buff from your Mineshaft Mayhem perk!
+    // MAYHEM! You received a  Mining Speed buff from your Mineshaft Mayhem perk!
+    // MAYHEM! You received a  Mining Fortune buff from your Mineshaft Mayhem perk!
+    // MAYHEM! Your Suspicious Scrap chance was buffed by your Mineshaft Mayhem perk!
+    // MAYHEM! Your Pickaxe Ability cooldown was reduced from your Mineshaft Mayhem perk!
+    private val mineshaftMayhemEffectRegex = chatGroup.create(
+        "mayhemEffect",
+        "^MAYHEM! Your? (?<buff>[^!]+) (?:from|by) your Mineshaft Mayhem perk!$",
+    )
+
     public var mineshaftType: MineshaftType? = null
         private set
 
@@ -88,6 +101,9 @@ public object MineshaftAPI {
     public var corpses: List<Corpse> = listOf()
         private set
 
+    public var mineshaftMayhemBuff: MineshaftMayhemBuff? = null
+        private set
+
 
     private var inCorpseLoot = false
     private var consumedKey = true
@@ -99,14 +115,14 @@ public object MineshaftAPI {
     internal fun onWidgetUpdate(event: TabWidgetChangeEvent) {
         when (event.widget) {
             AREA -> {
-                scrapRegex.anyFound(event.new, "scrap") { (scrap) ->
+                scrapRegex.anyFound(event.new, "scrap") { [scrap] ->
                     MineshaftAPI.scrap = scrap.toIntValue()
                 }
             }
 
             FROZEN_CORPSES -> {
                 val foundCorpses = buildList {
-                    corpseRegex.findAll(event.new, "corpse", "state") { (corpse, state) ->
+                    corpseRegex.findAll(event.new, "corpse", "state") { [corpse, state] ->
                         val type = CorpseType.byName(corpse) ?: return@findAll
                         val looted = state == "LOOTED"
                         add(Corpse(type, looted))
@@ -116,7 +132,7 @@ public object MineshaftAPI {
                 corpses = foundCorpses
                 if (wasEmpty && corpses.isNotEmpty()) {
                     //? if < 26.4
-                    @Suppress("DEPRECATION") CorpseSpawnEvent(foundCorpses).post()
+                    //@Suppress("DEPRECATION") CorpseSpawnEvent(foundCorpses).post()
                     CorpseEvent.Spawn(foundCorpses).post()
                 }
             }
@@ -128,11 +144,20 @@ public object MineshaftAPI {
     @Subscription
     @OnlyIn(MINESHAFT)
     internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        mineshaftTypeRegex.anyFound(event.added, "type", "variant") { (type, variant) ->
+        mineshaftTypeRegex.anyFound(event.added, "type", "variant") { [type, variant] ->
             this.mineshaftType = MineshaftType.fromId(type)
             this.mineshaftVariant = MineshaftVariant.fromId(variant).takeUnless { _ -> this.mineshaftType == MineshaftType.LITTLE }
             MineshaftEnteredEvent(mineshaftType, mineshaftVariant).post()
         }
+    }
+
+    @Subscription
+    @OnlyIn(MINESHAFT)
+    internal fun onMineshaftChat(event: ChatReceivedEvent.Pre) {
+        if (mineshaftMayhemBuff != null) return
+        mineshaftMayhemEffectRegex.findOrNull(event.text, "buff") { [buff] ->
+            mineshaftMayhemBuff = MineshaftMayhemBuff.fromChat(buff)
+        } ?: return
     }
 
     @Subscription
@@ -148,7 +173,7 @@ public object MineshaftAPI {
     internal fun onCorpseChat(event: ChatReceivedEvent.Pre) {
         when {
             corpseStartRegex.match(event.text) -> {
-                corpseStartRegex.match(event.text, "type") { (type) ->
+                corpseStartRegex.match(event.text, "type") { [type] ->
                     inCorpseLoot = true
                     corpseLoot.clear()
                     corpseType = CorpseType.byName(type)
@@ -171,7 +196,7 @@ public object MineshaftAPI {
                     val itemName = match["item"] ?: return@match
                     val count = match["amount"].toIntValue().coerceAtLeast(1)
 
-                    val isEnchantment = enchantmentItemRegex.match(itemName, "name", "level") { (name, levelString) ->
+                    val isEnchantment = enchantmentItemRegex.match(itemName, "name", "level") { [name, levelString] ->
                         val level = levelString.parseRomanOrArabic()
                         val enchantId = SkyBlockEnchantmentsRepo.getFromName(name) ?: return@match
                         corpseLoot.addOrPut(SkyBlockId.enchantment(enchantId.id, level), count)
@@ -191,6 +216,19 @@ public object MineshaftAPI {
         corpses = listOf()
         mineshaftType = null
         mineshaftVariant = null
+        mineshaftMayhemBuff = null
+    }
+
+    @ApiDebug("mineshaft")
+    internal fun debug(builder: DebugBuilder) = with(builder) {
+        fields(
+            ::mineshaftType,
+            ::mineshaftVariant,
+            ::isCrystal,
+            ::scrap,
+            ::corpses,
+            ::mineshaftMayhemBuff
+        )
     }
 
     @Subscription(ServerChangeEvent::class, ServerDisconnectEvent::class)

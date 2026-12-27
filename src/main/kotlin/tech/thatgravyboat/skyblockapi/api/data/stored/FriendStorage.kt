@@ -7,32 +7,36 @@ import java.util.UUID
 
 internal object FriendStorage {
 
-    private val FRIENDS = StoredPlayerData(
+    private val DATA = StoredPlayerData(
         ::FriendData,
         FriendData.CODEC,
-        "friends.json",
+        "friends",
         differentAlphaData = false,
     )
 
-    val friends: MutableList<Friend>
-        get() = FRIENDS.get().friends
+    val friends: List<Friend>
+        get() = DATA.get().friends
 
     fun updateIfNeeded(uuid: UUID, name: String) {
-        val friends = friends
-        val friend = friends.find { it.uuid == uuid || it.name == name } ?: return
-
-        if (friend.name == name && friend.uuid == uuid) return
-        friends.remove(friend)
-        friends.add(friend.copy(name = name, uuid = uuid))
-        save()
+        DATA.edit {
+            val friend = friends.find { it.uuid == uuid || it.name == name } ?: return
+            if (friend.name == name && friend.uuid == uuid) return
+            friends.remove(friend)
+            friends.add(friend.copy(name = name, uuid = uuid))
+        }
     }
 
+    /**
+     * Returns a pair of Friend and Boolean, where Friend is the one with the specified uuid/name,
+     * and the Boolean is `true` if this function created/updated said friend
+     */
     fun updateFriend(
         name: String,
         uuid: UUID? = null,
         bestFriend: Boolean? = null,
         nickname: String? = null,
-    ): Boolean {
+    ): Pair<Friend, Boolean> {
+        val friends = DATA.get().friends
         val friend = friends.find {
             (uuid != null && it.uuid == uuid) || it.name == name
         }
@@ -40,35 +44,41 @@ internal object FriendStorage {
             val newFriend = Friend(name, uuid, bestFriend ?: false, nickname)
             friends.add(newFriend)
             save()
-            return true
+            return newFriend to true
         }
-        if (friend.name == name && friend.uuid == uuid && friend.bestFriend == bestFriend && friend.nickname == nickname) return false
+        if (friend.name == name && friend.uuid == uuid && friend.bestFriend == bestFriend && friend.nickname == nickname) {
+            return friend to false
+        }
         friends.remove(friend)
         val newUuid = uuid ?: friend.uuid
         val newBestFriend = bestFriend ?: friend.bestFriend
         val newNickname = nickname ?: friend.nickname
-        friends.add(Friend(name, newUuid, newBestFriend, newNickname))
+        val newFriend = Friend(name, newUuid, newBestFriend, newNickname)
+        friends.add(newFriend)
         save()
-        return true
+        return newFriend to true
     }
 
-    fun addFriend(name: String): Friend {
+    fun forceAddFriend(name: String): Friend {
         val friend = Friend(name, null, false, null)
-        friends.add(friend)
+        DATA.get().friends.add(friend)
         save()
         return friend
     }
 
     fun addIfAbsent(name: String): Friend {
         val friend = friends.find { it.name.equals(name, true) }
-        return friend ?: addFriend(name)
+        return friend ?: forceAddFriend(name)
     }
 
-    fun removeFriend(name: String) = removeFriends { it.name.equals(name, true) }
+    /** Returns `true` if it removed any friends with this name */
+    fun removeFriend(name: String): Boolean = removeFriends { it.name.equals(name, true) }
 
-    fun removeFriends(predicate: (Friend) -> Boolean) {
-        val removed = friends.removeIf(predicate)
-        if (removed) save()
+    /** Returns `true` if it removed any friends */
+    fun removeFriends(predicate: (Friend) -> Boolean): Boolean {
+        return DATA.editIf {
+            friends.removeIf(predicate)
+        }
     }
 
     fun getFriend(name: String): Friend? {
@@ -80,12 +90,13 @@ internal object FriendStorage {
     }
 
     fun clear() {
-        friends.clear()
-        save()
+        DATA.edit {
+            friends.clear()
+        }
     }
 
     private fun save() {
-        FRIENDS.save()
+        DATA.save()
     }
 
 }

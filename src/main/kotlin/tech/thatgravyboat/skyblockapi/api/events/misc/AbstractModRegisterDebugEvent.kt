@@ -67,14 +67,21 @@ public open class DebugBuilder(public val prefix: Component, public val name: Co
 
     public open fun <T> format(value: T?): Component = when (value) {
         null -> Text.of("<null>", TextColor.DARK_GRAY)
-        is Iterable<*> -> Text.join(value.map {
-            format(it)
-        }).wrap("[", "]") {
-            this.color = TextColor.GRAY
+        is Iterable<*> -> {
+            val isSet = value is Set<*>
+            Text.join(
+                value.map {
+                    format(it)
+                },
+            ).wrap(if (isSet) "{" else "[", if (isSet) "}" else "]") {
+                this.color = TextColor.GRAY
+            }
         }
-        is Array<*> -> Text.join(value.map {
-            format(it)
-        }).wrap("[", "]") {
+        is Array<*> -> Text.join(
+            value.map {
+                format(it)
+            },
+        ).wrap("[${value.size}; ", "]") {
             this.color = TextColor.GRAY
         }
         is Boolean -> Text.of(value.toString(), if (value) TextColor.GREEN else TextColor.RED)

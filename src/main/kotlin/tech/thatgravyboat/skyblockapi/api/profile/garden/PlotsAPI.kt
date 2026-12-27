@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.Items
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.data.stored.PlotsStorage
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.InventoryTitle
@@ -41,6 +42,7 @@ import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.Text.sendWithPrefix
 import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
 import kotlin.math.floor
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons.Mobs.PEST as PEST_ICON
 
 @Module
 public object PlotAPI {
@@ -57,22 +59,22 @@ public object PlotAPI {
 
     private val deskPestsRegex = inventoryGroup.create(
         "pests",
-        "[ൠ\uE07F\uE018] This plot has (?<amount>\\d+) [ൠ\uE07F\uE018] Pests?!",
+        "$PEST_ICON This plot has (?<amount>\\d+) $PEST_ICON Pests?!",
     )
 
     private val scoreboardPestAmountRegex = scoreboardGroup.create(
         "pest_amount",
-        " [⏣\uE067] (?<text>The Garden) [ൠ\uE07F\uE018] x(?<amount>\\d+)",
+        " ${SkyBlockIcons.Icons.LOCATION} (?<text>The Garden) $PEST_ICON x(?<amount>\\d+)",
     ).toComponentRegex()
 
     private val scoreboardNoPestsRegex = scoreboardGroup.create(
         "no_pests",
-        " [⏣\uE067] (?:The Garden|Plot - .+)",
+        " ${SkyBlockIcons.Icons.LOCATION} (?:The Garden|Plot - .+)",
     )
 
     private val scoreboardPlotPestAmountRegex = scoreboardGroup.create(
         "plot_pest_amount",
-        " {3}Plot - (?<name>.+) [ൠ\uE07F\uE018] x(?<amount>\\d+)",
+        " {3}Plot - (?<name>.+) $PEST_ICON x(?<amount>\\d+)",
     )
 
     private val tablistAliveRegex = tablistGroup.create(
@@ -87,15 +89,15 @@ public object PlotAPI {
 
     private val chatSingularSpawnRegex = chatGroup.create(
         "singular_spawn",
-        "[^:]*! A [ൠ\uE07F\uE018] Pest has appeared in Plot - (?<name>.+)!",
+        "[^:]*! A $PEST_ICON Pest has appeared in Plot - (?<name>.+)!",
     )
     private val chatPluralSpawnRegex = chatGroup.create(
         "plural_spawn",
-        "[^:]+! (?<amount>\\d+) [ൠ\uE07F\uE018] Pests? have spawned in Plot - (?<name>.+)!",
+        "[^:]+! (?<amount>\\d+) $PEST_ICON Pests? have spawned in Plot - (?<name>.+)!",
     )
     private val chatOfflineSpawnRegex = chatGroup.create(
         "offline",
-        "[^:]+! While you were offline, [ൠ\uE07F\uE018] Pests? spawned in Plots (?<plots>.*)!",
+        "[^:]+! While you were offline, $PEST_ICON Pests? spawned in Plots (?<plots>.*)!",
     )
 
     //endregion
@@ -108,8 +110,8 @@ public object PlotAPI {
         listOf(10, 2, 0, 3, 11),
         listOf(17, 7, 4, 8, 18),
         listOf(23, 19, 12, 20, 24),
-    ).withIndex().flatMap { (z, row) ->
-        row.withIndex().map { (x, id) ->
+    ).withIndex().flatMap { [z, row] ->
+        row.withIndex().map { [x, id] ->
             val minX = x * 96 - 240.0
             val minZ = z * 96 - 240.0
             val maxX = x * 96 - 144.0
@@ -171,13 +173,13 @@ public object PlotAPI {
         }
 
         var shouldSynch = false
-        scoreboardPestAmountRegex.anyMatch(event.addedComponents, "text", "amount") { (text, amount) ->
+        scoreboardPestAmountRegex.anyMatch(event.addedComponents, "text", "amount") { [text, amount] ->
             hasPestDebuff = text.string.contains("§c") // TODO: make it so we dont need to rely on color codes 
             currentPestAmount = amount.stripped.toIntValue()
             shouldSynch = true
         }
 
-        scoreboardPlotPestAmountRegex.anyMatch(event.new, "name", "amount") { (name, amount) ->
+        scoreboardPlotPestAmountRegex.anyMatch(event.new, "name", "amount") { [name, amount] ->
             val plot = plots.find { it.data?.name == name } ?: return@anyMatch
             val pest = Pest(amount.toIntValue(), inaccurate = false)
             plot.data?.pest = pest
@@ -201,7 +203,7 @@ public object PlotAPI {
 
         val name = deskPlotNameRegex.matchOrNull(item.cleanName, "name", action = Destructured::component1) ?: ""
         var pests = 0
-        deskPestsRegex.anyMatch(item.getRawLore(), "amount") { (amount) ->
+        deskPestsRegex.anyMatch(item.getRawLore(), "amount") { [amount] ->
             pests = amount.toIntValue()
         }
         val locked = item.getRawLore().any { it == "Cost:" }
@@ -223,21 +225,21 @@ public object PlotAPI {
     @OnlyNonGuest
     internal fun onChat(event: ChatReceivedEvent.Pre) {
         val shouldSynch = matchWhen(event.text) {
-            case(chatSingularSpawnRegex, "name") { (name) ->
+            case(chatSingularSpawnRegex, "name") { [name] ->
                 val plot = getPlotByName(name) ?: return@case
                 plot.data?.pest?.let {
                     it.pest += 1
                     plot.data?.save()
                 }
             }
-            case(chatPluralSpawnRegex, "amount", "name") { (amount, name) ->
+            case(chatPluralSpawnRegex, "amount", "name") { [amount, name] ->
                 val plot = getPlotByName(name) ?: return@case
                 plot.data?.pest?.let {
                     it.pest += amount.toIntValue()
                     plot.data?.save()
                 }
             }
-            case(chatOfflineSpawnRegex, "plots") { (plotsLiteral) ->
+            case(chatOfflineSpawnRegex, "plots") { [plotsLiteral] ->
                 val plots = mutableListOf<String>()
                 plotsLiteral.split(", ", " and ").forEach { plotName ->
                     plots.add(plotName)
@@ -263,13 +265,13 @@ public object PlotAPI {
         val plots = mutableListOf<Int>()
         var alive = 0
 
-        tablistPlotsRegex.anyMatch(event.new, "plots") { (plotsLiteral) ->
+        tablistPlotsRegex.anyMatch(event.new, "plots") { [plotsLiteral] ->
             plotsLiteral.split(",").map { it.trim() }.forEach { plotId ->
                 plotId.toIntValue().takeUnless { it <= 0 }?.let { plots.add(it) }
             }
         }
 
-        tablistAliveRegex.anyMatch(event.new, "amount") { (aliveLiteral) ->
+        tablistAliveRegex.anyMatch(event.new, "amount") { [aliveLiteral] ->
             alive = aliveLiteral.toIntValue()
         }
 

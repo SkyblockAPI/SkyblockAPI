@@ -10,7 +10,7 @@ import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import me.owdding.ktmodules.Module
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.core.component.DataComponents
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
@@ -75,6 +75,7 @@ public abstract class RepoItemCache<K>(private val name: String) {
             }
         }
 
+        @JvmStatic
         protected fun LazyItemStack(json: JsonObject?): LazyItemStack? = LazyItemStack.CODEC
             .parse(Json.ops, json ?: return null)
             .ifError { Logger.error(it.message()) }
@@ -116,7 +117,7 @@ internal data object RepoQueryCommands {
     context(event: RegisterSkyblockApiCommandsEvent)
     private fun registerCommands() {
         event.register("dev give query") {
-            schemas.forEach { (name, schema) ->
+            schemas.forEach { [name, schema] ->
                 createCommand(name, schema)
             }
         }
@@ -126,7 +127,7 @@ internal data object RepoQueryCommands {
     fun <Query> createCommand(name: String, schema: Schema<Query>) {
         event.register("dev give item query " + name.lowercase().replace(Regex("\\s+"), "_")) {
             createUntyped(
-                schema.values.filterIsInstance<SchemaField<Query, *>>().filterNot(SchemaField<*, *>::optional).sortedBy { (key) -> key }.iterator(),
+                schema.values.filterIsInstance<SchemaField<Query, *>>().filterNot(SchemaField<*, *>::optional).sortedBy { (name) -> name }.iterator(),
             ) {
                 thenCallback("query", SchemaArgument(schema.values.filterNot { it is SchemaField && !it.optional })) {
                     val query = schema.creator.factory()
@@ -305,7 +306,7 @@ private class SchemaArgument<Query>(val entries: List<SchemaEntry<Query, *>>) :
             if (entry == null) {
                 reader.cursor = cursor
                 val offset = builder.createOffset(reader.cursor)
-                SharedSuggestionProvider.suggest(filteredFlags.map { it.name }, offset)
+                SuggestionContext.suggest(filteredFlags.map { it.name }, offset)
                 return offset.buildFuture()
             }
 
@@ -325,7 +326,7 @@ private class SchemaArgument<Query>(val entries: List<SchemaEntry<Query, *>>) :
                 }
                 val list = mutableListOf<String>()
                 entry.suggestionProvider(SuggestionConsumer { list.add(it) })
-                val first = SharedSuggestionProvider.suggest(list, builder.createOffset(reader.cursor))
+                val first = SuggestionContext.suggest(list, builder.createOffset(reader.cursor))
                 val second = flagType.listSuggestions(context, builder.createOffset(reader.cursor))
 
                 return CompletableFuture.allOf(first, second).thenApply {

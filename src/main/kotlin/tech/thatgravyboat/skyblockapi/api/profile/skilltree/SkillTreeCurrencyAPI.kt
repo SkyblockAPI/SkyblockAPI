@@ -76,7 +76,7 @@ public abstract class SkillTreeCurrencyAPI<
     @Subscription(inherited = true)
     internal fun onTabWidgetChange(event: TabWidgetChangeEvent) {
         if (event.widget !in tabWidgets) return
-        widgetCurrencyRegex.matchAll(event.new, "currency", "amount") { (currency, amount) ->
+        widgetCurrencyRegex.matchAll(event.new, "currency", "amount") { [currency, amount] ->
             val currency = fromWidgetName(currency) ?: return@matchAll
             val amount = amount.parseFormattedLong()
             val diff = amount - storage.getCurrent(currency)
@@ -100,27 +100,27 @@ public abstract class SkillTreeCurrencyAPI<
         // We create the map with all the currency entries so that if one of them doesn't appear, it assumes its 0
         val total: MutableMap<Currency, Long> = allCurrencies.associateWithTo(mutableMapOf()) { 0L }
         val mainLore = mainItem.getRawLore()
-        currentCurrencyRegex.matchAll(mainLore, "currency", "amount") { (currency, amount) ->
+        currentCurrencyRegex.matchAll(mainLore, "currency", "amount") { [currency, amount] ->
             val currency = fromInventoryName(currency) ?: return@matchAll
             val amount = amount.toLongValue()
             total.addOrPut(currency, amount)
         }
 
-        spentCurrencyRegex.matchAll(resetItem.getRawLore(), "currency", "amount") { (currency, amount) ->
+        spentCurrencyRegex.matchAll(resetItem.getRawLore(), "currency", "amount") { [currency, amount] ->
             val currency = fromInventoryName(currency) ?: return@matchAll
             val amount = amount.parseFormattedLong()
             total.addOrPut(currency, amount)
             storage.setSpent(currency, amount)
         }
 
-        total.forEach { (currency, total) ->
+        total.forEach { [currency, total] ->
             storage.setTotal(currency, total)
         }
     }
 
     context(event: InventoryChangeEvent)
     protected open fun onPresetsInventory() {
-        val (id, loadoutName) = skillTreeApi.getLoadoutIdAndName(event, this.fork("Presets Region")) ?: return
+        val [id, loadoutName] = skillTreeApi.getLoadoutIdAndName(event, this.fork("Presets Region")) ?: return
         storage.updateLoadout(id, loadoutName)
     }
 

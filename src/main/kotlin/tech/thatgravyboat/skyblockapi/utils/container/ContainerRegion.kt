@@ -72,7 +72,7 @@ public data class ContainerRegion(
     ): Iterator<Pair<ContainerPosition, ItemStack>> = iterator {
         val slots = screen.menu.slots.takeWhile { it.container !is Inventory }.associateBy { it.index }
         for (pos in iterator(page = page)) {
-            val (row, column, index, page) = pos
+            (val row, val column, val index, val page) = pos
             val slot = slots[row * screen.containerWidth + column] ?: continue
             val item = slot.item
             fun debugCollect(string: String) = item.addStringDebug(category) { string }
@@ -162,7 +162,6 @@ public data class ContainerPosition(
     public operator fun component4(): Int = page
 }
 
-@ConsistentCopyVisibility
 public data class ContentFlow private constructor(val anchor: Anchor, val direction: ContentDirection) {
 
     public fun index(rows: Int, columns: Int, row: Int, column: Int, debugCollector: ((String) -> Unit)? = null) : Int {

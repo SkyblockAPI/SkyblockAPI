@@ -801,10 +801,29 @@ public final class tech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/Corp
 public final class tech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftAPI {
 	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftAPI;
 	public final fun getCorpses ()Ljava/util/List;
+	public final fun getMineshaftMayhemBuff ()Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff;
 	public final fun getMineshaftType ()Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftType;
 	public final fun getMineshaftVariant ()Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftVariant;
 	public final fun getScrap ()I
 	public final fun isCrystal ()Z
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff : java/lang/Enum {
+	public static final field COLD_RESISTANCE Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff;
+	public static final field Companion Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff$Companion;
+	public static final field MINING_FORTUNE Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff;
+	public static final field MINING_SPEED Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff;
+	public static final field PICKAXE_ABILITY_COOLDOWN Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff;
+	public static final field SUSPICIOUS_SCRAP_CHANCE Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff;
+	public final fun getChat ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public fun toString ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff;
+	public static fun values ()[Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff$Companion {
+	public final fun fromChat (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftMayhemBuff;
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftType : java/lang/Enum {
@@ -827,6 +846,7 @@ public final class tech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/Mine
 	public static final field UMBER Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftType;
 	public static final field VANGUARD Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftType;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getHasVariants ()Z
 	public final fun getId ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 	public static fun valueOf (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/area/mining/mineshaft/MineshaftType;
@@ -937,9 +957,11 @@ public final class tech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss
 	public static final field BURNINGSOUL_DEMON Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field DEFORMED_REVENANT Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field FLARE_DEMON Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
+	public static final field FOLLOWER_SOUL Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field KINDLEHEART_DEMON Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field MUTANT_TARANTULA Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field PACK_ENFORCER Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
+	public static final field PRIMAL_SOUL Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field PRIMORDIAL_JOCKEY Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field PRIMORDIAL_VISCOUNT Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
 	public static final field REVENANT_CHAMPION Ltech/thatgravyboat/skyblockapi/api/area/slayer/SlayerMiniBoss;
@@ -1087,6 +1109,7 @@ public final class tech/thatgravyboat/skyblockapi/api/data/CrystalType : java/la
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/data/CrystalType$Companion {
+	public final fun byId-Sg9Psy0 (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/data/CrystalType;
 	public final fun byName (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/data/CrystalType;
 }
 
@@ -1180,25 +1203,31 @@ public final class tech/thatgravyboat/skyblockapi/api/data/FriendData$Companion 
 public final class tech/thatgravyboat/skyblockapi/api/data/MaxwellData {
 	public static final field Companion Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData$Companion;
 	public fun <init> ()V
-	public synthetic fun <init> (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;)V
+	public fun <init> (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;)V
 	public synthetic fun <init> (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Z)V
 	public synthetic fun <init> (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/Map;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;)V
+	public synthetic fun <init> (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/Map;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
 	public final fun component2 ()I
-	public final fun component3 ()Ljava/util/List;
+	public final synthetic fun component3 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/Map;
 	public final fun component4 ()Ljava/util/Set;
 	public final fun component5 ()Ljava/util/Set;
 	public final fun component6 ()Ljava/util/List;
-	public final fun component7 ()Z
+	public final synthetic fun component7 ()Z
 	public final synthetic fun copy (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;)Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;
-	public final fun copy (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Z)Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;
+	public final synthetic fun copy (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;Z)Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;
+	public final fun copy (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/Map;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;)Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/List;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ZILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;
+	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;ILjava/util/Map;Ljava/util/Set;Ljava/util/Set;Ljava/util/List;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/data/MaxwellData;
 	public fun equals (Ljava/lang/Object;)Z
-	public final fun getAccessories ()Ljava/util/List;
+	public final synthetic fun getAccessories ()Ljava/util/List;
+	public final fun getAccessoriesMap ()Ljava/util/Map;
 	public final fun getAccessoryPower ()I
-	public final fun getConsumedRiftPrism ()Z
+	public final synthetic fun getConsumedRiftPrism ()Z
 	public final synthetic fun getMagicalPower ()I
 	public final fun getPower ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
 	public final fun getTuningTemplates ()Ljava/util/List;
@@ -1206,7 +1235,7 @@ public final class tech/thatgravyboat/skyblockapi/api/data/MaxwellData {
 	public final fun getUnlockedPowers ()Ljava/util/Set;
 	public fun hashCode ()I
 	public final fun setAccessoryPower (I)V
-	public final fun setConsumedRiftPrism (Z)V
+	public final synthetic fun setConsumedRiftPrism (Z)V
 	public final synthetic fun setMagicalPower (I)V
 	public final fun setPower (Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;)V
 	public final fun setTuningTemplates (Ljava/util/List;)V
@@ -1406,7 +1435,7 @@ public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory {
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Companion : tech/thatgravyboat/skyblockapi/utils/RegisterableValues {
-	public final synthetic fun create (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
+	public final fun create (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
 	public final fun create (Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Modifier;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
 	public final fun create (Ljava/lang/String;Z)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
 	public static synthetic fun create$default (Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Companion;Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Modifier;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory;
@@ -1513,6 +1542,202 @@ public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Modi
 	public final fun byName (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockCategory$Modifier;
 }
 
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcon {
+	public static final synthetic fun box-impl (C)Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcon;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (CLjava/lang/Object;)Z
+	public static final fun equals-impl0 (CC)Z
+	public fun hashCode ()I
+	public static fun hashCode-impl (C)I
+	public static final fun toChar-impl (C)C
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (C)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Emblems {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Emblems;
+	public final fun getGUILTY_VOTE-iL-vHF8 ()C
+	public final fun getINNOCENT_VOTE-iL-vHF8 ()C
+	public final fun getVOTE-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Icons {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Icons;
+	public final fun getCHECKMARK-iL-vHF8 ()C
+	public final fun getDOWN_ARROW-iL-vHF8 ()C
+	public final fun getFRAGGED_ENRICHMENT-iL-vHF8 ()C
+	public final fun getHYPIXEL_ADMINS-iL-vHF8 ()C
+	public final fun getLEFT_ARROW-iL-vHF8 ()C
+	public final fun getLOCATION-iL-vHF8 ()C
+	public final fun getLOCK-iL-vHF8 ()C
+	public final fun getPEACE_SIGN-iL-vHF8 ()C
+	public final fun getRIGHT_ARROW-iL-vHF8 ()C
+	public final fun getUP_ARROW-iL-vHF8 ()C
+	public final fun getX-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Mobs {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Mobs;
+	public final fun getAIRBORNE-iL-vHF8 ()C
+	public final fun getANIMAL-iL-vHF8 ()C
+	public final fun getAQUATIC-iL-vHF8 ()C
+	public final fun getARCANE-iL-vHF8 ()C
+	public final fun getARTHROPOD-iL-vHF8 ()C
+	public final fun getCONSTRUCT-iL-vHF8 ()C
+	public final fun getCRITTER-iL-vHF8 ()C
+	public final fun getCUBIC-iL-vHF8 ()C
+	public final fun getELUSIVE-iL-vHF8 ()C
+	public final fun getENDER-iL-vHF8 ()C
+	public final fun getFROZEN-iL-vHF8 ()C
+	public final fun getGLACIAL-iL-vHF8 ()C
+	public final fun getHUMANOID-iL-vHF8 ()C
+	public final fun getINFERNAL-iL-vHF8 ()C
+	public final fun getMAGMATIC-iL-vHF8 ()C
+	public final fun getMYTHOLOGICAL-iL-vHF8 ()C
+	public final fun getPEST-iL-vHF8 ()C
+	public final fun getSHIELDED-iL-vHF8 ()C
+	public final fun getSKELETAL-iL-vHF8 ()C
+	public final fun getSPOOKY-iL-vHF8 ()C
+	public final fun getSUBTERRANEAN-iL-vHF8 ()C
+	public final fun getTIMID-iL-vHF8 ()C
+	public final fun getUNDEAD-iL-vHF8 ()C
+	public final fun getWITHER-iL-vHF8 ()C
+	public final fun getWOODLAND-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Skills {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Skills;
+	public final fun getALCHEMY-iL-vHF8 ()C
+	public final fun getCARPENTRY-iL-vHF8 ()C
+	public final fun getCOMBAT-iL-vHF8 ()C
+	public final fun getENCHANTING-iL-vHF8 ()C
+	public final fun getFARMING-iL-vHF8 ()C
+	public final fun getFISHING-iL-vHF8 ()C
+	public final fun getFORAGING-iL-vHF8 ()C
+	public final fun getHUNTING-iL-vHF8 ()C
+	public final fun getMINING-iL-vHF8 ()C
+	public final fun getRUNECRAFTING-iL-vHF8 ()C
+	public final fun getSOCIAL-iL-vHF8 ()C
+	public final fun getTAMING-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Stats {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Stats;
+	public final fun getABILITY_DAMAGE-iL-vHF8 ()C
+	public final fun getALCHEMY_WISDOM-iL-vHF8 ()C
+	public final fun getATTACK_SPEED-iL-vHF8 ()C
+	public final fun getBLOCK_FORTUNE-iL-vHF8 ()C
+	public final fun getBLOODFRENZY-iL-vHF8 ()C
+	public final fun getBONUS_PEST_CHANCE-iL-vHF8 ()C
+	public final fun getBREAKING_POWER-iL-vHF8 ()C
+	public final fun getCACTUS_FORTUNE-iL-vHF8 ()C
+	public final fun getCARPENTRY_WISDOM-iL-vHF8 ()C
+	public final fun getCARROT_FORTUNE-iL-vHF8 ()C
+	public final fun getCHARM_CHANCE-iL-vHF8 ()C
+	public final fun getCOCOA_BEANS_FORTUNE-iL-vHF8 ()C
+	public final fun getCOLD-iL-vHF8 ()C
+	public final fun getCOLD_RESISTANCE-iL-vHF8 ()C
+	public final fun getCOMBAT_WISDOM-iL-vHF8 ()C
+	public final fun getCRIT_CHANCE-iL-vHF8 ()C
+	public final fun getCRIT_DAMAGE-iL-vHF8 ()C
+	public final fun getDEFENSE-iL-vHF8 ()C
+	public final fun getDOUBLE_HOOK_CHANCE-iL-vHF8 ()C
+	public final fun getDWARVEN_METAL_FORTUNE-iL-vHF8 ()C
+	public final fun getENCHANTING_WISDOM-iL-vHF8 ()C
+	public final fun getFARMING_FORTUNE-iL-vHF8 ()C
+	public final fun getFARMING_WISDOM-iL-vHF8 ()C
+	public final fun getFEAR-iL-vHF8 ()C
+	public final fun getFEROCITY-iL-vHF8 ()C
+	public final fun getFIG_FORTUNE-iL-vHF8 ()C
+	public final fun getFISHING_SPEED-iL-vHF8 ()C
+	public final fun getFISHING_WISDOM-iL-vHF8 ()C
+	public final fun getFORAGING_FORTUNE-iL-vHF8 ()C
+	public final fun getFORAGING_WISDOM-iL-vHF8 ()C
+	public final fun getGEMSTONE_FORTUNE-iL-vHF8 ()C
+	public final fun getGEMSTONE_SPREAD-iL-vHF8 ()C
+	public final fun getHEALTH-iL-vHF8 ()C
+	public final fun getHEALTH_REGEN-iL-vHF8 ()C
+	public final fun getHEAT-iL-vHF8 ()C
+	public final fun getHEAT_RESISTANCE-iL-vHF8 ()C
+	public final fun getHELIX_FORTUNE-iL-vHF8 ()C
+	public final fun getHUNTING_FORTUNE-iL-vHF8 ()C
+	public final fun getHUNTING_WISDOM-iL-vHF8 ()C
+	public final fun getINTELLIGENCE-iL-vHF8 ()C
+	public final fun getMACHINE_FUEL-iL-vHF8 ()C
+	public final fun getMAGIC_FIND-iL-vHF8 ()C
+	public final fun getMANA-iL-vHF8 ()C
+	public final fun getMANGROVE_FORTUNE-iL-vHF8 ()C
+	public final fun getMELON_FORTUNE-iL-vHF8 ()C
+	public final fun getMENDING-iL-vHF8 ()C
+	public final fun getMINING_FORTUNE-iL-vHF8 ()C
+	public final fun getMINING_SPEED-iL-vHF8 ()C
+	public final fun getMINING_SPREAD-iL-vHF8 ()C
+	public final fun getMINING_WISDOM-iL-vHF8 ()C
+	public final fun getMOONFLOWER_FORTUNE-iL-vHF8 ()C
+	public final fun getMUSHROOM_FORTUNE-iL-vHF8 ()C
+	public final fun getNETHER_STALK_FORTUNE-iL-vHF8 ()C
+	public final fun getORE_FORTUNE-iL-vHF8 ()C
+	public final fun getOVERBLOOM-iL-vHF8 ()C
+	public final fun getOVERFLOW_MANA-iL-vHF8 ()C
+	public final fun getPET_GROWTH-iL-vHF8 ()C
+	public final fun getPOTATO_FORTUNE-iL-vHF8 ()C
+	public final fun getPRESSURE_RESISTANCE-iL-vHF8 ()C
+	public final fun getPRISTINE-iL-vHF8 ()C
+	public final fun getPULL-iL-vHF8 ()C
+	public final fun getPUMPKIN_FORTUNE-iL-vHF8 ()C
+	public final fun getRESPIRATION-iL-vHF8 ()C
+	public final fun getRIFT_DAMAGE-iL-vHF8 ()C
+	public final fun getRIFT_HEALTH-iL-vHF8 ()C
+	public final fun getRIFT_MANA_REGEN-iL-vHF8 ()C
+	public final fun getRIFT_TIME-iL-vHF8 ()C
+	public final fun getRUNECRAFTING_WISDOM-iL-vHF8 ()C
+	public final fun getSEA_CREATURE_CHANCE-iL-vHF8 ()C
+	public final fun getSOCIAL_WISDOM-iL-vHF8 ()C
+	public final fun getSPEED-iL-vHF8 ()C
+	public final fun getSTRENGTH-iL-vHF8 ()C
+	public final fun getSUGAR_CANE_FORTUNE-iL-vHF8 ()C
+	public final fun getSUNFLOWER_FORTUNE-iL-vHF8 ()C
+	public final fun getSWEEP-iL-vHF8 ()C
+	public final fun getSWING_RANGE-iL-vHF8 ()C
+	public final fun getTAMING_WISDOM-iL-vHF8 ()C
+	public final fun getTIMBER-iL-vHF8 ()C
+	public final fun getTRACKING-iL-vHF8 ()C
+	public final fun getTREASURE_CHANCE-iL-vHF8 ()C
+	public final fun getTROPHY_CHANCE-iL-vHF8 ()C
+	public final fun getTRUE_DEFENSE-iL-vHF8 ()C
+	public final fun getVITALITY-iL-vHF8 ()C
+	public final fun getWHEAT_FORTUNE-iL-vHF8 ()C
+	public final fun getWILD_ROSE_FORTUNE-iL-vHF8 ()C
+	public final fun getWISDOM-iL-vHF8 ()C
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Weather {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockIcons$Weather;
+	public final fun getACID_RAIN-iL-vHF8 ()C
+	public final fun getASHFALL-iL-vHF8 ()C
+	public final fun getBLIZZARD-iL-vHF8 ()C
+	public final fun getBLOOMING-iL-vHF8 ()C
+	public final fun getBLOSSOMING-iL-vHF8 ()C
+	public final fun getBREEZE-iL-vHF8 ()C
+	public final fun getHELLSTORM-iL-vHF8 ()C
+	public final fun getMIST-iL-vHF8 ()C
+	public final fun getMOONFALL-iL-vHF8 ()C
+	public final fun getRAIN-iL-vHF8 ()C
+	public final fun getROCKFALL-iL-vHF8 ()C
+	public final fun getSMOG-iL-vHF8 ()C
+	public final fun getSNOWSTORM-iL-vHF8 ()C
+	public final fun getTHUNDERSTORM-iL-vHF8 ()C
+	public final fun getTROPICAL_RAIN-iL-vHF8 ()C
+	public final fun getUNSURE-iL-vHF8 ()C
+	public final fun getVOIDSTORM-iL-vHF8 ()C
+	public final fun getWISPFALL-iL-vHF8 ()C
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockRarity : java/lang/Enum {
 	public static final field ADMIN Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockRarity;
 	public static final field COMMON Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockRarity;
@@ -1599,6 +1824,7 @@ public final class tech/thatgravyboat/skyblockapi/api/data/SkyBlockStat : java/l
 	public static final field NETHER_WART_FORTUNE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockStat;
 	public static final field ORE_FORTUNE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockStat;
 	public static final field OVERBLOOM Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockStat;
+	public static final field PET_GROWTH Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockStat;
 	public static final field PET_LUCK Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockStat;
 	public static final field POTATO_FORTUNE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockStat;
 	public static final field PRESSURE_RESISTANCE Ltech/thatgravyboat/skyblockapi/api/data/SkyBlockStat;
@@ -1694,9 +1920,16 @@ public final class tech/thatgravyboat/skyblockapi/api/datatype/DataTypes {
 	public final fun getART_OF_PEACE ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getART_OF_WAR ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getATTRIBUTES ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBASKET_OF_SEEDS_CONTENT ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBASKET_OF_SEEDS_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getBOOK_OF_STATS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getBOOSTER_TIERS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getBOTTLE_OF_JYRRE_SECONDS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBUILDER_RULER_CONTENT ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBUILDER_RULER_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBUILDER_WAND_CONTENT ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBUILDER_WAND_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getCAKE_BAG_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getCAKE_BAG_YEARS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getCATEGORY ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getCLEAN_NAME ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
@@ -1738,6 +1971,8 @@ public final class tech/thatgravyboat/skyblockapi/api/datatype/DataTypes {
 	public final fun getMIDAS_WEAPON_PAID ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getMODIFIER ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getNECRON_SCROLLS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getNETHER_WART_POUCH_CONTENT ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getNETHER_WART_POUCH_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getORIGIN_TAG ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getPARTY_HAT_COLOR ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getPARTY_HAT_EMOJI ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
@@ -1893,9 +2128,16 @@ public final class tech/thatgravyboat/skyblockapi/api/datatype/defaults/GenericD
 	public final fun getART_OF_PEACE ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getART_OF_WAR ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getATTRIBUTES ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBASKET_OF_SEEDS_CONTENT ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBASKET_OF_SEEDS_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getBOOK_OF_STATS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getBOOSTER_TIERS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getBOTTLE_OF_JYRRE_SECONDS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBUILDER_RULER_CONTENT ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBUILDER_RULER_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBUILDER_WAND_CONTENT ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getBUILDER_WAND_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getCAKE_BAG_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getCAKE_BAG_YEARS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getCLEAN_NAME ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getCULTIVATING_CROPS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
@@ -1928,6 +2170,8 @@ public final class tech/thatgravyboat/skyblockapi/api/datatype/defaults/GenericD
 	public final fun getMIDAS_WEAPON_PAID ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getMODIFIER ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getNECRON_SCROLLS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getNETHER_WART_POUCH_CONTENT ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
+	public final fun getNETHER_WART_POUCH_ITEMS ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getORIGIN_TAG ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getPARTY_HAT_COLOR ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
 	public final fun getPARTY_HAT_EMOJI ()Ltech/thatgravyboat/skyblockapi/api/datatype/DataType;
@@ -2157,6 +2401,7 @@ public final class tech/thatgravyboat/skyblockapi/api/environmental/SkyBlockInst
 	public final fun minus-5sfh64U (Ltech/thatgravyboat/skyblockapi/api/environmental/SkyBlockInstant;)J
 	public final fun minus-LRDsOJo (J)Ltech/thatgravyboat/skyblockapi/api/environmental/SkyBlockInstant;
 	public final fun plus-LRDsOJo (J)Ltech/thatgravyboat/skyblockapi/api/environmental/SkyBlockInstant;
+	public final fun toDateString ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -2550,6 +2795,65 @@ public final class tech/thatgravyboat/skyblockapi/api/events/chat/ChatReceivedEv
 	public fun getText ()Ljava/lang/String;
 }
 
+public abstract class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
+	public fun <init> ()V
+	public fun getColoredText ()Ljava/lang/String;
+	public abstract fun getComponent ()Lnet/minecraft/network/chat/Component;
+	public fun getText ()Ljava/lang/String;
+}
+
+public abstract class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent {
+	public fun <init> (Lnet/minecraft/network/chat/Component;)V
+	public fun getComponent ()Lnet/minecraft/network/chat/Component;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle$Cancelled : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle {
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle$Post : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle {
+	public fun getComponent ()Lnet/minecraft/network/chat/Component;
+	public fun setComponent (Lnet/minecraft/network/chat/Component;)V
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle$Pre : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle, tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent$Cancellable {
+	public fun cancel ()V
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle$Sent : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Subtitle {
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public abstract class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent {
+	public fun <init> (Lnet/minecraft/network/chat/Component;)V
+	public fun getComponent ()Lnet/minecraft/network/chat/Component;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title$Cancelled : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title {
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title$Post : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title {
+	public fun getComponent ()Lnet/minecraft/network/chat/Component;
+	public fun setComponent (Lnet/minecraft/network/chat/Component;)V
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title$Pre : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title, tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent$Cancellable {
+	public fun cancel ()V
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title$Sent : tech/thatgravyboat/skyblockapi/api/events/chat/TitleReceivedEvent$Title {
+	public fun getColoredText ()Ljava/lang/String;
+	public fun getText ()Ljava/lang/String;
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/events/dungeon/DungeonEnterEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
 	public fun <init> (Ltech/thatgravyboat/skyblockapi/api/area/dungeon/DungeonFloor;)V
 	public final fun component1 ()Ltech/thatgravyboat/skyblockapi/api/area/dungeon/DungeonFloor;
@@ -2704,13 +3008,13 @@ public final class tech/thatgravyboat/skyblockapi/api/events/entity/SlayerInfoLi
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem {
-	public synthetic fun <init> (Ljava/lang/String;I)V
+	public fun <init> (Ljava/lang/String;I)V
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()I
 	public final fun component3-EnzYQXU ()Ljava/lang/String;
-	public final synthetic fun copy (Ljava/lang/String;I)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
+	public final fun copy (Ljava/lang/String;I)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;Ljava/lang/String;IILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
 	public final fun copy-apSjbPU (Ljava/lang/String;ILjava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
 	public static synthetic fun copy-apSjbPU$default (Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/events/hypixel/ChangedSackItem;
@@ -2880,6 +3184,11 @@ public final class tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdate
 
 public final class tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent$Bits : tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent {
 	public fun <init> (JJ)V
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent$Brass : tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent {
+	public fun <init> (JJ)V
+	public fun post (Ltech/thatgravyboat/skyblockapi/api/events/base/EventBus;)Z
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/events/info/CurrencyUpdateEvent$Companion {
@@ -3087,6 +3396,7 @@ public final class tech/thatgravyboat/skyblockapi/api/events/info/TabWidget : ja
 	public static final field JACOBS_CONTEST Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field MINING_EVENT Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field MINIONS Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
+	public static final field MIRIA_CONTEST Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field MOONGLADE_BEACON Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field PARTY Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
 	public static final field PESTS Ltech/thatgravyboat/skyblockapi/api/events/info/TabWidget;
@@ -3327,6 +3637,17 @@ public final class tech/thatgravyboat/skyblockapi/api/events/location/TrophyCaug
 	public final fun getAmount ()I
 	public final fun getTier ()Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/trophy/TrophyTier;
 	public final fun getType ()Ltech/thatgravyboat/skyblockapi/api/area/atoll/trophyfrog/TrophyFrogType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/location/hollows/CrystalNucleusLootedEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
+	public fun <init> (Ljava/util/Map;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Ltech/thatgravyboat/skyblockapi/api/events/location/hollows/CrystalNucleusLootedEvent;
+	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/events/location/hollows/CrystalNucleusLootedEvent;Ljava/util/Map;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/events/location/hollows/CrystalNucleusLootedEvent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLoot ()Ljava/util/Map;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -3606,6 +3927,50 @@ public final class tech/thatgravyboat/skyblockapi/api/events/remote/MuseumEntry 
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
+	public synthetic fun <init> (Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getModId ()Ljava/lang/String;
+	public final fun getReason ()Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumEntry {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumEntry;
+	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumEntry;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getStacks ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$MuseumOpened : tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;)V
+	public final fun getEntries ()Ljava/util/List;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Opened : tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent {
+	public fun <init> (Lcom/google/gson/JsonObject;Ljava/lang/String;Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;)V
+	public final fun getMember ()Lcom/google/gson/JsonObject;
+	public final fun getPath (Ljava/lang/String;)Lcom/google/gson/JsonElement;
+	public final fun getProfileData ()Lcom/google/gson/JsonObject;
+	public final fun getProfilePath (Ljava/lang/String;)Lcom/google/gson/JsonElement;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason : java/lang/Enum {
+	public static final field BACKGROUND_SYNC Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+	public static final field OPEN Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+	public static final field OTHER Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+	public static fun values ()[Ltech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerEvent$Reason;
+}
+
+public abstract interface annotation class tech/thatgravyboat/skyblockapi/api/events/remote/ProfileViewerRequired : java/lang/annotation/Annotation {
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/events/remote/SkyBlockPvMuseumOpenedEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
 	public fun <init> (Ljava/util/List;)V
 	public final fun component1 ()Ljava/util/List;
@@ -3664,6 +4029,7 @@ public final class tech/thatgravyboat/skyblockapi/api/events/render/HudElement :
 	public static final field HEALTH Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
 	public static final field HOTBAR Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
 	public static final field JUMP Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
+	public static final field LOCATOR Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
 	public static final field SCOREBOARD Ltech/thatgravyboat/skyblockapi/api/events/render/HudElement;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public fun toString ()Ljava/lang/String;
@@ -3757,6 +4123,7 @@ public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderScreen
 }
 
 public abstract class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent : tech/thatgravyboat/skyblockapi/api/events/base/SkyBlockEvent {
+	public synthetic fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/phys/Vec3;Lorg/joml/Quaternionf;FLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun atCamera (Lkotlin/jvm/functions/Function1;)V
 	public final fun getCameraPosition ()Lnet/minecraft/world/phys/Vec3;
@@ -3765,18 +4132,25 @@ public abstract class tech/thatgravyboat/skyblockapi/api/events/render/RenderWor
 	public final fun getPoseStack ()Lcom/mojang/blaze3d/vertex/PoseStack;
 	public final fun getSubmitNodeCollector ()Lnet/minecraft/client/renderer/SubmitNodeCollector;
 	public final fun pushPop (Lkotlin/jvm/functions/Function1;)V
-	public final fun setCameraRotation (Lorg/joml/Quaternionf;)V
+	public final synthetic fun setCameraRotation (Lorg/joml/Quaternionf;)V
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent$AfterEntities : tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent {
+	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
 	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/phys/Vec3;Lorg/joml/Quaternionf;F)V
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent$AfterTranslucent : tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent {
+	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
 	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/phys/Vec3;Lorg/joml/Quaternionf;F)V
 }
 
+public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent$BeforeGizmos : tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent {
+	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent$CollectSubmits : tech/thatgravyboat/skyblockapi/api/events/render/RenderWorldEvent {
+	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;)V
 	public fun <init> (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/world/phys/Vec3;Lorg/joml/Quaternionf;)V
 }
 
@@ -3969,6 +4343,9 @@ public abstract class tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKey
 	public final fun getKeycode ()I
 	public final fun getModifiers ()I
 	public final fun getScreen ()Lnet/minecraft/client/gui/screens/Screen;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKeyPressedEvent$Navigation : tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKeyPressedEvent {
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKeyPressedEvent$Post : tech/thatgravyboat/skyblockapi/api/events/screen/ScreenKeyPressedEvent {
@@ -4375,18 +4752,22 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockArea$Comp
 public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas;
 	public final fun getABANDONED_QUARRY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getABIPHONES_AND_CO ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getANCIENT_RUINS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getANTS_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getARACHNES_BURROW ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getARACHNES_SANCTUARY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getARCHAEOLOGICAL_SITE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getARCHAEOLOGISTS_CAMP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getARCHERY_RANGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getARISTOCRAT_PASSAGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getAROUND_COLOSSEUM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getARTISTS_ABODE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getAUCTION_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getAURAS_LAB ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getBACKWATER_BAYOU ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getBANK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getBARBARIAN_OUTPOST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getBARRACKS_OF_HEROES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getBARRIER_STREET ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getBARRY_CENTER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4405,19 +4786,34 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getBURNING_DESERT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCAKE_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCANVAS_ROOM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCARNIVAL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCATACOMBS_ENTRANCE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCATHEDRAL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCEREBRAL_CITADEL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCHIEFS_HUT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCLIFFSIDE_VEINS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCOAL_MINE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCOLES_HOME ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCOLOSSEUM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCOMBAT_SETTLEMENT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCOMMUNITY_CENTER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCONTINUUM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCOPPER_MINE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCOURTYARD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCRIMSON_FIELDS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCRIMSON_ISLE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCRITTER_SAFARI ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCRITTER_SAFARI_ENTRANCE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCRYPTS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCRYSTAL_HOLLOWS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getCRYSTAL_NUCLEUS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCULT_BATHS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getCULT_LIBRARY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getDARK_AUCTION ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDARK_THICKET ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDEEP_CAVERNS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getDEJA_VU_ALLEY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getDESERT_MOUNTAIN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDESERT_SETTLEMENT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDESERT_TEMPLE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDIAMOND_RESERVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4430,20 +4826,28 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getDRAGONS_NEST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDRAGONTAIL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDRAGONTAIL_AUCTION_HOUS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getDRAGONTAIL_AUCTION_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDRAGONTAIL_BANK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getDRAGONTAIL_BAZAAR ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDRAGONTAIL_BLACKSMITH ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDRAGONTAIL_TOWNSQUARE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDREADFARM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDRIPTOAD_DELVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDRIPTOAD_PASS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDROWNED_RELIQUARY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getDUNGEON_HUB ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDWARVEN_MINES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getDWARVEN_TAVERN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getDWARVEN_VILLAGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getEINARYS_EMPORIUM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getELECTION_ROOM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getEMPTY_BANK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getENCHANTED_CULTGROUNDS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getENCHANTING_SHOP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getENIGMAS_CRIB ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getEVERGREEN_PLATEAU ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFAIRYLOSOPHER_TOWER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getFAIRYLOSOPHY_TOWER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFAIRY_GROTTO ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFARM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFARMHOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4452,6 +4856,7 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getFISHERMANS_HUT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFISHING_OUTPOST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFLOWER_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getFORAGING_CAMP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFOREST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFOREST_TEMPLE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getFORGE_BASIN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4460,25 +4865,38 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getFUSION_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGARDEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGARYS_SHACK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGATES_TO_THE_MINES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGLACIAL_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGLACITE_TUNNELS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGLOWING_MUSHROOM_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGOBLIN_BURROWS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGOBLIN_HOLDOUT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGOBLIN_QUEENS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGOLD_MINE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGOLEMFORGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGOLEMFORGE_BANK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGOLEMHEART_MINE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGRANDMAS_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGRANDPA_WOLFS_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGRAND_LIBRARY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGRAVEL_MINES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGRAVEYARD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getGREAT_BEANSTALK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGREAT_ICE_WALL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGREAT_LAKE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getGUNPOWDER_MINES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getHALF_EATEN_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getHANGING_COURT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getHEXATORUM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getHIDDEN_CAVERN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getHOTSPOT_HAVEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getHOT_SPRINGS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getHOWLING_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getIGRUPANS_CHICKEN_COOP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getIGRUPANS_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getINFESTED_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getIRONMANS_GUILD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getIRON_MINE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getJAKES_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getJERRY_POND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getJUNGLE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4492,16 +4910,23 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getLAVA_SPRINGS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getLEECHES_LAIR ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getLIBRARY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getLIVING_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getLIVING_STILLNESS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getLONELY_ISLAND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getLONELY_TERRACE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getLOST_PRECURSOR_CITY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getLOTUS_ATOLL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getLOTUS_EATERS_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getLOTUS_HIGHLANDS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getMAGE_COUNCIL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getMAGE_OUTPOST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getMAGMA_CHAMBER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getMAGMA_FIELDS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getMATRIARCH_LAIR ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getMELODYS_PLATEAU ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getMICHAELS_CRIB ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getMINES_OF_DIVAN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getMINING_DISTRICT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getMINION_SHOP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getMIRIAS_HUT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getMIRRORVERSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4528,22 +4953,37 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getOUBLIETTE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getOVERGROWN_MUSHROOM_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPALACE_BRIDGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPANGOLIN_HIDEAWAY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPET_CARE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPHOTON_PATHWAY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPICKAXES_AND_MORE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPIGLIN_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPIGLIN_DEN_BANK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPIGMENS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPLHLEGBLAST_POOL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPOPPY_GARDEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPRECURSOR_REMNANTS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getPRIVATE_ISLAND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getPUMPGROTTO ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getRABBIT_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRAMPARTS_QUARRY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getREDSTONE_CAVERNS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRED_HOUSE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getREEFGUARD_DEPTHS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getREEFGUARD_PASS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getREFLECTIVE_POND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getREGALIA_ROOM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getRESTLESS_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRIFT_GALLERY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRIFT_GALLERY_ENTRANCE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getROCK_PETTING_ZOO ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getROSES_END ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getROYAL_MINES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getROYAL_PALACE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getROYAL_QUARTERS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getRUINS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getRUINS_OF_ASHFANG ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getRUSTY_CLOSET ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSAFARI_ZONE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSAFARI_ZONE_ENTRANCE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSAVANNA_WOODLAND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4554,24 +4994,30 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getSCARLETON_BLACKSMITH ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSCARLETON_MINION_SHOP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSCARLETON_PLAZA ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getSECURITY_HALL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getSEWER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSHENS_AUCTION ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSHEPHERDS_KEEP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSHERRYS_SHOWROOM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSHIFTED_TAVERN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSIDE_EMBER_WAY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSLIMEHILL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getSLIMEHOLD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSMOLDERING_TOMB ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSOUL_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSOUTH_REACHES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSOUTH_WETLANDS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getSPIDERS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSPIDER_MOUND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSPIRIT_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSPRING_DEPTHS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSPRING_PATH ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSPRING_SHALLOWS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSPRUCE_WOODS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getSQUID_CAVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSTILLGORE_CHATEAU ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSTRIDE_EMBER_FISSURE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getSTRONGHOLD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSUNKEN_JERRY_POND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getSWAMP_CUT_INC ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTANGLEBURG ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4580,17 +5026,41 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getTANGLEBURG_PATH ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTAVERN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTAYLORS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTAYLOR_SHOP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTERRYS_SHACK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTEWTIL_TUNNEL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHAUMATURGIST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_BARN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_BASTION ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_E ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_F1 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_F2 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_F3 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_F4 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_F5 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_F6 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_F7 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_M1 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_M2 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_M3 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_M4 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_M5 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_M6 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_CATACOMBS_M7 ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_DUKEDOM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_END ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_FORGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_LIFT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_MINT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_MIST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_MOUNTAINTOP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_OBSERVATORY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHE_PARK ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_VENTS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTHE_WASTELAND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTHRONE_ROOM ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTIME_CHAMBER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTIME_TORN_ISLES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTOMB_FLOODWAY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTORRHUS_CANYON ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTORRHUS_HEIGHTS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4600,7 +5070,9 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getTRANQUIL_PASS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTRAPPERS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTREASURE_HUNTER_CAMP ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getTRIALS_OF_FIRE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getTRIAL_GROUNDS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getUNDERGROUND_LAB ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getUNINCORPORATED ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getUPPER_MINES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getVERDANT_SUMMIT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
@@ -4611,15 +5083,18 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockAreas {
 	public final fun getVOID_SLATE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWALK_OF_FAME ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWEAPONSMITH ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getWEATHER_STATION ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWESTBOUND_WETLANDS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWEST_REACHES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWEST_VILLAGE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWILDERNESS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWINDMILL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getWIZARDMAN_BRAWL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWIZARDMAN_BUREAU ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWIZARD_TOWER ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWYLD_WOODS ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getWYRMGROVE_TOMB ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
+	public final fun getYOUR_ISLAND ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 	public final fun getZEALOT_BRUISER_HIDEOUT ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockArea;
 }
 
@@ -4652,14 +5127,18 @@ public final class tech/thatgravyboat/skyblockapi/api/location/SkyBlockBiomes : 
 	public final fun getBOG ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getCAVERN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getDARK_FOREST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
+	public final fun getDIAMOND_RESERVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getFOREST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getGRAVEYARD ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getHAUNTED ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getICY ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getICY_CAVES ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
+	public final fun getLAPIS_RESERVE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getLOTUS_ATOLL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getMIDNIGHT_FOREST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getMOONGLADE ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
+	public final fun getPIGLINS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
+	public final fun getSLIMEHILL ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getSPIDERS_DEN ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getSPRUCE_FOREST ()Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
 	public final fun getSkyBlockBiome (Lnet/minecraft/resources/Identifier;)Ltech/thatgravyboat/skyblockapi/api/location/SkyBlockBiome;
@@ -4754,6 +5233,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/StatsAPI {
 	public final fun getMaxMana ()I
 	public final fun getMaxVitality ()I
 	public final fun getOverflowMana ()I
+	public final fun getSpeed ()I
 	public final fun getVitality ()I
 }
 
@@ -4845,6 +5325,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyA
 	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyAPI;
 	public final fun getBank ()J
 	public final fun getBits ()J
+	public final fun getBrass ()J
 	public final fun getCoopBank ()J
 	public final fun getCopper ()J
 	public final fun getGems ()J
@@ -4878,6 +5359,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyD
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyData;DLtech/thatgravyboat/skyblockapi/api/profile/currency/PurseType;JJJJJJJJJJILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyData;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBits ()J
+	public final fun getBrass ()J
 	public final fun getCoopBank ()J
 	public final fun getCopper ()J
 	public final fun getGems ()J
@@ -4891,6 +5373,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/currency/CurrencyD
 	public final fun getSowdust ()J
 	public fun hashCode ()I
 	public final fun setBits (J)V
+	public final fun setBrass (J)V
 	public final fun setCoopBank (J)V
 	public final fun setCopper (J)V
 	public final fun setGems (J)V
@@ -4929,6 +5412,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/effects/EffectsAPI
 
 public final class tech/thatgravyboat/skyblockapi/api/profile/effects/EffectsData {
 	public static final field Companion Ltech/thatgravyboat/skyblockapi/api/profile/effects/EffectsData$Companion;
+	public fun <init> ()V
 	public synthetic fun <init> (Lkotlin/time/Instant;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Lkotlin/time/Instant;JLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lkotlin/time/Instant;
@@ -5081,25 +5565,27 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/hotf/HotfAPI : tec
 
 public final class tech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData : tech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreeData {
 	public fun <init> ()V
-	public fun <init> (Ljava/lang/String;Ljava/util/List;II)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;II)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Ljava/util/Map;II)V
 	public synthetic fun <init> (Ljava/util/Map;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final synthetic fun component1 ()Ljava/util/Map;
 	public final synthetic fun component2 ()I
 	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()I
+	public final fun component3 ()Ljava/util/Map;
 	public final fun component4 ()I
-	public final fun copy (Ljava/lang/String;Ljava/util/List;II)Ltech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData;
+	public final fun component5 ()I
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;II)Ltech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData;
 	public final synthetic fun copy (Ljava/util/Map;II)Ltech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData;
-	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData;Ljava/lang/String;Ljava/util/List;IIILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData;
+	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;IIILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData;Ljava/util/Map;IIILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/hotf/HotfData;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getCurrentLoadoutName ()Ljava/lang/String;
 	public fun getLoadouts ()Ljava/util/List;
 	public fun getMaxTokens ()I
 	public synthetic fun getPerks ()Ljava/util/Map;
+	public fun getRotatingPerks ()Ljava/util/Map;
 	public fun getTier ()I
 	public synthetic fun getTokens ()I
 	public fun hashCode ()I
@@ -5190,25 +5676,27 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/hotm/HotmAPI : tec
 public final class tech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData : tech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreeData {
 	public static final field Companion Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData$Companion;
 	public fun <init> ()V
-	public fun <init> (Ljava/lang/String;Ljava/util/List;II)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;II)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> (Ljava/util/Map;II)V
 	public synthetic fun <init> (Ljava/util/Map;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final synthetic fun component1 ()Ljava/util/Map;
 	public final synthetic fun component2 ()I
 	public final fun component2 ()Ljava/util/List;
-	public final fun component3 ()I
+	public final fun component3 ()Ljava/util/Map;
 	public final fun component4 ()I
-	public final fun copy (Ljava/lang/String;Ljava/util/List;II)Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData;
+	public final fun component5 ()I
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;II)Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData;
 	public final synthetic fun copy (Ljava/util/Map;II)Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData;
-	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData;Ljava/lang/String;Ljava/util/List;IIILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData;
+	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;IIILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData;Ljava/util/Map;IIILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/hotm/HotmData;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getCurrentLoadoutName ()Ljava/lang/String;
 	public fun getLoadouts ()Ljava/util/List;
 	public fun getMaxTokens ()I
 	public synthetic fun getPerks ()Ljava/util/Map;
+	public fun getRotatingPerks ()Ljava/util/Map;
 	public fun getTier ()I
 	public synthetic fun getTokens ()I
 	public fun hashCode ()I
@@ -5565,7 +6053,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/items/loadout/Load
 
 public final class tech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot {
 	public fun <init> (I)V
-	public synthetic fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Z)V
+	public fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Z)V
 	public synthetic fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZLtech/thatgravyboat/skyblockapi/api/profile/items/loadout/SkyBlockIdMatch;)V
 	public synthetic fun <init> (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZLtech/thatgravyboat/skyblockapi/api/profile/items/loadout/SkyBlockIdMatch;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -5580,7 +6068,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/items/loadout/Load
 	public final fun component7 ()Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;
 	public final fun component8 ()Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;
 	public final fun component9 ()Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;
-	public final synthetic fun copy (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Z)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
+	public final fun copy (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Z)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
 	public final fun copy (ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZLtech/thatgravyboat/skyblockapi/api/profile/items/loadout/SkyBlockIdMatch;)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;ILjava/lang/String;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/NumberMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/StringMatch;ZLtech/thatgravyboat/skyblockapi/api/profile/items/loadout/SkyBlockIdMatch;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/items/loadout/LoadoutSlot;
@@ -5870,7 +6358,8 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellAPI
 	public fun equals (Ljava/lang/Object;)Z
 	public fun fork (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/impl/debug/ItemDebugCategory;
 	public final fun getAccessories ()Ljava/util/List;
-	public final fun getAccessoryEntries ()Ljava/util/Collection;
+	public final synthetic fun getAccessoryEntries ()Ljava/util/Collection;
+	public final fun getAccessoryFamilies ()Ljava/util/Map;
 	public final fun getAccessoryPower ()I
 	public final fun getConsumedRiftPrism ()Z
 	public final fun getPower ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
@@ -5921,6 +6410,7 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPow
 	public final fun getHURTFUL ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
 	public final fun getINSPIRED ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
 	public final fun getITCHY ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
+	public final fun getLABGROWN ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
 	public final fun getMYTHICAL ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
 	public final fun getNO_POWER ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
 	public final fun getOMINOUS ()Ltech/thatgravyboat/skyblockapi/api/profile/maxwell/MaxwellPower;
@@ -6134,6 +6624,67 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/reputation/Reputat
 	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
 }
 
+public final class tech/thatgravyboat/skyblockapi/api/profile/skilltree/BeekeeperPerkBuff : java/lang/Enum, tech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff {
+	public static final field DOUBLE_HONEYCOMB Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/BeekeeperPerkBuff;
+	public static final field EXTRA_CRITTERS Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/BeekeeperPerkBuff;
+	public static final field FASTER_CRITTERS Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/BeekeeperPerkBuff;
+	public static final field HIVE_REFILL Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/BeekeeperPerkBuff;
+	public fun getChatMessage ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public fun getId ()Ljava/lang/String;
+	public fun getItemLore ()Ljava/lang/String;
+	public fun getPerk ()Ljava/lang/String;
+	public fun getSkillTreeType ()Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreeType;
+	public static fun valueOf (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/BeekeeperPerkBuff;
+	public static fun values ()[Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/BeekeeperPerkBuff;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/profile/skilltree/LotteryPerkBuff : java/lang/Enum, tech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff {
+	public static final field FIG_FORTUNE Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/LotteryPerkBuff;
+	public static final field HELIX_FORTUNE Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/LotteryPerkBuff;
+	public static final field MANGROVE_FORTUNE Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/LotteryPerkBuff;
+	public static final field SWEEP Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/LotteryPerkBuff;
+	public fun getChatMessage ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public fun getId ()Ljava/lang/String;
+	public fun getItemLore ()Ljava/lang/String;
+	public fun getPerk ()Ljava/lang/String;
+	public fun getSkillTreeType ()Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreeType;
+	public static fun valueOf (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/LotteryPerkBuff;
+	public static fun values ()[Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/LotteryPerkBuff;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerk {
+	public fun <init> (Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff;Ljava/lang/String;)V
+	public final fun component1 ()Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff;Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerk;
+	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerk;Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff;Ljava/lang/String;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerk;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBuff ()Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff;
+	public final fun getDetectionDate ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class tech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff {
+	public static final field Companion Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff$Companion;
+	public abstract fun getChatMessage ()Ljava/lang/String;
+	public abstract fun getId ()Ljava/lang/String;
+	public abstract fun getItemLore ()Ljava/lang/String;
+	public abstract fun getPerk ()Ljava/lang/String;
+	public abstract fun getSkillTreeType ()Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreeType;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff$Companion {
+	public final fun getBuffs ()Ljava/util/List;
+	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
+	public final fun getFromChat ()Ljava/util/Map;
+	public final fun getFromId ()Ljava/util/Map;
+	public final fun getFromItemLore ()Ljava/util/Map;
+	public final fun getPerks ()Ljava/util/List;
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillCurrencyData {
 	public fun <init> ()V
 	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V
@@ -6158,6 +6709,7 @@ public abstract class tech/thatgravyboat/skyblockapi/api/profile/skilltree/Skill
 	protected abstract fun createPerk (IZZ)Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreePerk;
 	public fun fork (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/impl/debug/ItemDebugCategory;
 	public final fun getActivePerks ()Ljava/util/Map;
+	protected final fun getChatGroup ()Ltech/thatgravyboat/skyblockapi/utils/regex/RegexGroup;
 	protected fun getCurrentPresetRegex ()Lkotlin/text/Regex;
 	protected fun getDisabledRegex ()Lkotlin/text/Regex;
 	protected final fun getInventoryGroup ()Ltech/thatgravyboat/skyblockapi/utils/regex/RegexGroup;
@@ -6169,6 +6721,9 @@ public abstract class tech/thatgravyboat/skyblockapi/api/profile/skilltree/Skill
 	public fun getPerks ()Ljava/util/Map;
 	protected final fun getPresetGroup ()Ltech/thatgravyboat/skyblockapi/utils/regex/RegexGroup;
 	protected fun getPresetsRegion ()Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
+	protected fun getRotatingPerkChangedRegex ()Lkotlin/text/Regex;
+	protected fun getRotatingPerkCurrentRegex ()Lkotlin/text/Regex;
+	public fun getRotatingPerks ()Ljava/util/Map;
 	protected fun getSpentTokensRegex ()Lkotlin/text/Regex;
 	public fun getTier ()I
 	protected fun getTierRegex ()Lkotlin/text/Regex;
@@ -6256,6 +6811,7 @@ public abstract interface class tech/thatgravyboat/skyblockapi/api/profile/skill
 	public abstract fun getLoadouts ()Ljava/util/List;
 	public abstract fun getMaxTokens ()I
 	public abstract synthetic fun getPerks ()Ljava/util/Map;
+	public abstract fun getRotatingPerks ()Ljava/util/Map;
 	public abstract fun getTier ()I
 	public abstract synthetic fun getTokens ()I
 	public abstract fun setCurrentLoadoutName (Ljava/lang/String;)V
@@ -6308,6 +6864,23 @@ public final class tech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTre
 
 public final class tech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreeType$Hotm : tech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreeType {
 	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreeType$Hotm;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/profile/skilltree/SkyMallPerkBuff : java/lang/Enum, tech/thatgravyboat/skyblockapi/api/profile/skilltree/RotatingPerkBuff {
+	public static final field ABILITY_COOLDOWN Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkyMallPerkBuff;
+	public static final field GOBLIN_CHANCE Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkyMallPerkBuff;
+	public static final field MINING_FORTUNE Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkyMallPerkBuff;
+	public static final field MINING_SPEED Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkyMallPerkBuff;
+	public static final field MORE_POWDER Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkyMallPerkBuff;
+	public static final field TITANIUM_DROPS Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkyMallPerkBuff;
+	public fun getChatMessage ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public fun getId ()Ljava/lang/String;
+	public fun getItemLore ()Ljava/lang/String;
+	public fun getPerk ()Ljava/lang/String;
+	public fun getSkillTreeType ()Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkillTreeType;
+	public static fun valueOf (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkyMallPerkBuff;
+	public static fun values ()[Ltech/thatgravyboat/skyblockapi/api/profile/skilltree/SkyMallPerkBuff;
 }
 
 public final class tech/thatgravyboat/skyblockapi/api/profile/skillxp/SkillExpAPI {
@@ -6433,7 +7006,9 @@ public final class tech/thatgravyboat/skyblockapi/api/remote/api/SkyBlockId {
 	public static final fun isRune-impl (Ljava/lang/String;)Z
 	public static final fun isUnsafe-impl (Ljava/lang/String;)Z
 	public static final fun toItem-impl (Ljava/lang/String;)Lnet/minecraft/world/item/ItemStack;
+	public static final fun toItemOrNull-impl (Ljava/lang/String;)Lnet/minecraft/world/item/ItemStack;
 	public static final fun toLazyItem-impl (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/repo/LazyItemStack;
+	public static final fun toLazyItemOrNull-impl (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/repo/LazyItemStack;
 	public fun toString ()Ljava/lang/String;
 	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
 	public static final fun trySafe-BCdM1xk (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Ljava/lang/String;
@@ -6447,7 +7022,7 @@ public final class tech/thatgravyboat/skyblockapi/api/remote/api/SkyBlockId$Comp
 	public final fun enchantment-MS8-5Ak (Ljava/lang/String;I)Ljava/lang/String;
 	public final fun fromItem-X9spmwk (Lnet/minecraft/world/item/ItemStack;Ltech/thatgravyboat/skyblockapi/api/datatype/ResolutionContext;)Ljava/lang/String;
 	public static synthetic fun fromItem-X9spmwk$default (Ltech/thatgravyboat/skyblockapi/api/remote/api/SkyBlockId$Companion;Lnet/minecraft/world/item/ItemStack;Ltech/thatgravyboat/skyblockapi/api/datatype/ResolutionContext;ILjava/lang/Object;)Ljava/lang/String;
-	public final synthetic fun fromItem-oyA4dd4 (Lnet/minecraft/world/item/ItemStack;)Ljava/lang/String;
+	public final fun fromItem-oyA4dd4 (Lnet/minecraft/world/item/ItemStack;)Ljava/lang/String;
 	public final fun fromName-X9spmwk (Ljava/lang/String;Z)Ljava/lang/String;
 	public static synthetic fun fromName-X9spmwk$default (Ltech/thatgravyboat/skyblockapi/api/remote/api/SkyBlockId$Companion;Ljava/lang/String;ZILjava/lang/Object;)Ljava/lang/String;
 	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
@@ -6829,6 +7404,94 @@ public final class tech/thatgravyboat/skyblockapi/api/remote/repo/RepoSlayerData
 	public final fun getCODEC ()Lcom/mojang/serialization/Codec;
 }
 
+public final class tech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryFamily : java/util/List, kotlin/jvm/internal/markers/KMappedMarker {
+	public synthetic fun add (ILjava/lang/Object;)V
+	public fun add (ILtech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;)V
+	public synthetic fun add (Ljava/lang/Object;)Z
+	public fun add (Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;)Z
+	public fun addAll (ILjava/util/Collection;)Z
+	public fun addAll (Ljava/util/Collection;)Z
+	public synthetic fun addFirst (Ljava/lang/Object;)V
+	public fun addFirst (Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;)V
+	public synthetic fun addLast (Ljava/lang/Object;)V
+	public fun addLast (Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;)V
+	public fun clear ()V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun contains (Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;)Z
+	public final fun contains-Sg9Psy0 (Ljava/lang/String;)Z
+	public fun containsAll (Ljava/util/Collection;)Z
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun flatMapItems ()Lkotlin/sequences/Sequence;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun get (I)Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;
+	public final fun get-Sg9Psy0 (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;
+	public final fun getMaxTier ()I
+	public final fun getName ()Ljava/lang/String;
+	public fun getSize ()I
+	public final fun getTiers ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun indexOf (Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;)I
+	public fun isEmpty ()Z
+	public final fun isMax-Sg9Psy0 (Ljava/lang/String;)Z
+	public fun iterator ()Ljava/util/Iterator;
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public fun lastIndexOf (Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;)I
+	public fun listIterator ()Ljava/util/ListIterator;
+	public fun listIterator (I)Ljava/util/ListIterator;
+	public synthetic fun remove (I)Ljava/lang/Object;
+	public fun remove (I)Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;
+	public fun remove (Ljava/lang/Object;)Z
+	public fun removeAll (Ljava/util/Collection;)Z
+	public synthetic fun removeFirst ()Ljava/lang/Object;
+	public fun removeFirst ()Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;
+	public synthetic fun removeLast ()Ljava/lang/Object;
+	public fun removeLast ()Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;
+	public fun replaceAll (Ljava/util/function/UnaryOperator;)V
+	public fun retainAll (Ljava/util/Collection;)Z
+	public synthetic fun set (ILjava/lang/Object;)Ljava/lang/Object;
+	public fun set (ILtech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;)Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;
+	public final fun size ()I
+	public fun sort (Ljava/util/Comparator;)V
+	public fun subList (II)Ljava/util/List;
+	public final fun tierOf-Sg9Psy0 (Ljava/lang/String;)I
+	public fun toArray ()[Ljava/lang/Object;
+	public fun toArray ([Ljava/lang/Object;)[Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier : java/lang/Comparable, java/util/Set, kotlin/jvm/internal/markers/KMappedMarker {
+	public synthetic fun add (Ljava/lang/Object;)Z
+	public fun add-Sg9Psy0 (Ljava/lang/String;)Z
+	public fun addAll (Ljava/util/Collection;)Z
+	public fun clear ()V
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public fun compareTo (Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryTier;)I
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun contains-Sg9Psy0 (Ljava/lang/String;)Z
+	public fun containsAll (Ljava/util/Collection;)Z
+	public final fun getItems ()Ljava/util/Set;
+	public fun getSize ()I
+	public final fun getTier ()I
+	public fun isEmpty ()Z
+	public fun iterator ()Ljava/util/Iterator;
+	public fun remove (Ljava/lang/Object;)Z
+	public fun removeAll (Ljava/util/Collection;)Z
+	public fun retainAll (Ljava/util/Collection;)Z
+	public final fun size ()I
+	public fun toArray ()[Ljava/lang/Object;
+	public fun toArray ([Ljava/lang/Object;)[Ljava/lang/Object;
+}
+
+public final class tech/thatgravyboat/skyblockapi/api/remote/repo/accessory/RepoAccessoryData {
+	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/RepoAccessoryData;
+	public final fun getFamilies ()Ljava/util/Map;
+	public final fun getFamilyFromItemId-Sg9Psy0 (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryFamily;
+	public final fun getFamilyFromItemName (Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/api/remote/repo/accessory/AccessoryFamily;
+}
+
 public final class tech/thatgravyboat/skyblockapi/api/repo/LazyItemStack {
 	public static final field Companion Ltech/thatgravyboat/skyblockapi/api/repo/LazyItemStack$Companion;
 	public fun <init> (Lnet/minecraft/world/item/Item;ILkotlin/jvm/functions/Function1;)V
@@ -6849,6 +7512,7 @@ public final class tech/thatgravyboat/skyblockapi/api/repo/LazyItemStack$Compani
 public abstract class tech/thatgravyboat/skyblockapi/api/repo/apis/RepoItemCache {
 	public static final field Companion Ltech/thatgravyboat/skyblockapi/api/repo/apis/RepoItemCache$Companion;
 	public fun <init> (Ljava/lang/String;)V
+	protected static final fun LazyItemStack (Lcom/google/gson/JsonObject;)Ltech/thatgravyboat/skyblockapi/api/repo/LazyItemStack;
 	protected fun clear ()V
 	protected abstract fun create (Ljava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/repo/LazyItemStack;
 	public final fun getItemStack (Ljava/lang/Object;)Lnet/minecraft/world/item/ItemStack;
@@ -7776,10 +8440,6 @@ public final class tech/thatgravyboat/skyblockapi/impl/debug/ItemDebugCategory$D
 	public static fun fork (Ltech/thatgravyboat/skyblockapi/impl/debug/ItemDebugCategory;Ljava/lang/String;)Ltech/thatgravyboat/skyblockapi/impl/debug/ItemDebugCategory;
 }
 
-public final class tech/thatgravyboat/skyblockapi/impl/debug/WorldRenderDebug {
-	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/impl/debug/WorldRenderDebug;
-}
-
 public final class tech/thatgravyboat/skyblockapi/impl/debug/components/AbstractComponentViewer : net/minecraft/client/gui/screens/Screen {
 	public static final field Companion Ltech/thatgravyboat/skyblockapi/impl/debug/components/AbstractComponentViewer$Companion;
 	public fun <init> (Ljava/util/Map;)V
@@ -8116,6 +8776,7 @@ public final class tech/thatgravyboat/skyblockapi/platform/GuiGraphicsPlatformKt
 	public static synthetic fun drawString$default (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/util/FormattedCharSequence;IIIZILjava/lang/Object;)V
 	public static final fun drawTexture (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;IIIIFFFFI)V
 	public static synthetic fun drawTexture$default (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/resources/Identifier;IIIIFFFFIILjava/lang/Object;)V
+	public static final fun getGUI_TEXTURED_PIPELINE ()Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;
 	public static final fun getScale (Lnet/minecraft/client/gui/GuiGraphicsExtractor;)Lorg/joml/Vector2f;
 	public static final fun getTranslation (Lnet/minecraft/client/gui/GuiGraphicsExtractor;)Lorg/joml/Vector2f;
 	public static final fun pushPop (Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lkotlin/jvm/functions/Function0;)V
@@ -8361,6 +9022,7 @@ public final class tech/thatgravyboat/skyblockapi/utils/McVersion : java/lang/En
 	public static final field MC_26_1 Ltech/thatgravyboat/skyblockapi/utils/McVersion;
 	public static final field MC_26_2 Ltech/thatgravyboat/skyblockapi/utils/McVersion;
 	public static final field MC_26_3 Ltech/thatgravyboat/skyblockapi/utils/McVersion;
+	public static final field MC_26_4 Ltech/thatgravyboat/skyblockapi/utils/McVersion;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getStringVersion ()Ljava/lang/String;
 	public final fun isActive ()Z
@@ -9811,7 +10473,7 @@ public final class tech/thatgravyboat/skyblockapi/utils/container/ContainerRegio
 	public synthetic fun <init> (IIIILkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)V
 	public synthetic fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)V
+	public fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)V
 	public synthetic fun <init> (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lkotlin/ranges/IntRange;
 	public final fun component2 ()Lkotlin/ranges/IntRange;
@@ -9820,7 +10482,7 @@ public final class tech/thatgravyboat/skyblockapi/utils/container/ContainerRegio
 	public final fun contains (I)Z
 	public final fun contains (Lnet/minecraft/world/inventory/Slot;)Z
 	public final fun copy (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
-	public final synthetic fun copy (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
+	public final fun copy (Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;Lkotlin/ranges/IntRange;Lkotlin/ranges/IntRange;Ltech/thatgravyboat/skyblockapi/utils/container/ContentFlow;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/utils/container/ContainerRegion;
 	public fun equals (Ljava/lang/Object;)Z
@@ -10018,6 +10680,8 @@ public final class tech/thatgravyboat/skyblockapi/utils/devutils/entries/DebugTo
 	public final fun getValue (Ljava/lang/Object;Lkotlin/reflect/KProperty;)Z
 	public final fun getValue (Ljava/lang/Void;Lkotlin/reflect/KProperty;)Z
 	public fun hasDescription ()Z
+	public final fun message (Lkotlin/jvm/functions/Function0;)V
+	public final fun messageString (Lkotlin/jvm/functions/Function0;)V
 	public final fun reset ()V
 	public final fun set (Z)V
 	public fun splitLocation ()Ljava/util/List;
@@ -10123,6 +10787,8 @@ public final class tech/thatgravyboat/skyblockapi/utils/extentions/InstantExtens
 public final class tech/thatgravyboat/skyblockapi/utils/extentions/ItemStackExtensionsKt {
 	public static final fun ItemStack (Lnet/minecraft/world/item/Item;Lkotlin/jvm/functions/Function1;)Lnet/minecraft/world/item/ItemStack;
 	public static final fun contains (Lnet/minecraft/world/item/Item;Lnet/minecraft/world/item/ItemStack;)Z
+	public static final fun copyWithLoreUntil (Lnet/minecraft/world/item/ItemStack;I)Lnet/minecraft/world/item/ItemStack;
+	public static final fun copyWithoutLinesAfterRarity (Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;
 	public static final fun createSkull (Lcom/mojang/authlib/GameProfile;)Lnet/minecraft/world/item/ItemStack;
 	public static final fun createSkull (Ljava/lang/String;)Lnet/minecraft/world/item/ItemStack;
 	public static final fun filterContainerItems (Ljava/util/List;)Ljava/util/List;
@@ -10144,6 +10810,7 @@ public final class tech/thatgravyboat/skyblockapi/utils/extentions/ItemStackExte
 	public static final fun isNotEmpty (Lnet/minecraft/world/item/ItemStack;)Z
 	public static final fun isSameItem (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z
 	public static final fun isSkyblockFiller (Lnet/minecraft/world/item/ItemStack;)Z
+	public static final fun isTooltipHidden (Lnet/minecraft/world/item/ItemStack;)Z
 	public static final fun set (Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;
 	public static final fun set (Ltech/thatgravyboat/skyblockapi/utils/builders/ItemBuilder;Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)V
 	public static final fun takeUnlessEmpty (Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;

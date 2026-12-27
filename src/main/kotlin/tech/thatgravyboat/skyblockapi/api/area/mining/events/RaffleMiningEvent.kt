@@ -34,10 +34,10 @@ public class RaffleMiningEvent : MiningEvent {
         @Subscription
         internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
             val miningEvent = MiningEventsAPI.event as? RaffleMiningEvent ?: return
-            ticketsRegex.anyMatch(event.added, "tickets") { (tickets) ->
+            ticketsRegex.anyMatch(event.added, "tickets") { [tickets] ->
                 miningEvent.tickets = tickets.toIntValue()
             }
-            poolRegex.anyMatch(event.added, "pool") { (pool) ->
+            poolRegex.anyMatch(event.added, "pool") { [pool] ->
                 miningEvent.pool = pool.toIntValue()
             }
         }

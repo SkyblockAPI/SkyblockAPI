@@ -37,7 +37,7 @@ public object ForgeAPI {
             return
         }
 
-        val found = durationRegex.anyMatch(event.item.getRawLore(), "duration") { (duration) ->
+        val found = durationRegex.anyMatch(event.item.getRawLore(), "duration") { [duration] ->
             val duration = duration.parseDuration() ?: return@anyMatch
             val expire = currentInstant() + duration
             ForgeStorage.setSlot(index, ForgeSlot(id, expire))

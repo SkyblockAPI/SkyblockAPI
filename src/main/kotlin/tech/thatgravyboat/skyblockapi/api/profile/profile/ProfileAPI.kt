@@ -19,6 +19,8 @@ import tech.thatgravyboat.skyblockapi.api.events.location.SkyBlockLocationEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.DebugBuilder
 import tech.thatgravyboat.skyblockapi.api.events.profile.ProfileChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.profile.ProfileLevelChangeEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.ContainerInitializedEvent
@@ -173,7 +175,7 @@ public object ProfileAPI {
     @Subscription(priority = Int.MIN_VALUE)
     @OnlyWidget(PROFILE)
     internal fun onTabListWidgetChange(event: TabWidgetChangeEvent) {
-        profileRegex.anyMatch(event.new, "name") { (name) ->
+        profileRegex.anyMatch(event.new, "name") { [name] ->
             val profileType = ProfileType.fromIcon(name.last())
 
             var profileName = name.trim(' ')
@@ -195,14 +197,14 @@ public object ProfileAPI {
             changeProfile(profileName, TABLIST)
         }
 
-        skyBlockXPRegex.anyMatch(event.new, "level", "xp") { (level, progress) ->
+        skyBlockXPRegex.anyMatch(event.new, "level", "xp") { [level, progress] ->
             val profileName = this.profileName ?: return@anyMatch
             ProfileStorage.setSkyBlockLevelProgress(profileName, progress.toInt())
             ProfileStorage.setSkyBlockLevel(profileName, level.toInt())
         }
 
         if (profileType == ProfileType.BINGO) {
-            bingoRankRegex.anyMatch(event.newComponents, "type") { (type) ->
+            bingoRankRegex.anyMatch(event.newComponents, "type") { [type] ->
                 val bingoLevel = type.style.color?.let { SkyBlockRarity.fromColorOrNull(it.value) }
                 ProfileStorage.setBingoRank(bingoLevel)
             }
@@ -228,7 +230,7 @@ public object ProfileAPI {
                 ProfileStorage.setCoop(profileName, groups["coop"] != null)
                 changeProfile(profileName, CHAT_NAME)
             }
-            case(profileIdRegex, "id") { (id) ->
+            case(profileIdRegex, "id") { [id] ->
                 val uuid = runCatching {
                     UUID.fromString(id)
                 }.getOrElse {
@@ -311,9 +313,9 @@ public object ProfileAPI {
         changeProfile(currentProfile, PROFILE_MANAGEMENT)
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
-    internal fun onPvOpen(event: SkyBlockPvOpenedEvent) {
+    internal fun onPvOpen(event: ProfileViewerEvent.Opened) {
         val name = event.getPath("cute_name").asString() ?: return
         val profileType = ProfileType.fromApiName(event.getPath("game_mode").asString())
 

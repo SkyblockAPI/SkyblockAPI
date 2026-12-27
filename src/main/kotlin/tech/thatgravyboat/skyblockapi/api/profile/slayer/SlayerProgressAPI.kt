@@ -10,6 +10,8 @@ import tech.thatgravyboat.skyblockapi.api.events.base.predicates.InventoryTitle
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.MustBeContainer
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.InventoryChangeEvent
@@ -51,14 +53,14 @@ public object SlayerProgressAPI {
     @OnlyOnSkyBlock
     internal fun onChat(event: ChatReceivedEvent.Pre) {
         val found = matchWhen(event.text) {
-            case(chatXpRegex, "type", "level", "xp") { (type, level, xp) ->
+            case(chatXpRegex, "type", "level", "xp") { [type, level, xp] ->
                 lastType = SlayerType.fromName(type)
                 lastType?.let { type ->
                     val xpRequiredForNext = RepoSlayerData.getData(type).leveling[level.toIntValue()]
                     SlayerStorage.setXp(type, xpRequiredForNext - xp.toLongValue())
                 }
             }
-            case(chatXpMaxedRegex, "type", "maxedLevel") { (type, _) ->
+            case(chatXpMaxedRegex, "type", "maxedLevel") { [type, _] ->
                 lastType = SlayerType.fromName(type)
                 lastType?.let {
                     val slayerData = RepoSlayerData.getData(it)
@@ -69,7 +71,7 @@ public object SlayerProgressAPI {
                     SlayerStorage.setXp(it, lastXp + gain)
                 }
             }
-            case(chatMeterRegex, "xp") { (meterXp) ->
+            case(chatMeterRegex, "xp") { [meterXp] ->
                 lastType?.let { SlayerStorage.setMeter(it, meterXp.toLongValue()) }
             }
         }
@@ -87,7 +89,7 @@ public object SlayerProgressAPI {
         //Text.of(event.slot.item.hoverName.stripped).send()
         when (event.slot.index) {
             28 -> findWhen(event.getLore()) {
-                case(inventoryXpRegex, "xp") { (xp) ->
+                case(inventoryXpRegex, "xp") { [xp] ->
                     SlayerStorage.setXp(slayerType, xp.toLongValue())
                 }
                 case(inventoryMaxedRegex) { _ ->
@@ -98,10 +100,10 @@ public object SlayerProgressAPI {
             }
 
             34 -> findWhen(event.getLore()) {
-                case(inventoryRngSelected, "stored") { (stored) ->
+                case(inventoryRngSelected, "stored") { [stored] ->
                     SlayerStorage.setMeter(slayerType, stored.toLongValue())
                 }
-                case(inventoryRngNonSelected, "stored") { (stored) ->
+                case(inventoryRngNonSelected, "stored") { [stored] ->
                     SlayerStorage.setMeter(slayerType, stored.toLongValue())
                 }
             }
@@ -115,7 +117,7 @@ public object SlayerProgressAPI {
     internal fun onSlayerInventory(event: InventoryChangeEvent) {
         if (event.slot.index != 29) return
         if (event.slot.item.cleanName != "Slayer Leaderboards") return
-        inventoryLeaderBoardXp.findAll(event.getLoreLines(), "type", "xp") { (type, xp) ->
+        inventoryLeaderBoardXp.findAll(event.getLoreLines(), "type", "xp") { [type, xp] ->
             val type = SlayerType.fromName(type) ?: return@findAll
             val xp = xp.takeUnless { it == NOT_AVAILABLE }?.toLongValue() ?: return@findAll
             SlayerStorage.setXp(type, xp)
@@ -125,13 +127,13 @@ public object SlayerProgressAPI {
     private fun InventoryChangeEvent.getLoreLines() = this.slot.item.getRawLore()
     private fun InventoryChangeEvent.getLore() = this.getLoreLines().joinToString("\n")
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    internal fun onPv(event: SkyBlockPvOpenedEvent) {
+    internal fun onPv(event: ProfileViewerEvent.Opened) {
         event.member.getPath("slayer.slayer_bosses").asMap { k, v ->
             SlayerType.fromName(k) to v.asJsonObject["xp"].asLong(0)
-        }.filter { (key, xp) -> key != null && xp > SlayerStorage.getXp(key) }.mapKeys { it.key!! }.apply {
+        }.filter { [key, xp] -> key != null && xp > SlayerStorage.getXp(key) }.mapKeys { it.key!! }.apply {
             if (isNotEmpty()) PvLoadingHelper.markLoaded(LoadedData.SLAYER)
         }.forEach(SlayerStorage::setXp)
     }

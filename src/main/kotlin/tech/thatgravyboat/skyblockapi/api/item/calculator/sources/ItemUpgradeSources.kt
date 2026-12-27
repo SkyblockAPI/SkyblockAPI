@@ -15,7 +15,6 @@ import tech.thatgravyboat.skyblockapi.api.item.calculator.ItemEntry
 import tech.thatgravyboat.skyblockapi.api.item.calculator.ItemStarEntry
 import tech.thatgravyboat.skyblockapi.api.item.calculator.ItemWithLimitEntry
 import tech.thatgravyboat.skyblockapi.api.item.calculator.ReforgeEntry
-import tech.thatgravyboat.skyblockapi.api.item.calculator.SkyBlockIdDataTypeCalculator
 import tech.thatgravyboat.skyblockapi.api.remote.hypixel.itemdata.ItemData
 import tech.thatgravyboat.skyblockapi.api.remote.hypixel.pricing.Pricing
 import tech.thatgravyboat.skyblockapi.api.repo.apis.SkyBlockReforgeStonesRepo
@@ -27,7 +26,7 @@ internal object ReforgeCalculator : Calculator {
     override fun calculate(id: String, stack: ItemStack): List<CalculationEntry>? {
         val reforgeName = stack.getData(DataTypes.MODIFIER) ?: return null
         val rarity = stack.getData(DataTypes.RARITY) ?: return null
-        val (_, stone) = SkyBlockReforgeStonesRepo.getByName(reforgeName) ?: SkyBlockReforgeStonesRepo.get(reforgeName)?.let { reforgeName to it } ?: return null
+        val [_, stone] = SkyBlockReforgeStonesRepo.getByName(reforgeName) ?: SkyBlockReforgeStonesRepo.get(reforgeName)?.let { reforgeName to it } ?: return null
 
         return listOf(
             ReforgeEntry(
@@ -79,7 +78,7 @@ internal object BoostersCalculator : Calculator {
         if (boosters.isEmpty()) return null
 
         return buildList {
-            for ((type, maxTier) in boosters) {
+            for ([type, maxTier] in boosters) {
                 for (tier in 1..maxTier) {
                     if (tier == 1 && !type.equals("hunting_wisdom", true)) {
                         add(ItemEntry("${type}_BOOSTER"))

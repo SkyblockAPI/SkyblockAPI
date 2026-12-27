@@ -39,7 +39,7 @@ public object HypixelSkillAPI {
             init {
                 runCatchBlocking {
                     val skillsObject = Http.getResult<JsonObject>(url = API_URL).getOrNull()?.getAsJsonObject("skills") ?: return@runCatchBlocking
-                    skillsObject.entrySet().mapNotNull { (key, value) ->
+                    skillsObject.entrySet().forEach { (key, value) ->
                         val skillData = value.asJsonObject.toSkillData()
 
                         valueOfOrNull<Skill>(key)?.also { skill -> skill.internalSkillData = skillData }
@@ -68,7 +68,9 @@ public object HypixelSkillAPI {
             internal fun JsonObject.toSkillData() = SkillData(
                 this["name"].asString(""),
                 this["maxLevel"].asInt(0),
-                this.getAsJsonArray("levels").associate { it.asJsonObject.let { it["level"].asInt(0) to it["totalExpRequired"].asLong(0) } },
+                this.getAsJsonArray("levels").associate {
+                    it.asJsonObject.let { obj -> obj["level"].asInt(0) to obj["totalExpRequired"].asLong(0) }
+                },
             )
         }
     }

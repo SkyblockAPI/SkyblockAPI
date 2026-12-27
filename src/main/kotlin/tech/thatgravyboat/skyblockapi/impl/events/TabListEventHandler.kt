@@ -62,7 +62,7 @@ internal object TabListEventHandler {
 
     @Subscription(ServerChangeEvent::class)
     private fun onServerChange() {
-        widgets.entries.clearAnd { (widget, old) ->
+        widgets.entries.clearAnd { [widget, old] ->
             TabWidgetChangeEvent(widget, old, emptyList(), emptyList()).post()
         }
         TabListChangeEvent(tabList, emptyList()).post()
@@ -102,7 +102,7 @@ internal object TabListEventHandler {
             val stripped = line.stripped
             if (stripped.isBlank()) continue
 
-            val match = widgetRegexes.entries.firstNotNullOfOrNull { (widget, regex) ->
+            val match = widgetRegexes.entries.firstNotNullOfOrNull { [widget, regex] ->
                 regex.matchEntire(stripped)?.let { widget to it }
             }
 
@@ -120,7 +120,7 @@ internal object TabListEventHandler {
         }
         flushWidget()
 
-        widgetLines.forEach { (widget, data) ->
+        widgetLines.forEach { [widget, data] ->
             val section = data.first
             val matchResult = data.second
             val old = widgets[widget] ?: emptyList()

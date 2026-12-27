@@ -52,13 +52,7 @@ public abstract class LevelRendererMixin {
         if (deltaTracker == null) {
             return;
         }
-        new RenderWorldEvent.AfterEntities(
-            poseStack,
-            submitNodeStorage,
-            levelRenderState.cameraRenderState.pos,
-            levelRenderState.cameraRenderState.orientation,
-            deltaTracker.getGameTimeDeltaPartialTick(false)
-        ).post(SkyBlockAPI.getEventBus());
+        new RenderWorldEvent.AfterEntities(poseStack, submitNodeStorage).post(SkyBlockAPI.getEventBus());
     }
 
     @WrapOperation(
@@ -82,13 +76,7 @@ public abstract class LevelRendererMixin {
             return;
         }
         var poseStack = new PoseStack();
-        new RenderWorldEvent.AfterTranslucent(
-            poseStack,
-            submitNodeStorage,
-            levelRenderState.cameraRenderState.pos,
-            levelRenderState.cameraRenderState.orientation,
-            deltaTracker.getGameTimeDeltaPartialTick(false)
-        ).post(SkyBlockAPI.getEventBus());
+        new RenderWorldEvent.AfterTranslucent(poseStack, submitNodeStorage).post(SkyBlockAPI.getEventBus());
         checkPoseStack(poseStack);
     }
 

@@ -8,7 +8,8 @@ import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyIn
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.TrophyCaughtEvent
-import tech.thatgravyboat.skyblockapi.api.events.location.isle.TrophyFishCaughtEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.InventoryChangeEvent
@@ -22,6 +23,9 @@ import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
 import tech.thatgravyboat.skyblockapi.utils.regex.matchWhen
 import kotlin.math.max
+
+//? if < 26.4
+//import tech.thatgravyboat.skyblockapi.api.events.location.isle.TrophyFishCaughtEvent
 
 @Module
 public object TrophyFishingAPI {
@@ -49,23 +53,23 @@ public object TrophyFishingAPI {
     internal fun onChat(event: ChatReceivedEvent.Pre) {
         val content = event.text.trim()
         matchWhen(content) {
-            case(singleTrophyFishCaughtRegex, "type", "tier") { (type, tier) ->
+            case(singleTrophyFishCaughtRegex, "type", "tier") { [type, tier] ->
                 val fishTier = TrophyTier.valueOf(tier)
                 val type = TrophyFishType.getByDisplayName(type) ?: return@case
 
                 TrophyFishStorage.addCaught(type, fishTier)
-                @Suppress("DEPRECATION")
-                TrophyFishCaughtEvent(type, TrophyFishTier.valueOf(fishTier.name)).post()
+                //? if < 26.4
+                //@Suppress("DEPRECATION") TrophyFishCaughtEvent(type, TrophyFishTier.valueOf(fishTier.name)).post()
                 TrophyCaughtEvent.Fish(type, fishTier).post()
             }
-            case(multiTrophyFishCaughtRegex, "type", "tier", "amount") { (type, tier, amount) ->
+            case(multiTrophyFishCaughtRegex, "type", "tier", "amount") { [type, tier, amount] ->
                 val fishTier = TrophyTier.valueOf(tier)
                 val type = TrophyFishType.getByDisplayName(type) ?: return@case
                 val amount = amount.toIntOrNull() ?: return@case
 
                 TrophyFishStorage.addCaught(type, fishTier)
-                @Suppress("DEPRECATION")
-                TrophyFishCaughtEvent(type, TrophyFishTier.valueOf(fishTier.name), amount).post()
+                //? if < 26.4
+                //@Suppress("DEPRECATION") TrophyFishCaughtEvent(type, TrophyFishTier.valueOf(fishTier.name), amount).post()
                 TrophyCaughtEvent.Fish(type, fishTier, amount).post()
             }
         }
@@ -83,7 +87,7 @@ public object TrophyFishingAPI {
         val caught = mutableMapOf<TrophyTier, Int>()
         event.item.getRawLore().forEach {
             trophyFishDescription.match(it, "tier", "amount") { match ->
-                val (tierName) = match
+                val [tierName] = match
                 val amount = match["amount"] ?: "0"
                 val tier = TrophyTier.getByName(tierName)
                 caught[tier] = amount.toInt()
@@ -92,10 +96,10 @@ public object TrophyFishingAPI {
         TrophyFishStorage.setAmounts(byName, caught)
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    internal fun onPv(event: SkyBlockPvOpenedEvent) {
+    internal fun onPv(event: ProfileViewerEvent.Opened) {
         val obtained = event.member["trophy_fish"].asMap { key, value ->
             if (!value.isJsonPrimitive) null to 0
             else key to value.asInt(0)
@@ -125,14 +129,13 @@ public object TrophyFishingAPI {
     }
 
     //? if < 26.4 {
-    @Deprecated("Binary compatibility", level = DeprecationLevel.HIDDEN)
+    /*@Deprecated("Binary compatibility", level = DeprecationLevel.HIDDEN)
     @Suppress("DEPRECATION")
     public fun getCaught(type: TrophyFishType): Map<TrophyFishTier, Int> {
         return TrophyFishStorage.getCaught(type).map { TrophyFishTier.valueOf(it.key.name) to it.value }.toMap()
     }
-    //?}
 
-    @JvmName("getCaughtTiers")
+    @JvmName("getCaughtTiers")*///?}
     public fun getCaught(type: TrophyFishType): Map<TrophyTier, Int> {
         return TrophyFishStorage.getCaught(type)
     }

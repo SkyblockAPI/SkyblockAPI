@@ -6,10 +6,11 @@ import com.mojang.brigadier.suggestion.SuggestionProvider
 import me.owdding.ktcodecs.GenerateCodec
 import me.owdding.ktmodules.Module
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.repolib.api.RepoAPI
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.data.SkyBlockRarity
 import tech.thatgravyboat.skyblockapi.api.data.stored.AttributeStorage
 import tech.thatgravyboat.skyblockapi.api.datatype.DataTypes
@@ -18,6 +19,8 @@ import tech.thatgravyboat.skyblockapi.api.events.base.predicates.MustBeContainer
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.InventoryChangeEvent
@@ -32,7 +35,6 @@ import tech.thatgravyboat.skyblockapi.impl.tagkey.ItemTag
 import tech.thatgravyboat.skyblockapi.utils.codecs.CodecUtils
 import tech.thatgravyboat.skyblockapi.utils.codecs.IncludedCodecs
 import tech.thatgravyboat.skyblockapi.utils.command.mapped
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugComponent
 import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
 import tech.thatgravyboat.skyblockapi.utils.devutils.entries.DebugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.asInt
@@ -54,25 +56,29 @@ import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.TextBuilder.append
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
-import tech.thatgravyboat.skyblockapi.utils.toOld
 import kotlin.math.max
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
+
+//? if < 26.4 {
+/*import tech.thatgravyboat.skyblockapi.utils.toOld
 import tech.thatgravyboat.skyblockapi.utils.DebugToggle as OldDebugToggle
+*///?}
 
 @Module
 public data object AttributeAPI : ItemDebugCategory {
-    //? if < 26.4
-    @get:JvmName("debugToggle")
+    //? if < 26.4 {
+    /*@Suppress("ANNOTATION_TARGETS_NON_EXISTENT_ACCESSOR")
+    @get:JvmName("debugToggle")*///?}
     private val debugToggle: DebugToggle = debugToggle("attribute_api", "Adds debug information in both the hunting box and the attribute menu that shows stored data.")
     private val isDebugEnabled by debugToggle
 
     //? if < 26.4 {
-    @get:JvmName("getDebugToggle")
+    /*@get:JvmName("getDebugToggle")
     @Suppress("ObjectPropertyName", "DEPRECATION")
     @Deprecated("Should never have been public", level = DeprecationLevel.HIDDEN)
     public val _toggle: OldDebugToggle by lazy { debugToggle.toOld() }
-    //? }
+    *///? }
 
     private val attributeRarities = SkyBlockRarity.COMMON.rangeTo(SkyBlockRarity.LEGENDARY)
 
@@ -90,7 +96,9 @@ public data object AttributeAPI : ItemDebugCategory {
     private val syphonMoreRegex = attributeMenuGroup.create("more", "^Syphon (\\d+) more to level up!")
 
     private val huntingBoxGroup = inventoryGroup.group("hunting_box")
-    public val huntingBoxMenuRegex: Regex = huntingBoxGroup.create("title", "^(?:\\((?<currentPage>\\d+)/\\d+\\) )?Hunting Box$")
+
+    //~ if >= 26.4 'public val' -> 'internal val'
+    internal val huntingBoxMenuRegex: Regex = huntingBoxGroup.create("title", "^(?:\\((?<currentPage>\\d+)/\\d+\\) )?Hunting Box$")
     private val ownedRegex = huntingBoxGroup.create("owned", "^Owned: (?<amount>[\\d,.]+) Shards?$")
     private val attributeMaxedRegex = huntingBoxGroup.create("maxed", "^Attribute Maxed!$")
     private val levelRegex = huntingBoxGroup.create("level", "[IXV0-9]+")
@@ -121,8 +129,8 @@ public data object AttributeAPI : ItemDebugCategory {
 
     private val sentToHuntingBoxRegex = chatGroup.create("sent_to_hunting_box", "You sent (?<amount>an?|\\d+) (?<shard>.*? Shard)s? to your Hunting Box.")
 
-    private val fishingRegex = chatGroup.create("fishing", "^\uE025 .*? CATCH! You caught a (?<name>.*) Shard!$")
-    private val fishingMultipleRegex = chatGroup.create("fishing_multiple", "^\uE025 .*? CATCH! You caught (?<name>.*) Shard! x(?<amount>\\d+)$")
+    private val fishingRegex = chatGroup.create("fishing", "^${SkyBlockIcons.Stats.TREASURE_CHANCE} .*? CATCH! You caught (?:an?|an a) (?<name>.*) Shard!$")
+    private val fishingMultipleRegex = chatGroup.create("fishing_multiple", "^${SkyBlockIcons.Stats.TREASURE_CHANCE} .*? CATCH! You caught (?<name>.*) Shard! x(?<amount>\\d+)$")
 
     private val capturedRegex = chatGroup.create(
         "capture",
@@ -190,7 +198,7 @@ public data object AttributeAPI : ItemDebugCategory {
 
         val rawLore = event.item.getRawLore()
 
-        ownedRegex.anyMatch(rawLore, "amount") { (amount) ->
+        ownedRegex.anyMatch(rawLore, "amount") { [amount] ->
             val amount = amount.toIntValue()
             attributeData.owned = amount
         }
@@ -219,7 +227,7 @@ public data object AttributeAPI : ItemDebugCategory {
 
         when (event.slot.index) {
             FUSION_RESULT_AMOUNT -> {
-                deferredFusion.output = deferredFusion.output?.let { (id, amount) -> id to max(amount, event.item.count) }
+                deferredFusion.output = deferredFusion.output?.let { [id, amount] -> id to max(amount, event.item.count) }
                 return
             }
         }
@@ -248,7 +256,7 @@ public data object AttributeAPI : ItemDebugCategory {
     @Subscription
     @OnlyOnSkyBlock
     internal fun syphoned(event: ChatReceivedEvent.Pre) {
-        syphonedRegex.match(event.text, "amount", "name") { (amount, name) ->
+        syphonedRegex.match(event.text, "amount", "name") { [amount, name] ->
             val id = SkyBlockId.fromName(name) ?: return@match
             val amount = amount.toIntValue()
             addSyphonedAttributeAmount(id, amount)
@@ -263,41 +271,41 @@ public data object AttributeAPI : ItemDebugCategory {
     @OnlyOnSkyBlock
     internal fun chatShardGain(event: ChatReceivedEvent.Pre) {
         matchWhen(event.text) {
-            case(foundShardRegex, "amount", "name") { (amount, name) ->
+            case(foundShardRegex, "amount", "name") { [amount, name] ->
                 val actualAmount = if (amount.startsWith("a")) 1 else amount.filter { it.isDigit() }.toIntValue()
                 addOwnedAttributeAmountFromName(name, actualAmount)
             }
-            case(saltSingularRegex, "name") { (name) ->
+            case(saltSingularRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
-            case(saltMultipleRegex, "name", "amount") { (name, amount) ->
+            case(saltMultipleRegex, "name", "amount") { [name, amount] ->
                 addOwnedAttributeAmountFromName(name, amount)
             }
-            case(sentToHuntingBoxRegex, "amount", "shard") { (amount, shard) ->
+            case(sentToHuntingBoxRegex, "amount", "shard") { [amount, shard] ->
                 val actualAmount = if (amount.startsWith("a")) 1 else amount.filter { it.isDigit() }.toIntValue()
                 addOwnedAttributeAmountFromName(shard, actualAmount)
             }
-            case(sentToHuntingBoxRegex, "amount", "shard") { (amount, shard) ->
+            case(sentToHuntingBoxRegex, "amount", "shard") { [amount, shard] ->
                 val actualAmount = if (amount.startsWith("a")) 1 else amount.filter { it.isDigit() }.toIntValue()
                 addOwnedAttributeAmountFromName(shard, actualAmount)
             }
-            case(fishingRegex, "name") { (name) ->
+            case(fishingRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
-            case(fishingMultipleRegex, "name", "amount") { (name, amount) ->
+            case(fishingMultipleRegex, "name", "amount") { [name, amount] ->
                 addOwnedAttributeAmountFromName(name, amount)
             }
-            case(capturedRegex, "amount", "name") { (name, amount) ->
+            case(capturedRegex, "amount", "name") { [name, amount] ->
                 val actualAmount = if (amount.startsWith("a")) 1 else amount.filter { it.isDigit() }.toIntValue()
                 addOwnedAttributeAmountFromName(name, actualAmount)
             }
-            case(floorDropRegex, "name") { (name) ->
+            case(floorDropRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
-            case(givenRegex, "name") { (name) ->
+            case(givenRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
-            case(bossRegex, "name") { (name) ->
+            case(bossRegex, "name") { [name] ->
                 addOwnedAttributeAmountFromName(name)
             }
         }
@@ -336,7 +344,7 @@ public data object AttributeAPI : ItemDebugCategory {
     }
 
     internal fun addOwnedAttributeAmount(id: SkyBlockId, amount: Int) {
-        debugComponent(debugToggle) {
+        debugToggle.message {
             Text.of("Owned ") {
                 append(id.toItem().hoverName)
                 if (amount >= 0) {
@@ -357,7 +365,7 @@ public data object AttributeAPI : ItemDebugCategory {
     internal fun removeOwnedAttributeAmount(id: SkyBlockId, amount: Int) = addOwnedAttributeAmount(id, -amount)
 
     internal fun addSyphonedAttributeAmount(id: SkyBlockId, amount: Int) {
-        debugComponent(debugToggle) {
+        debugToggle.message {
             Text.of("Syphoned ") {
                 append(id.toItem().hoverName)
                 if (amount >= 0) {
@@ -411,13 +419,13 @@ public data object AttributeAPI : ItemDebugCategory {
             "reset id"(
                 StringArgumentType.string().mapped { id ->
                     if (!RepoAPI.isInitialized()) return@mapped null
-                    RepoAPI.attributes().attributes().values.find {
-                        listOf(it.id, it.shardId, it.attributeId).any { it.equals(id, true) }
+                    RepoAPI.attributes().attributes().values.find { attribute ->
+                        listOf(attribute.id, attribute.shardId, attribute.attributeId).any { it.equals(id, true) }
                     }
                 },
                 SuggestionProvider<FabricClientCommandSource> { _, builder ->
                     if (!RepoAPI.isInitialized()) return@SuggestionProvider builder.buildFuture()
-                    SharedSuggestionProvider.suggest(
+                    SuggestionContext.suggest(
                         buildSet {
                             for (value in _attributeMap.keys.mapNotNull { SkyBlockAttributesRepo.get(it.cleanId) }) {
                                 add(value.id.lowercase())
@@ -458,10 +466,10 @@ public data object AttributeAPI : ItemDebugCategory {
         }
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    context(event: SkyBlockPvOpenedEvent)
+    context(event: ProfileViewerEvent.Opened)
     internal fun udpateAttributes() {
         var hasLoadedAny = false
 
@@ -473,12 +481,12 @@ public data object AttributeAPI : ItemDebugCategory {
             key to element.asInt(0)
         } ?: emptyMap()
 
-        stacks.forEach { (key, amount) ->
+        stacks.forEach { [key, amount] ->
             val id = SkyBlockId.attribute(SkyBlockAttributesRepo.get(key)?.attributeId() ?: return@forEach)
             used.add(id)
             val data = getData(id)
             if (data.syphoned != amount && data.lastUpdated.since() >= 5.minutes) {
-                debugComponent(debugToggle) {
+                debugToggle.message {
                     Text.of("Set syphoned from pv ") {
                         append(id.toItem().hoverName)
                         append(" +$amount") { this.color = TextColor.GREEN }
@@ -500,7 +508,7 @@ public data object AttributeAPI : ItemDebugCategory {
             used.add(id)
             val data = getData(id)
             if (data.owned != amount && data.lastUpdated.since() >= 5.minutes) {
-                debugComponent(debugToggle) {
+                debugToggle.message {
                     Text.of("Set owned from pv ") {
                         append(id.toItem().hoverName)
                         append(" +$amount") { this.color = TextColor.GREEN }
@@ -542,11 +550,11 @@ private data class DeferredFusion(
     }
 
     fun submit() {
-        first?.let { (id, amount) -> AttributeAPI.removeOwnedAttributeAmount(id, amount) }
-        second?.let { (id, amount) -> AttributeAPI.removeOwnedAttributeAmount(id, amount) }
-        output?.let { (id, amount) -> AttributeAPI.addOwnedAttributeAmount(id, amount) }
+        first?.let { [id, amount] -> AttributeAPI.removeOwnedAttributeAmount(id, amount) }
+        second?.let { [id, amount] -> AttributeAPI.removeOwnedAttributeAmount(id, amount) }
+        output?.let { [id, amount] -> AttributeAPI.addOwnedAttributeAmount(id, amount) }
         if (doubleOutput) {
-            output?.let { (id, amount) -> AttributeAPI.addOwnedAttributeAmount(id, amount) }
+            output?.let { [id, amount] -> AttributeAPI.addOwnedAttributeAmount(id, amount) }
         }
     }
 }
@@ -559,7 +567,7 @@ public data class AttributeData(
     var lastUpdated: Instant = Instant.DISTANT_PAST,
 ) {
     //~ if >= 26.4 'public' -> 'internal'
-    public fun updated() {
+    internal fun updated() {
         lastUpdated = currentInstant()
     }
 

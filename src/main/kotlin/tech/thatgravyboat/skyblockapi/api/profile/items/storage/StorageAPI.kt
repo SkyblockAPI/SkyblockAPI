@@ -6,6 +6,8 @@ import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.data.stored.PlayerStorageStorage
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerEvent
+import tech.thatgravyboat.skyblockapi.api.events.remote.ProfileViewerRequired
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvOpenedEvent
 import tech.thatgravyboat.skyblockapi.api.events.remote.SkyBlockPvRequired
 import tech.thatgravyboat.skyblockapi.api.events.screen.ContainerInitializedEvent
@@ -48,13 +50,13 @@ public object StorageAPI {
     @Subscription
     internal fun onInventoryLoad(event: ContainerInitializedEvent) {
         val size = McScreen.asMenu?.menu?.slots?.size?.let { it - 36 } ?: return
-        enderchestRegex.match(event.title, "page") { (page) ->
+        enderchestRegex.match(event.title, "page") { [page] ->
             val pageId = page.toIntValue().takeIf { it > 0 } ?: return@match
             val items = event.itemStacks.take(size).drop(9)
             PlayerStorageStorage.setEnderchest(PlayerStorageInstance(pageId - 1, items.toMutableList()))
         }
 
-        backpackRegex.match(event.title, "page") { (page) ->
+        backpackRegex.match(event.title, "page") { [page] ->
             val pageId = page.toIntValue().takeIf { it > 0 } ?: return@match
             val items = event.itemStacks.take(size).drop(9)
             PlayerStorageStorage.setBackpack(PlayerStorageInstance(pageId - 1, items.toMutableList()))
@@ -74,14 +76,14 @@ public object StorageAPI {
         if (event.isInTopRow) return
         val index = event.slot.index
 
-        enderchestRegex.match(event.title, "page") { (page) ->
+        enderchestRegex.match(event.title, "page") { [page] ->
             val pageId = page.toIntValue().takeIf { it > 0 } ?: return@match
             val instance = PlayerStorageStorage.enderchests.find { it.index == pageId - 1 } ?: return@match
             instance.items.setAt(index - 9, event.item)
             PlayerStorageStorage.setEnderchest(instance)
         }
 
-        backpackRegex.match(event.title, "page") { (page) ->
+        backpackRegex.match(event.title, "page") { [page] ->
             val pageId = page.toIntValue().takeIf { it > 0 } ?: return@match
             val instance = PlayerStorageStorage.backpacks.find { it.index == pageId - 1 } ?: return@match
             instance.items.setAt(index - 9, event.item)
@@ -97,10 +99,10 @@ public object StorageAPI {
         }
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    private fun SkyBlockPvOpenedEvent.parseEnderChest() {
+    private fun ProfileViewerEvent.Opened.parseEnderChest() {
         val rawEnderchestData = member.getPath("inventory.ender_chest_contents") as? JsonObject ?: return
         val enderchestData = rawEnderchestData.parseInvData().takeUnless { it.isEmpty() } ?: return
         val enderchest = enderchestData.chunked(45)
@@ -117,12 +119,12 @@ public object StorageAPI {
         }
     }
 
-    @OptIn(SkyBlockPvRequired::class)
+    @OptIn(ProfileViewerRequired::class)
     @Subscription
     @OnlyOnSkyBlock
-    private fun SkyBlockPvOpenedEvent.parseBackPacks() {
+    private fun ProfileViewerEvent.Opened.parseBackPacks() {
         val rawBackPackData = member.getPath("inventory.backpack_contents") as? JsonObject ?: return
-        rawBackPackData.entrySet().forEach { (index, json) ->
+        rawBackPackData.entrySet().forEach { [index, json] ->
             val index = index.toIntValue()
             val lastUpdate = backpacks.find { it.index == index }?.lastUpdated
             val isInvalid = lastUpdate?.since()?.let { it < PvLoadingHelper.timeToLive } == true

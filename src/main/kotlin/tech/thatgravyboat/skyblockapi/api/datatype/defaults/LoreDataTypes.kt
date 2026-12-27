@@ -39,7 +39,7 @@ public object LoreDataTypes {
 
     public val FUEL: DataType<Pair<Int, Int>> = DataType.of("fuel") { ctx, _ ->
         var output: Pair<Int, Int>? = null
-        fuelRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "fuel", "max") { (fuel, max) ->
+        fuelRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "fuel", "max") { [fuel, max] ->
             output = fuel.parseFormattedInt() to max.parseFormattedInt()
         }
         output
@@ -47,7 +47,7 @@ public object LoreDataTypes {
 
     public val SNOWBALLS: DataType<Pair<Int, Int>> = DataType.of("snowballs") { ctx, _ ->
         var output: Pair<Int, Int>? = null
-        snowballsRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "snowballs", "max") { (snowballs, max) ->
+        snowballsRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "snowballs", "max") { [snowballs, max] ->
             output = snowballs.parseFormattedInt() to max.parseFormattedInt()
         }
         output
@@ -58,8 +58,8 @@ public object LoreDataTypes {
         var outputMana: Int? = null
 
         for (lore in ctx[ResolutionContext.Resolver.RAW_LORE]) {
-            rightClickAbilityRegex.match(lore, "ability") { (ability) -> outputAbility = ability }
-            if (outputAbility != null && manaCostRegex.match(lore, "mana") { (mana) -> outputMana = mana.parseFormattedInt() }) break
+            rightClickAbilityRegex.match(lore, "ability") { [ability] -> outputAbility = ability }
+            if (outputAbility != null && manaCostRegex.match(lore, "mana") { [mana] -> outputMana = mana.parseFormattedInt() }) break
         }
 
         if (outputAbility != null && outputMana != null) outputAbility to outputMana else null
@@ -70,8 +70,8 @@ public object LoreDataTypes {
         var outputDuration: Duration? = null
 
         for (lore in ctx[ResolutionContext.Resolver.RAW_LORE]) {
-            rightClickAbilityRegex.match(lore, "ability") { (ability) -> outputAbility = ability }
-            if (outputAbility != null && cooldownRegex.match(lore, "cooldown") { (cooldown) -> outputDuration = cooldown.toLongValue().seconds }) break
+            rightClickAbilityRegex.match(lore, "ability") { [ability] -> outputAbility = ability }
+            if (outputAbility != null && cooldownRegex.match(lore, "cooldown") { [cooldown] -> outputDuration = cooldown.toLongValue().seconds }) break
         }
 
         if (outputAbility != null && outputDuration != null) outputAbility to outputDuration else null
@@ -115,8 +115,8 @@ public object LoreDataTypes {
     }
 
     public val CATEGORY: DataType<SkyBlockCategory> = DataType.of("category") { ctx, stack ->
-        getRarityLine(stack, ctx)?.let { line ->
-            line.first.removePrefix(line.second.displayName.uppercase()).trim().ifBlank { null }
+        getRarityLine(stack, ctx)?.let { [line, rarity] ->
+            line.removePrefix(rarity.displayName.uppercase()).trim().ifBlank { null }
         }?.let { SkyBlockCategory.create(it, parseModifier = true) }
             // pets inside inventories don't have the rarity/category line
             ?: if (ctx[ResolutionContext.Resolver.PET_DATA] != null) SkyBlockCategory.PET else null
@@ -126,7 +126,7 @@ public object LoreDataTypes {
         if (ctx[ResolutionContext.Resolver.ID] != "DUNGEONBREAKER") return@of null
 
         var output: Pair<Int, Int>? = null
-        dungeonBreakerRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "current", "max") { (current, max) ->
+        dungeonBreakerRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "current", "max") { [current, max] ->
             output = current.parseFormattedInt() to max.parseFormattedInt()
         }
         output
@@ -134,7 +134,7 @@ public object LoreDataTypes {
 
     public val WATER_LEVEL: DataType<Pair<Int, Int>> = DataType.of("water_level") { ctx, _ ->
         var output: Pair<Int, Int>? = null
-        waterRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "current", "max") { (current, max) ->
+        waterRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "current", "max") { [current, max] ->
             output = current.parseFormattedInt() to max.parseFormattedInt()
         }
         output
@@ -144,7 +144,7 @@ public object LoreDataTypes {
         if (ctx[ResolutionContext.Resolver.ID] != "ARROW_SWAPPER") return@of null
 
         var output: SkyBlockId? = null
-        selectedArrowRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "type") { (type) ->
+        selectedArrowRegex.anyMatch(ctx[ResolutionContext.Resolver.RAW_LORE], "type") { [type] ->
             output = SkyBlockId.fromName(type, dropLast = false)
         }
         output

@@ -51,7 +51,7 @@ public class InventoryPredicates : EventPredicateProvider {
                 return@predicate true
             }
 
-            val (title, isPlayer) = when (event) {
+            val [title, isPlayer] = when (event) {
                 is InventoryChangeEvent -> event.title to event.isInPlayerInventory
                 is ContainerInitializedEvent -> event.title to false
                 else -> return@predicate true

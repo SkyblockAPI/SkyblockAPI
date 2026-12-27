@@ -56,8 +56,8 @@ public class EventBus {
 
     // We don't provide an `instance` of the class here, so it doesn't check if the method passed is part of a super class
     public fun unregisterMethod(method: Method) {
-        val (_, event) = getEventData(method) ?: return
-        event.forEach {
+        (val events) = getEventData(method) ?: return
+        events.forEach {
             unregisterMethodInternal(method, it)
         }
     }
@@ -78,9 +78,9 @@ public class EventBus {
     } as EventHandler<T>
 
     private fun unregisterMethod(method: Method, instance: Any) {
-        val (options, event) = getEventData(method) ?: return
+        (val options, val events) = getEventData(method) ?: return
         if (!options.inherited && method.declaringClass != instance.javaClass) return
-        event.forEach {
+        events.forEach {
             unregisterMethodInternal(method, it)
         }
     }
@@ -92,7 +92,7 @@ public class EventBus {
     }
 
     private fun registerMethod(method: Method, instance: Any) {
-        val (options, events) = getEventData(method) ?: return
+        (val options, val events) = getEventData(method) ?: return
         if (!options.inherited && method.declaringClass != instance.javaClass) return
         DebugEvents.tryWarn(method)
 

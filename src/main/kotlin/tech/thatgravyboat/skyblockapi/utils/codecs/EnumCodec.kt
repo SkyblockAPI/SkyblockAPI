@@ -7,8 +7,8 @@ import com.mojang.serialization.DynamicOps
 
 public class EnumCodec<T> private constructor(private val codec: Codec<T>) : Codec<T> {
 
-    override fun <T1 : Any?> encode(input: T, ops: DynamicOps<T1>?, prefix: T1): DataResult<T1> = codec.encode(input, ops, prefix)
-    override fun <T1 : Any?> decode(ops: DynamicOps<T1>?, input: T1): DataResult<Pair<T, T1>> = codec.decode(ops, input)
+    override fun <T1> encode(input: T, ops: DynamicOps<T1>?, prefix: T1): DataResult<T1> = codec.encode(input, ops, prefix)
+    override fun <T1> decode(ops: DynamicOps<T1>?, input: T1): DataResult<Pair<T, T1>> = codec.decode(ops, input)
 
     public companion object {
 

@@ -9,6 +9,7 @@ import net.minecraft.network.chat.ComponentSerialization
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
+import tech.thatgravyboat.skyblockapi.generated.CodecUtils
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.helpers.McScreen
 import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils
@@ -20,7 +21,6 @@ import tech.thatgravyboat.skyblockapi.utils.text.CommonText
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.Text.imitateServerMessage
 import tech.thatgravyboat.skyblockapi.utils.text.Text.send
-import tech.thatgravyboat.skyblockapi.utils.text.Text.sendWithPrefix
 import tech.thatgravyboat.skyblockapi.utils.text.TextColor
 import tech.thatgravyboat.skyblockapi.utils.text.TextProperties.stripped
 import tech.thatgravyboat.skyblockapi.utils.text.TextStyle.color
@@ -65,6 +65,11 @@ public object DebugChat {
         it.second.id == uuid
     }?.second
 
+    /**
+     * Allows parsing a list of component JSONs and a singular JSON at the same time
+     */
+    private val COMPONENT_LIST_CODEC = CodecUtils.compactList<Component>()
+
     @Subscription(receiveCancelled = true)
     internal fun onMessageFirst(event: ChatReceivedEvent.Pre) {
         if (sentComponent == event.component) {
@@ -75,13 +80,13 @@ public object DebugChat {
         while (messages.size > maxMessages) messages.removeFirst()
     }
 
-    @Subscription(receiveCancelled = true)
+    @Subscription
     internal fun onMessageCancelled(event: ChatReceivedEvent.Cancelled) {
         val entry = getStored(event) ?: return
         entry.cancelled = true
     }
 
-    @Subscription(receiveCancelled = true)
+    @Subscription
     internal fun onMessagePost(event: ChatReceivedEvent.Post) {
         val entry = getStored(event) ?: return
         if (entry.original != event.component) {
@@ -95,15 +100,14 @@ public object DebugChat {
             val screen = DebugScreen(
                 "Messages",
                 messages,
-                asSearch = { it.original.stripped + (it.modified?.stripped ?: "") },
-                display = { chat ->
-                    val original = chat.original
-                    val current = chat.modified ?: chat.original
+                asSearch = { (val original, val modified) -> original.stripped + (modified?.stripped ?: "") },
+                display = { (val original, val modified, val cancelled) ->
+                    val current = modified ?: original
 
                     Text.join(
-                        if (chat.cancelled) Text.of("❌", TextColor.RED) else null,
-                        if (chat.modified != null) Text.of("✎", TextColor.YELLOW) else null,
-                        if (chat.modified != null) Text.join(original, Text.of("->", TextColor.GRAY), current, separator = CommonText.SPACE) else current,
+                        if (cancelled) Text.of("❌", TextColor.RED) else null,
+                        if (modified != null) Text.of("✎", TextColor.YELLOW) else null,
+                        if (modified != null) Text.join(original, Text.of("->", TextColor.GRAY), current, separator = CommonText.SPACE) else current,
                         separator = CommonText.SPACE,
                     )
                 },
@@ -115,9 +119,9 @@ public object DebugChat {
                         "Ctrl-Click to copy the Legacy Codes String",
                     )
                 },
-                onClicked = { chat ->
-                    val message = chat.modified ?: chat.original
-                    val (content, title) = when {
+                onClicked = { (val original, val modified) ->
+                    val message = modified ?: original
+                    val [content, title] = when {
                         McScreen.isAltDown -> message.toJson(ComponentSerialization.CODEC).toPrettyString() to "Component"
                         McScreen.isShiftDown -> message.splitLines()
                             .joinToString { it.toJson(ComponentSerialization.CODEC).toPrettyString() } to "Component Lines"
@@ -138,27 +142,29 @@ public object DebugChat {
         }
         event.registerWithCallback("message") {
             val clipboard = McClient.clipboard.takeUnless { it.isEmpty() } ?: return@registerWithCallback
-            val component = runCatching {
-                JsonParser.parseString(clipboard).toData(ComponentSerialization.CODEC)
-            }.getOrNull() ?: LegacyTextFixer.parse(clipboard)
+            val components = runCatching {
+                JsonParser.parseString(clipboard).toData(COMPONENT_LIST_CODEC)
+            }.getOrNull() ?: listOf(LegacyTextFixer.parse(clipboard))
 
-            Text.of {
-                append("<< ")
-                append(component)
-            }.send()
-            sentComponent = component
-            component.imitateServerMessage()
-            val message = getStored(sentMessage)
-            sentMessage = null
+            components.forEach { component ->
+                Text.of {
+                    append("<< ")
+                    append(component)
+                }.send()
+                sentComponent = component
+                component.imitateServerMessage()
+                val message = getStored(sentMessage)
+                sentMessage = null
 
-            if (message == null) return@registerWithCallback
-            if (message.cancelled) {
-                Text.sendDebug("Chat event cancelled!") {
-                    color = TextColor.RED
+                if (message == null) return@registerWithCallback
+                if (message.cancelled) {
+                    Text.sendDebug("Chat event cancelled!") {
+                        color = TextColor.RED
+                    }
                 }
-            }
-            if (message.modified != null) {
-                Text.sendDebug("Chat event modified!")
+                if (message.modified != null) {
+                    Text.sendDebug("Chat event modified!")
+                }
             }
         }
     }

@@ -2,7 +2,7 @@ package tech.thatgravyboat.skyblockapi.api.area.mining.mineshaft
 
 import tech.thatgravyboat.skyblockapi.utils.extentions.toFormattedName
 
-public enum class MineshaftType(public val id: String) {
+public enum class MineshaftType(public val id: String, public val hasVariants: Boolean = true) {
     TOPAZ("TOPA"),
     SAPPHIRE("SAPP"),
     AMETHYST("AMET"),
@@ -19,7 +19,7 @@ public enum class MineshaftType(public val id: String) {
     PERIDOT("PERI"),
     JASPER("JASP"),
     OPAL("OPAL"),
-    LITTLE("LITT")
+    LITTLE("LITT", false)
     ;
 
     private val string = toFormattedName()

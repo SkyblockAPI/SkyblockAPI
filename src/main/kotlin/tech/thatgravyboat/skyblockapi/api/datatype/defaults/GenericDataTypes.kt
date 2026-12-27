@@ -4,6 +4,7 @@ import com.google.gson.JsonObject
 import me.owdding.ktmodules.Module
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.nbt.NbtAccounter
 import net.minecraft.nbt.NbtIo
 import net.minecraft.world.item.Item
@@ -90,11 +91,11 @@ public object GenericDataTypes {
     }
 
     //? if < 26.4 {
-    @Deprecated("All enrichments are now in theory strength", ReplaceWith("HAS_ENRICHMENT"))
+    /*@Deprecated("All enrichments are now in theory strength", ReplaceWith("HAS_ENRICHMENT"))
     public val ENRICHMENT: DataType<SkyBlockId> = DataType.of("enrichment") {
         val id = it.unsafeTag?.getStringOrNull("talisman_enrichment") ?: return@of null
         SkyBlockId.item("talisman_enrichment_$id")
-    }//?}
+    }*///?}
     public val GILDED_GIFTED_COINS: DataType<Long> = DataType.simple("gilded_gifted_coins")
     public val THUNDER_CHARGE: DataType<Int> = DataType.simple("thunder_charge")
     public val PELTS_EARNED: DataType<Long> = DataType.simple("pelts_earned")
@@ -160,9 +161,9 @@ public object GenericDataTypes {
     }*///?}
 
     public val BOOSTER_TIERS: DataType<Map<String, Int>> = DataType.of("booster_tiers") {
-        it.unsafeTag?.getCompound("booster_tiers")?.getOrNull()?.entrySet()?.associate { (k, v) ->
+        it.unsafeTag?.getCompound("booster_tiers")?.getOrNull()?.entrySet()?.associate { [k, v] ->
             k to v.asInt().getOrElse { 0 }
-        } ?: emptyMap()
+        }.orEmpty()
     }
 
     public val WET_BOOK: DataType<Int> = DataType.simple("wet_book", "wet_book_count")
@@ -175,8 +176,8 @@ public object GenericDataTypes {
         DataType.of("visible_item") { it.get(DataComponents.ITEM_MODEL)?.let(BuiltInRegistries.ITEM::getOptional)?.getOrNull() }
     public val CLEAN_NAME: DataType<String> = DataType.of("clean_name") { it.hoverName.stripped }
 
-    public val VINYLS: DataType<List<SkyBlockId>> = DataType.of("vinyls") {
-        val map = it.unsafeTag?.getCompoundOrEmpty("vinyls")?.takeUnless { it.isEmpty } ?: return@of null
+    public val VINYLS: DataType<List<SkyBlockId>> = DataType.of("vinyls") { item ->
+        val map = item.unsafeTag?.getCompoundOrEmpty("vinyls")?.takeUnless { it.isEmpty } ?: return@of null
         map.values().mapNotNull { it.asString()?.map(SkyBlockId::item)?.getOrNull() }
     }
 
@@ -188,13 +189,36 @@ public object GenericDataTypes {
     public val DOWSING_MODE: DataType<String> = DataType.simple("dowsing_mode")
     public val HONEY_POT_USES: DataType<Int> = DataType.simple("honey_pot_uses")
 
-    public val CAKE_BAG_YEARS: DataType<List<Int>> = DataType.of("cake_bag_years") {
-        val thing = it.unsafeTag?.getList("new_year_cake_bag_data")?.getOrNull() ?: return@of null
-        val bytes = thing.map { it.asByte().getOrNull() ?: return@of null }.toByteArray()
+    public val CAKE_BAG_ITEMS: DataType<List<ItemStack>> = DataType.of("cake_bag_items") { item -> item.getItemList("new_year_cake_bag_data") }
+    public val CAKE_BAG_YEARS: DataType<List<Int>> = DataType.of("cake_bag_years") { item ->
+        item.getItemList("new_year_cake_bag_data")?.mapNotNull { it.unsafeTag?.getIntOrNull("new_years_cake") }?.ifEmpty { null }
+    }
+
+    public val BUILDER_RULER_CONTENT: DataType<CompoundTag> = DataType.of("builder_ruler_content") { item -> item.getItemCompound("builder's_ruler_data") }
+    public val BUILDER_RULER_ITEMS: DataType<List<ItemStack>> = DataType.of("builder_ruler_items") { item -> item.getItemList("builder's_ruler_data") }
+
+    public val BUILDER_WAND_CONTENT: DataType<CompoundTag> = DataType.of("builder_wand_content") { item -> item.getItemCompound("builder's_wand_data") }
+    public val BUILDER_WAND_ITEMS: DataType<List<ItemStack>> = DataType.of("builder_wand_items") { item -> item.getItemList("builder's_wand_data") }
+
+
+    public val BASKET_OF_SEEDS_CONTENT: DataType<CompoundTag> = DataType.of("basket_of_seeds_content") { item -> item.getItemCompound("basket_of_seeds_data") }
+    public val BASKET_OF_SEEDS_ITEMS: DataType<List<ItemStack>> = DataType.of("basket_of_seeds_items") { item -> item.getItemList("basket_of_seeds_data") }
+
+    public val NETHER_WART_POUCH_CONTENT: DataType<CompoundTag> =
+        DataType.of("nether_wart_pouch_content") { item -> item.getItemCompound("nether_wart_pouch_data") }
+    public val NETHER_WART_POUCH_ITEMS: DataType<List<ItemStack>> =
+        DataType.of("nether_wart_pouch_items") { item -> item.getItemList("nether_wart_pouch_data") }
+
+    private fun ItemStack.getItemCompound(key: String): CompoundTag? {
+        val bytes = unsafeTag?.getList(key)?.getOrNull()?.mapNotNull { it.asByte().getOrNull() }?.toByteArray()
+            ?: unsafeTag?.getByteArray(key)?.getOrNull()
+            ?: return null
         val tag = NbtIo.readUnnamedTag(DataInputStream(GZIPInputStream(ByteArrayInputStream(bytes))), NbtAccounter.unlimitedHeap())
 
-        tag.asCompound().getOrNull()?.parseV0Data()?.mapNotNull { it.unsafeTag?.getIntOrNull("new_years_cake") }?.ifEmpty { null }
+        return tag.asCompound().getOrNull()
     }
+
+    private fun ItemStack.getItemList(key: String): List<ItemStack>? = getItemCompound(key)?.parseV0Data()?.ifEmpty { null }
 
     private fun getFishingRodPartDataType(name: String) = DataType.of(name) {
         val tag = it.unsafeTag?.getObjectOrNull(name) ?: return@of null

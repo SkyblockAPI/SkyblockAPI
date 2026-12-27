@@ -1,6 +1,7 @@
 package tech.thatgravyboat.skyblockapi.api.location
 
 import me.owdding.ktcodecs.GenerateCodec
+import me.owdding.ktmodules.Module
 import net.minecraft.core.BlockPos
 import net.minecraft.resources.Identifier
 import net.minecraft.world.entity.Entity
@@ -31,6 +32,7 @@ public data class SkyBlockBiome(val biome: Identifier) {
 }
 
 @Suppress("unused")
+@Module
 public object SkyBlockBiomes : RegisterableValues<SkyBlockBiome>() {
 
     override val name: String = "biome"
@@ -70,6 +72,12 @@ public object SkyBlockBiomes : RegisterableValues<SkyBlockBiome>() {
 
     // COMBAT
     public val SPIDERS_DEN: SkyBlockBiome = register("spiders_den")
+
+    // DEEP CAVERNS
+    public val LAPIS_RESERVE: SkyBlockBiome = register("lapis_reserve")
+    public val PIGLINS_DEN: SkyBlockBiome = register("piglins_den")
+    public val SLIMEHILL: SkyBlockBiome = register("slimehill")
+    public val DIAMOND_RESERVE: SkyBlockBiome = register("diamond_reserve")
 
     // Unused biome which seem to be originally planned as like Park
     public val BOG: SkyBlockBiome = register("bog")

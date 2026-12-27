@@ -21,7 +21,7 @@ public object MiningEventsAPI {
         if (event.removed.any { eventsRegex.matches(it) }) {
             this.event = null
         } else if (this.event == null) {
-            eventsRegex.anyMatch(event.added, "event") { (event) ->
+            eventsRegex.anyMatch(event.added, "event") { [event] ->
                 this.event = when (event.lowercase()) {
                     "raffle" -> RaffleMiningEvent()
                     "goblin raid" -> GoblinRaidEvent()

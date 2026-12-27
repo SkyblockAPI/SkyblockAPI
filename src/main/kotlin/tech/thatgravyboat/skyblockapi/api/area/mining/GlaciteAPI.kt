@@ -45,7 +45,7 @@ public object GlaciteAPI {
 
     @Subscription
     internal fun onScoreboardUpdate(event: ScoreboardUpdateEvent) {
-        val coldFound = coldRegex.anyMatch(event.added, "cold") { (cold) ->
+        val coldFound = coldRegex.anyMatch(event.added, "cold") { [cold] ->
             this.cold = cold.toIntValue()
         }
 

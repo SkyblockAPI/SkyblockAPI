@@ -38,12 +38,12 @@ public object SkillExpAPI {
         if (!event.isInMainPart) return
         if (event.isSkyBlockFiller) return
 
-        itemNameRegex.match(event.item.cleanName, "name", "level") { (name, level) ->
+        itemNameRegex.match(event.item.cleanName, "name", "level") { [name, level] ->
             val skill = HypixelSkillAPI.Skill.getByName(name) ?: return@match
             val level = level.parseRomanOrArabic()
             if (level <= 0) return@match
 
-            itemLoreXpRegex.anyMatch(event.item.getRawLore(), "current") { (current) ->
+            itemLoreXpRegex.anyMatch(event.item.getRawLore(), "current") { [current] ->
                 val xp = if (skill.data.maxLevel == level) {
                     current.toFloatValue()
                 } else {
@@ -92,7 +92,7 @@ public object SkillExpAPI {
         event.register("skill") {
             thenCallback("list") {
                 val skills = SkillExpStorage.data?.exp ?: return@thenCallback Text.of("No skill data found.").send()
-                skills.entries.sortedByDescending { it.value }.forEach { (skill, xp) ->
+                skills.entries.sortedByDescending { it.value }.forEach { [skill, xp] ->
                     val level = skill.data.getLevelForExp(xp.toLong())
                     Text.of("${skill.name}: Level $level (${xp.toFormattedString()} XP)").send()
                 }

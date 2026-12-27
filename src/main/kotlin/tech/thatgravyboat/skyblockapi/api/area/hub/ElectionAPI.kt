@@ -16,7 +16,6 @@ import tech.thatgravyboat.skyblockapi.api.data.stored.StoredMayor
 import tech.thatgravyboat.skyblockapi.api.environmental.SkyBlockInstant
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.InventoryTitle
-import tech.thatgravyboat.skyblockapi.api.events.base.predicates.MustBeContainer
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.TimePassed
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.info.MayorChangeEvent
@@ -118,7 +117,7 @@ public object ElectionAPI {
             SkyBlockAPI.info("Ignoring Election data from storage due to debug properties.")
             return false
         }
-        for ((id, perk) in MayorPerks.perksMap) {
+        for ([id, perk] in MayorPerks.perksMap) {
             val description = ElectionStorage.getPerkDescription(id) ?: continue
             perk.description = description
         }
@@ -201,28 +200,28 @@ public object ElectionAPI {
 
     private fun handleResponse(response: ElectionJson?): Boolean {
         rawData = response
-        val mayor = response?.mayor ?: return false
+        (val name, val perks, val minister) = response?.mayor ?: return false
 
-        val newMayor = MayorCandidates.register(mayor.name)
+        val newMayor = MayorCandidates.register(name)
         if (newMayor == this.mayor) return false
 
         this.mayor = newMayor
         val storedMayor = StoredMayor.of(newMayor)
 
-        val newMinister = mayor.minister?.name?.let(MayorCandidates::register)
+        val newMinister = minister?.name?.let(MayorCandidates::register)
         this.minister = newMinister
 
 
         MayorPerks.reset()
-        mayor.perks.forEach {
+        perks.forEach {
             val perk = handlePerk(newMayor, it)
             storedMayor.perks.add(perk.id)
         }
         ElectionStorage.storedMayor = storedMayor
 
-        if (newMinister != null && mayor.minister.perk != null) {
+        if (newMinister != null && minister.perk != null) {
             val storedMinister = StoredMayor.of(newMinister)
-            val perk = handlePerk(newMinister, mayor.minister.perk)
+            val perk = handlePerk(newMinister, minister.perk)
             storedMinister.perks.add(perk.id)
             ElectionStorage.storedMinister = storedMinister
         } else {
@@ -251,7 +250,7 @@ public object ElectionAPI {
         if (!MayorPerks.PERKPOCALYPSE.active) return
         val jerryInfo = currentJerryCandidate
         if (jerryInfo != null) {
-            val (extraMayor, expireTime) = jerryInfo
+            val [extraMayor, expireTime] = jerryInfo
             if (expireTime.isInFuture()) return
             extraMayor.clearAllPerks()
             currentJerryCandidate = null
@@ -267,7 +266,6 @@ public object ElectionAPI {
 
     @Subscription
     @InventoryTitle("Calendar and Events")
-    @MustBeContainer
     private fun ContainerInitializedEvent.onInventory() {
         if (lastEvaluatedExtraJerry.since() < 10.seconds) return
         lastEvaluatedExtraJerry = currentInstant()
@@ -386,7 +384,7 @@ public object ElectionAPI {
         field(::minister, description = minister.hoverComponent())
         field(::nextElection)
 
-        currentJerryCandidate?.let { (jerryCandidate, jerryCandidateExpireTime) ->
+        currentJerryCandidate?.let { [jerryCandidate, jerryCandidateExpireTime] ->
             field("jerryCandidate", jerryCandidate, description = jerryCandidate.hoverComponent())
             field("jerryCandidateExpireTime", jerryCandidateExpireTime)
         } ?: field("jerryCandidate", null)

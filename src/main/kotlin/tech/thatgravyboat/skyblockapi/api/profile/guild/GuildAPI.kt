@@ -11,7 +11,6 @@ import tech.thatgravyboat.skyblockapi.api.events.misc.PlayerCacheUpdate
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
 import tech.thatgravyboat.skyblockapi.api.events.time.TickEvent
 import tech.thatgravyboat.skyblockapi.helpers.McClient
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugString
 import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
 import tech.thatgravyboat.skyblockapi.utils.extentions.since
@@ -19,7 +18,7 @@ import tech.thatgravyboat.skyblockapi.utils.regex.CommonRegexes
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.findAll
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
-import tech.thatgravyboat.skyblockapi.utils.regex.component.findOrNull
+import tech.thatgravyboat.skyblockapi.utils.regex.component.find
 import tech.thatgravyboat.skyblockapi.utils.regex.component.toComponentRegex
 import tech.thatgravyboat.skyblockapi.utils.regex.findWhen
 import tech.thatgravyboat.skyblockapi.utils.text.Text
@@ -132,7 +131,7 @@ public object GuildAPI {
         }
 
         val current = mutableSetOf<String>()
-        guildMemberRegex.findAll(text, "name") { (name) ->
+        guildMemberRegex.findAll(text, "name") { [name] ->
             current.add(name)
         }
         if (current.isEmpty()) return
@@ -141,19 +140,14 @@ public object GuildAPI {
         currentGuildListMessageMembers.addAll(current)
     }
 
-    // replace this with the actual kotlin function when that gets added in kotlin 2.5
-    private inline fun Boolean.onTrue(action: () -> Unit) {
-        if (this) action()
-    }
-
-    private inline fun debugMessage(message: () -> String) = debugString(debug, message)
+    private inline fun debugMessage(message: () -> String) = debug.message(message)
 
 
     @Subscription(receiveCancelled = true)
     private fun onChat(event: ChatReceivedEvent.Pre) {
         val text = event.text
 
-        guildNameRegex.match(text, "name") { (name) ->
+        guildNameRegex.match(text, "name") { [name] ->
             GuildStorage.setGuildName(name)
             debugMessage { "Guild name: '$name', starting guild list message" }
             // the guild name is always the first message in the `/guild list` message
@@ -169,19 +163,19 @@ public object GuildAPI {
             return
         }
 
-        guildMessageRegex.findOrNull(event.component, "name") { (name) ->
+        guildMessageRegex.find(event.component, "name") { [name] ->
             val username = name.stripped
-            val uuid = CommonRegexes.getUuidFromViewProfile(name) ?: return@findOrNull
-            val (_, updated) = GuildStorage.ensureMemberAdded(username, uuid)
+            val uuid = CommonRegexes.getUuidFromViewProfile(name) ?: return@find
+            val [_, updated] = GuildStorage.ensureMemberAdded(username, uuid)
             if (updated) debugMessage { "Added/Updated member: $name [uuid: $uuid]" }
             else debugMessage { "Member already exists: $name [uuid: $uuid]" }
             PlayerCacheStorage.updatePlayer(uuid, username)
-        } ?: return
+        }.onTrue { return }
 
         findWhen(text) {
-            case(guildOnlineJoinLeaveRegex, "name", "action") { (name, action) ->
+            case(guildOnlineJoinLeaveRegex, "name", "action") { [name, action] ->
                 val uuid = PlayerCacheStorage.getPlayerUUID(name)
-                val (member, updated) = GuildStorage.ensureMemberAdded(name, uuid)
+                val [member, updated] = GuildStorage.ensureMemberAdded(name, uuid)
                 if (updated) debugMessage { "Added member: $name [uuid: ${member.uuid}]" }
                 else debugMessage { "Member already exists: $name [uuid: ${member.uuid}]" }
 
@@ -191,20 +185,20 @@ public object GuildAPI {
 
                 debugMessage { "Online status update: $name ($action)" }
             }
-            case(otherGuildJoinRegex, "name") { (name) ->
+            case(otherGuildJoinRegex, "name") { [name] ->
                 val uuid = PlayerCacheStorage.getPlayerUUID(name)
                 GuildStorage.ensureMemberAdded(name, uuid)
                 debugMessage { "Added member: $name [uuid: $uuid]" }
             }
-            case(otherGuildLeaveRegex, "name") { (name) ->
+            case(otherGuildLeaveRegex, "name") { [name] ->
                 val uuid = PlayerCacheStorage.getPlayerUUID(name)
                 val member = GuildStorage.remove(name, uuid)
                 if (member != null) debugMessage { "Removed member: $name [uuid: $uuid]" }
                 else debugMessage { "Member already removed: $name [uuid: $uuid]" }
             }
-            case(promotedOrDemotedRegex, "name") { (name) ->
+            case(promotedOrDemotedRegex, "name") { [name] ->
                 val uuid = PlayerCacheStorage.getPlayerUUID(name)
-                val (member, updated) = GuildStorage.ensureMemberAdded(name, uuid)
+                val [member, updated] = GuildStorage.ensureMemberAdded(name, uuid)
                 if (updated) debugMessage { "Added member: $name [uuid: ${member.uuid}]" }
                 else debugMessage { "Member already added: $name [uuid: $uuid]" }
             }

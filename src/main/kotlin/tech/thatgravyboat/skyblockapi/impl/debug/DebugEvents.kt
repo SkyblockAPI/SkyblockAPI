@@ -60,7 +60,7 @@ internal object DebugEvents {
         hasWarned = true
         SkyBlockAPI.eventBus.unregister(this)
         val size = methodsToWarn.size
-        val text = methodsToWarn.groupBy { it.declaringClass.name }.entries.joinToString("\n") { (clazz, methods) ->
+        val text = methodsToWarn.groupBy { it.declaringClass.name }.entries.joinToString("\n") { [clazz, methods] ->
             buildString {
                 appendLine("$clazz:")
                 for (method in methods) {

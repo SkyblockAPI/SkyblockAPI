@@ -2,6 +2,8 @@ package tech.thatgravyboat.skyblockapi.api.environmental
 
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.MutableComponent
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcon
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.data.SkyBlockStat
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockArea
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockAreas
@@ -20,29 +22,30 @@ public enum class WeatherIntensity(public val color: Int, public val displayName
     public val component: MutableComponent = Text.of(displayName, color)
 }
 
-public enum class WeatherType(public val icon: Char, public val color: Int, weatherName: String? = null) {
-    RAIN('\uE09A', TextColor.AQUA),
-    THUNDERSTORM('\uE100', TextColor.YELLOW),
-    SMOG('\uE09D', TextColor.GRAY),
-    ACID_RAIN('\uE090', TextColor.GREEN),
-    ASHFALL('\uE091', TextColor.DARK_GRAY),
-    HELLSTORM('\uE097', TextColor.RED),
-    MOONFALL('\uE099', TextColor.BLUE),
-    TROPICAL_RAIN('\uE101', TextColor.AQUA),
-    BLOSSOMING('\uE093', TextColor.LIGHT_PURPLE),
-    BLOOMING('\uE09B', TextColor.LIGHT_PURPLE),
-    BREEZE('\uE094', TextColor.AQUA),
-    MIST('\uE098', TextColor.GRAY),
-    ROCKFALL('\uE09C', TextColor.GRAY),
-    SNOWSTORM('\uE09E', TextColor.WHITE),
-    WISPFALL('\uE096', TextColor.GRAY),
-    VOIDSTORM('\uE095', TextColor.DARK_PURPLE),
-    BLIZZARD('\uE092', TextColor.WHITE),
+public enum class WeatherType(sbIcon: SkyBlockIcon, public val color: Int, weatherName: String? = null) {
+    RAIN(SkyBlockIcons.Weather.RAIN, TextColor.AQUA),
+    THUNDERSTORM(SkyBlockIcons.Weather.THUNDERSTORM, TextColor.YELLOW),
+    SMOG(SkyBlockIcons.Weather.SMOG, TextColor.GRAY),
+    ACID_RAIN(SkyBlockIcons.Weather.ACID_RAIN, TextColor.GREEN),
+    ASHFALL(SkyBlockIcons.Weather.ASHFALL, TextColor.DARK_GRAY),
+    HELLSTORM(SkyBlockIcons.Weather.HELLSTORM, TextColor.RED),
+    MOONFALL(SkyBlockIcons.Weather.MOONFALL, TextColor.BLUE),
+    TROPICAL_RAIN(SkyBlockIcons.Weather.TROPICAL_RAIN, TextColor.AQUA),
+    BLOSSOMING(SkyBlockIcons.Weather.BLOSSOMING, TextColor.LIGHT_PURPLE),
+    BLOOMING(SkyBlockIcons.Weather.BLOOMING, TextColor.LIGHT_PURPLE),
+    BREEZE(SkyBlockIcons.Weather.BREEZE, TextColor.AQUA),
+    MIST(SkyBlockIcons.Weather.MIST, TextColor.GRAY),
+    ROCKFALL(SkyBlockIcons.Weather.ROCKFALL, TextColor.GRAY),
+    SNOWSTORM(SkyBlockIcons.Weather.SNOWSTORM, TextColor.WHITE),
+    WISPFALL(SkyBlockIcons.Weather.WISPFALL, TextColor.GRAY),
+    VOIDSTORM(SkyBlockIcons.Weather.VOIDSTORM, TextColor.DARK_PURPLE),
+    BLIZZARD(SkyBlockIcons.Weather.BLIZZARD, TextColor.WHITE),
     ;
 
+    public val icon: Char = sbIcon.toChar()
     public val weatherName: String = weatherName ?: toFormattedName()
-    public val component: MutableComponent = Text.of("$icon ${this.weatherName}", color)
-    public val iconComponent: MutableComponent = Text.of(icon.toString(), color)
+    public val component: MutableComponent = Text.of("$sbIcon ${this.weatherName}", color)
+    public val iconComponent: MutableComponent = Text.of(sbIcon.toString(), color)
 }
 
 public data class WeatherEvent(

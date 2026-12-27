@@ -64,16 +64,16 @@ public object PetsAPI {
     internal fun onTabWidgetChange(event: TabWidgetChangeEvent) {
         this.reset()
         if (event.new.size < 2) return
-        petRegex.anyMatch(event.newComponents, "level", "pet") { (level, pet) ->
+        petRegex.anyMatch(event.newComponents, "level", "pet") { [level, pet] ->
             this.level = level.stripped.toIntOrNull() ?: 0
             this.pet = pet.stripped
             this.rarity = SkyBlockRarity.fromColorOrNull(pet.style.color?.value ?: 0)
         }
-        petXpRegex.anyMatch(event.new, "xp", "nextXp", "percent") { (xp, nextXp, _) ->
+        petXpRegex.anyMatch(event.new, "xp", "nextXp", "percent") { [xp, nextXp, _] ->
             this.xp = xp.parseFormattedDouble()
             this.xpToNextLevel = nextXp.parseFormattedDouble()
         }
-        this.isMaxLevel = petOverflowXpRegex.anyMatch(event.new, "xp") { (xp) ->
+        this.isMaxLevel = petOverflowXpRegex.anyMatch(event.new, "xp") { [xp] ->
             this.xp += xp.parseFormattedDouble()
         } || petMaxLevelRegex.anyMatch(event.new)
     }

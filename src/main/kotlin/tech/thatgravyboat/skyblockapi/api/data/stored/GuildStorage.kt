@@ -37,7 +37,7 @@ internal object GuildStorage {
     fun inGuild(name: String): Boolean = members.any { it.name == name }
 
     fun replaceMembers(names: Collection<String>) {
-        val new = names.withUUID().mapTo(mutableSetOf()) { (name, uuid) ->
+        val new = names.withUUID().mapTo(mutableSetOf()) { [name, uuid] ->
             val existing = getMember(name, uuid)
             when {
                 existing == null -> GuildMember(name, uuid)
@@ -98,7 +98,7 @@ internal object GuildStorage {
     }
 
     fun addMembersByNames(names: Collection<String>) {
-        names.withUUID().forEach { (name, uuid) ->
+        names.withUUID().forEach { [name, uuid] ->
             ensureMemberAdded(name, uuid)
         }
     }

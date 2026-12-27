@@ -3,6 +3,7 @@ package tech.thatgravyboat.skyblockapi.impl.events.stats
 import me.owdding.ktmodules.Module
 import net.minecraft.network.chat.Component
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.data.item.ArmorStack
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
@@ -61,7 +62,7 @@ public object ActionBarEventHandler {
                 ActionBarWidgetUpdateEvent.Health(it["health"].toIntValue(), it["maxhealth"].toIntValue(), old, new)
             },
             legacyFactory = { old, new ->
-                Regex("§.(?<health>[\\d,]+)/(?<maxhealth>[\\d,]+)[❤\uE010](?:\\+§.[\\d,]+.)?").findOrNull(new) {
+                Regex("§.(?<health>[\\d,]+)/(?<maxhealth>[\\d,]+)${SkyBlockIcons.Stats.HEALTH}(?:\\+§.[\\d,]+.)?").findOrNull(new) {
                     HealthActionBarWidgetChangeEvent(it["health"].toIntValue(), it["maxhealth"].toIntValue(), old, new)
                 }
             },
@@ -75,7 +76,7 @@ public object ActionBarEventHandler {
                 ActionBarWidgetUpdateEvent.Defense(it["defense"].toIntValue(), old, new)
             },
             legacyFactory = { old, new ->
-                Regex("§.(?<defense>[\\d,]+)(?:§.)?[❈\uE008](?: Defense)?").findOrNull(new) {
+                Regex("§.(?<defense>[\\d,]+)(?:§.)?${SkyBlockIcons.Stats.DEFENSE}(?: Defense)?").findOrNull(new) {
                     DefenseActionBarWidgetChangeEvent(it["defense"].toIntValue(), old, new)
                 }
             },
@@ -84,7 +85,7 @@ public object ActionBarEventHandler {
         // §b264/264 Mana
         ActionBarWidgetType(
             ActionBarWidget.MANA,
-            ComponentRegex("(?<mana>[\\d,]+)/(?<maxmana>[\\d,]+)[✎\uE003](?: Mana)?"),
+            ComponentRegex("(?<mana>[\\d,]+)/(?<maxmana>[\\d,]+)${SkyBlockIcons.Stats.MANA}(?: Mana)?"),
             factory = { old, new, it ->
                 ActionBarWidgetUpdateEvent.Mana(it["mana"].toIntValue(), it["maxmana"].toIntValue(), old, new)
             },
@@ -97,7 +98,7 @@ public object ActionBarEventHandler {
         // §3400ʬ
         ActionBarWidgetType(
             ActionBarWidget.OVERFLOW_MANA,
-            ComponentRegex("(?<overflow>[\\d,]+)[ʬ\uE017]"),
+            ComponentRegex("(?<overflow>[\\d,]+)${SkyBlockIcons.Stats.OVERFLOW_MANA}"),
             factory = { old, new, it ->
                 ActionBarWidgetUpdateEvent.OverflowMana(it["overflow"].toIntValue(), old, new)
             },
@@ -223,7 +224,7 @@ public object ActionBarEventHandler {
         // Pressure
         ActionBarWidgetType(
             ActionBarWidget.PRESSURE,
-            ComponentRegex("Pressure: [❍\uE01B](?<pressure>\\d+)%"),
+            ComponentRegex("Pressure: ${SkyBlockIcons.Stats.PRESSURE_RESISTANCE}(?<pressure>\\d+)%"),
             factory = { old, new, it ->
                 ActionBarWidgetUpdateEvent.Pressure(it["pressure"].toIntValue(), old, new)
             },
@@ -285,7 +286,7 @@ public object ActionBarEventHandler {
         // §4122/122
         ActionBarWidgetType(
             ActionBarWidget.VITALITY,
-            ComponentRegex("(?<current>[\\d,]+)/(?<max>[\\d,]+)\uE028"),
+            ComponentRegex("(?<current>[\\d,]+)/(?<max>[\\d,]+)${SkyBlockIcons.Stats.VITALITY}"),
             factory = { old, new, it -> ActionBarWidgetUpdateEvent.Vitality(it["current"].parseFormattedInt(), it["max"].parseFormattedInt(), old, new) },
         ),
     )

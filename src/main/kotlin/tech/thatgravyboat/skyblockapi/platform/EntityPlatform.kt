@@ -12,6 +12,11 @@ public fun Entity.save(): CompoundTag {
     val valueOutput = TagValueOutput.createWithoutContext(collector)
     valueOutput.putString("id", EntityType.getKey(this.type).toString())
     valueOutput.putString("entity_id", this.id.toString())
+    // the glowing tag doesn't get set client-side, only the shared fla
+    if (this.isCurrentlyGlowing) {
+        valueOutput.putBoolean("Glowing", true)
+    }
+
     this.saveWithoutId(valueOutput)
     collector.close()
     return valueOutput.buildResult()

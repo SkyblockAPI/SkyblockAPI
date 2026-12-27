@@ -66,7 +66,7 @@ public object SpookyFestivalAPI {
 
     @Subscription
     internal fun onTabListFooterUpdate(event: TabListHeaderFooterChangeEvent) {
-        candyRegex.findOrNull(event.newFooter.stripped, "green", "purple", "points") { (green, purple, points) ->
+        candyRegex.findOrNull(event.newFooter.stripped, "green", "purple", "points") { [green, purple, points] ->
             greenCandy = green.toIntValue()
             purpleCandy = purple.toIntValue()
             this.points = points.toIntValue()

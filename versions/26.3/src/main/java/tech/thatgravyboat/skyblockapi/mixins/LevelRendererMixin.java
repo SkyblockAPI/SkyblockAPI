@@ -45,13 +45,7 @@ public abstract class LevelRendererMixin {
         CallbackInfo ci,
         @Local(name = "poseStack") PoseStack poseStack
     ) {
-        new RenderWorldEvent.AfterEntities(
-            poseStack,
-            this.submitNodeStorage,
-            this.levelRenderState.cameraRenderState.pos,
-            this.levelRenderState.cameraRenderState.orientation,
-            this.levelRenderState.worldPartialTicks
-        ).post(SkyBlockAPI.getEventBus());
+        new RenderWorldEvent.AfterEntities(poseStack, this.submitNodeStorage).post(SkyBlockAPI.getEventBus());
     }
 
     @WrapOperation(
@@ -73,13 +67,7 @@ public abstract class LevelRendererMixin {
         original.call(instance, group, renderPass, sampler, blockAtlas, renderWireframeTerrain);
 
         var poseStack = new PoseStack();
-        new RenderWorldEvent.AfterTranslucent(
-            poseStack,
-            this.submitNodeStorage,
-            this.levelRenderState.cameraRenderState.pos,
-            this.levelRenderState.cameraRenderState.orientation,
-            this.levelRenderState.worldPartialTicks
-        ).post(SkyBlockAPI.getEventBus());
+        new RenderWorldEvent.AfterTranslucent(poseStack, this.submitNodeStorage).post(SkyBlockAPI.getEventBus());
         this.checkPoseStack(poseStack);
     }
 }

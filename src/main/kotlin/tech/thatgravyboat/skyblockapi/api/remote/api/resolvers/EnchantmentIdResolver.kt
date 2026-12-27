@@ -14,11 +14,11 @@ import tech.thatgravyboat.skyblockapi.utils.extentions.splitOnLast
 import tech.thatgravyboat.skyblockapi.utils.extentions.toIntValue
 import tech.thatgravyboat.skyblockapi.utils.extentions.trim
 
-private val idLookup = RepoAPI.enchantments().enchantments().map { (id, enchantments) ->
+private val idLookup = RepoAPI.enchantments().enchantments().map { [id, enchantments] ->
     enchantments.name to SkyBlockId.enchantment(id, 0)
 }.toMap()
 
-private val nameToIdLookup = RepoAPI.enchantments().enchantments().map { (id, enchantments) ->
+private val nameToIdLookup = RepoAPI.enchantments().enchantments().map { [id, enchantments] ->
     enchantments.name to id
 }.toMap()
 
@@ -45,8 +45,8 @@ internal data object EnchantmentTableAndHexEnchantmentIdResolver : InventoryIdRe
         val isInBuyPage = match.groupValues[1].isNotEmpty()
         val cleanName = this.cleanName
 
-        val (name, level) = if (isInBuyPage) {
-            val (name, romanLevel) = cleanName.splitOnLast(" ")
+        val [name, level] = if (isInBuyPage) {
+            val [name, romanLevel] = cleanName.splitOnLast(" ")
             name to romanLevel.parseRomanNumeral()
         } else cleanName to null
 
@@ -59,7 +59,8 @@ internal data object EnchantmentTableAndHexEnchantmentIdResolver : InventoryIdRe
 
 @IdResolvers
 internal data object BazaarEnchantmentIdResolver : InventoryIdResolver {
-    private val titleRegex = ("(?:\\(\\d+/\\d+\\) )?(Normal |Ultimate )?Enchantments(?: ➜ .*)?").toRegex()
+    private val titleRegex = """(?:\(\d+/\d+\) )?(?:(?<normal>Normal|Ultimate) )?Enchantments(?: ➜ .*)?""".toRegex()
+    private const val SEARCH_PREFIX = "Bazaar ➜ \""
 
     context(menu: AbstractContainerScreen<*>, title: String, context: ResolutionContext, resolverKind: IdResolverKind)
     override fun ItemStack.isApplicable(): Boolean {
@@ -69,14 +70,26 @@ internal data object BazaarEnchantmentIdResolver : InventoryIdResolver {
     context(menu: AbstractContainerScreen<*>, title: String, context: ResolutionContext, resolverKind: IdResolverKind)
     override fun ItemStack.resolveId(): SkyBlockId? {
         val cleanName = this.cleanName
-        val (name, romanLevel) = cleanName.splitOnLast(" ").trim()
-        val isInBuyPage = title.substringBeforeLast("➜").trim() == name
-        val match = titleRegex.matchEntire(title)
-        if (!isInBuyPage && match == null) return null
-        val isInNormalOrUltimatePage = !match?.groupValues[1].isNullOrEmpty()
-        addDebugString { "Is In Buy Page: $isInBuyPage; Is In Normal/Ultimate Page: $isInNormalOrUltimatePage" }
+        val [name, romanLevel] = cleanName.splitOnLast(" ").trim()
+        val substringBeforeArrow = title.substringBeforeLast("➜").trim()
 
-        val level = if (isInBuyPage || isInNormalOrUltimatePage) romanLevel.parseRomanNumeral() else null
+        val isInBuyPage = substringBeforeArrow == name
+        val isInSearch = title.startsWith(SEARCH_PREFIX)
+
+        val match = titleRegex.matchEntire(title)
+        if (!isInBuyPage && !isInSearch && match == null) return null
+
+        val isInNormalOrUltimatePage = !match?.groups?.get("normal")?.value.isNullOrEmpty()
+
+        addDebugString {
+            buildString {
+                appendLine("Is In Buy Page: $isInBuyPage")
+                appendLine("Is In Normal/Ultimate Page: $isInNormalOrUltimatePage")
+                appendLine("Is in Search: $isInSearch")
+            }.trim()
+        }
+
+        val level = if (isInSearch || isInBuyPage || isInNormalOrUltimatePage) romanLevel.parseRomanNumeral() else null
 
         return resolveEnchantedBookId(name, level)
     }
@@ -86,7 +99,7 @@ internal data object BazaarEnchantmentIdResolver : InventoryIdResolver {
 
 @IdResolvers
 internal data object EnchantmentGuideIdResolver : InventoryIdResolver, ItemDebugCategory {
-    private val titleRegex = ".* Enchantments? Guide".toRegex()
+    private val titleRegex = ".*Enchantments? Guide".toRegex()
 
     context(menu: AbstractContainerScreen<*>, title: String, context: ResolutionContext, resolverKind: IdResolverKind)
     override fun ItemStack.isApplicable(): Boolean {
@@ -96,7 +109,7 @@ internal data object EnchantmentGuideIdResolver : InventoryIdResolver, ItemDebug
     context(menu: AbstractContainerScreen<*>, title: String, context: ResolutionContext, resolverKind: IdResolverKind)
     override fun ItemStack.resolveId(): SkyBlockId? {
         val cleanName = this.cleanName
-        val (name, levelString) = cleanName.splitOnLast(" ").trim()
+        val [name, levelString] = cleanName.splitOnLast(" ").trim()
         val level = levelString.toIntValue()
         return resolveEnchantedBookId(name, level)
     }

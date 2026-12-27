@@ -4,7 +4,6 @@ import me.owdding.ktcodecs.GenerateCodec
 import net.minecraft.world.item.ItemStack
 import tech.thatgravyboat.skyblockapi.api.remote.api.SimpleItemAPI
 import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
-import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockItemId
 import tech.thatgravyboat.skyblockapi.utils.extentions.currentInstant
 import java.util.Optional
 import kotlin.time.Instant
@@ -53,7 +52,7 @@ internal data class SacksData(
 
     fun asSackEntries(): List<SackEntry> {
         return _counts
-            .map { (id, amount) -> SackEntry(id, amount, _timestamps[id] ?: currentInstant()) }
+            .map { [id, amount] -> SackEntry(id, amount, _timestamps[id] ?: currentInstant()) }
             .sortedBy { it.lastUpdated.epochSeconds }
     }
 }

@@ -7,6 +7,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents
 import net.fabricmc.fabric.api.event.Event
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback
@@ -25,6 +27,7 @@ import tech.thatgravyboat.skyblockapi.api.area.mining.MiningBlockFamily
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.chat.ActionBarReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
+import tech.thatgravyboat.skyblockapi.api.events.chat.TitleReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.level.BlockChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.level.BlockMinedEvent
 import tech.thatgravyboat.skyblockapi.api.events.level.LeftClickBlockEvent
@@ -34,6 +37,7 @@ import tech.thatgravyboat.skyblockapi.api.events.level.RightClickEntityEvent
 import tech.thatgravyboat.skyblockapi.api.events.level.RightClickItemEvent
 import tech.thatgravyboat.skyblockapi.api.events.location.ServerDisconnectEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterCommandsEvent
+import tech.thatgravyboat.skyblockapi.api.events.render.RenderHudEvent
 import tech.thatgravyboat.skyblockapi.api.events.render.RenderWorldEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.ItemDebugTooltipEvent
 import tech.thatgravyboat.skyblockapi.api.events.time.TickEvent
@@ -109,21 +113,38 @@ public object MiscEventHandler {
             lastBlockClicked = pos
             InteractionResult.PASS
         }
-        LevelRenderEvents.COLLECT_SUBMITS.register { ctx ->
-            val camera = McClient.self.gameRenderer.mainCamera()
-            RenderWorldEvent.CollectSubmits(
-                ctx.poseStack(),
-                ctx.submitNodeCollector(),
-                camera.position(),
-                camera.rotation(),
-            ).post()
+
+        HudElementRegistry.attachElementBefore(
+            VanillaHudElements.SLEEP,
+            SkyBlockAPI.id("render_gui"),
+            //~ if >= 26.4 'graphics, delta' -> 'graphics'
+        ) { graphics ->
+            if (McClient.hud.isHidden) return@attachElementBefore
+            //~ if >= 26.4 'delta' -> 'graphics.deltaTracker()'
+            val partialTicks: Float = graphics.deltaTracker().getGameTimeDeltaPartialTick(false)
+            RenderHudEvent(graphics, partialTicks).post(SkyBlockAPI.eventBus)
         }
 
-        // Chat Events
+        LevelRenderEvents.BEFORE_GIZMOS.register { ctx ->
+            RenderWorldEvent.BeforeGizmos(ctx.poseStack(), ctx.submitNodeCollector()).post()
+        }
+        LevelRenderEvents.COLLECT_SUBMITS.register { ctx ->
+            RenderWorldEvent.CollectSubmits(ctx.poseStack(), ctx.submitNodeCollector()).post()
+        }
+
+        //region Chat Events
         ClientReceiveMessageEvents.ALLOW_GAME.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
         ClientReceiveMessageEvents.MODIFY_GAME.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
         ClientReceiveMessageEvents.GAME_CANCELED.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
         ClientReceiveMessageEvents.GAME.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
+        ClientReceiveMessageEvents.ALLOW_TITLE.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
+        ClientReceiveMessageEvents.ALLOW_SUBTITLE.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
+        ClientReceiveMessageEvents.MODIFY_TITLE.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
+        ClientReceiveMessageEvents.MODIFY_SUBTITLE.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
+        ClientReceiveMessageEvents.TITLE.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
+        ClientReceiveMessageEvents.SUBTITLE.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
+        ClientReceiveMessageEvents.TITLE_CANCELED.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
+        ClientReceiveMessageEvents.SUBTITLE_CANCELED.addPhaseOrdering(phase, Event.DEFAULT_PHASE)
 
         data class MessageFuture(val original: Component, val parent: MessageFuture?, val id: UUID = UUID.randomUUID())
 
@@ -182,6 +203,47 @@ public object MiscEventHandler {
                 }
             }
         }
+        ClientReceiveMessageEvents.ALLOW_TITLE.register(phase) { component ->
+            if (TitleReceivedEvent.Title.Pre(component).post()) {
+                SkyBlockAPI.logger.info("[Cancelled] [TITLE] {}", component.string)
+                false
+            } else {
+                true
+            }
+        }
+        ClientReceiveMessageEvents.ALLOW_SUBTITLE.register(phase) { component ->
+            if (TitleReceivedEvent.Subtitle.Pre(component).post()) {
+                SkyBlockAPI.logger.info("[Cancelled] [SUBTITLE] {}", component.string)
+                false
+            } else {
+                true
+            }
+        }
+        ClientReceiveMessageEvents.TITLE_CANCELED.register(phase) { component ->
+            TitleReceivedEvent.Title.Cancelled(component).post()
+        }
+        ClientReceiveMessageEvents.SUBTITLE_CANCELED.register(phase) { component ->
+            TitleReceivedEvent.Subtitle.Cancelled(component).post()
+        }
+        ClientReceiveMessageEvents.TITLE.register(phase) { component ->
+            TitleReceivedEvent.Title.Sent(component).post()
+        }
+        ClientReceiveMessageEvents.SUBTITLE.register(phase) { component ->
+            TitleReceivedEvent.Subtitle.Sent(component).post()
+        }
+        ClientReceiveMessageEvents.MODIFY_TITLE.register(phase) { component ->
+            TitleReceivedEvent.Title.Post(component).let { event ->
+                event.post()
+                event.component
+            }
+        }
+        ClientReceiveMessageEvents.MODIFY_SUBTITLE.register(phase) { component ->
+            TitleReceivedEvent.Subtitle.Post(component).let { event ->
+                event.post()
+                event.component
+            }
+        }
+        //endregion
 
         // Server Disconnect
         ClientPlayConnectionEvents.DISCONNECT.register { _, _ ->

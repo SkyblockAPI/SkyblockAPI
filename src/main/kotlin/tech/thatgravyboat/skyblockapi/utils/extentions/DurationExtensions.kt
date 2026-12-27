@@ -2,29 +2,33 @@ package tech.thatgravyboat.skyblockapi.utils.extentions
 
 import kotlin.time.Duration
 import kotlin.time.DurationUnit
+import kotlin.time.toDuration
+
+private val unitNames = mapOf(
+    DurationUnit.DAYS to "d",
+    DurationUnit.HOURS to "h",
+    DurationUnit.MINUTES to "min",
+    DurationUnit.SECONDS to "s",
+    (DurationUnit.MILLISECONDS to "ms"),
+)
 
 public fun Duration.toReadableTime(biggestUnit: DurationUnit = DurationUnit.DAYS, maxUnits: Int = 2, allowMs: Boolean = false): String {
-    val units = listOfNotNull(
-        DurationUnit.DAYS to this.inWholeDays,
-        DurationUnit.HOURS to this.inWholeHours % 24,
-        DurationUnit.MINUTES to this.inWholeMinutes % 60,
-        DurationUnit.SECONDS to this.inWholeSeconds % 60,
-        (DurationUnit.MILLISECONDS to this.inWholeMilliseconds % 1000).takeIf { allowMs },
-    )
+    val smallestUnit = if (allowMs) DurationUnit.MILLISECONDS else DurationUnit.SECONDS
+    val allowedRange = smallestUnit..biggestUnit
 
-    val unitNames = listOfNotNull(
-        DurationUnit.DAYS to "d",
-        DurationUnit.HOURS to "h",
-        DurationUnit.MINUTES to "min",
-        DurationUnit.SECONDS to "s",
-        (DurationUnit.MILLISECONDS to "ms").takeIf { allowMs },
-    ).toMap()
+    var remaining = absoluteValue
 
-    val filteredUnits = units.dropWhile { it.first != biggestUnit }
-        .filter { it.second > 0 }
-        .take(maxUnits)
+    val parts = buildList {
+        for ([unit, name] in unitNames) {
+            if (this@buildList.size >= maxUnits) break
+            if (unit !in allowedRange) continue
 
-    return filteredUnits.joinToString(", ") { (unit, value) ->
-        "$value${unitNames[unit]}"
-    }.ifEmpty { "0s" }
+            val value = remaining.toLong(unit)
+            remaining -= value.toDuration(unit)
+            if (value > 0) add("$value$name")
+        }
+    }
+
+    return if (parts.isEmpty()) "0s"
+    else parts.joinToString()
 }

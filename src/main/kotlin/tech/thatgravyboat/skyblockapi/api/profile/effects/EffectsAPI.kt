@@ -69,7 +69,7 @@ public object EffectsAPI {
     internal fun onInventoryFullyLoaded(event: ContainerInitializedEvent) {
         if (event.title == "SkyBlock Menu") {
             val cookieLore = event.itemStacks.find { it.cleanName == "Booster Cookie" }?.getRawLore() ?: return
-            cookieInventoryRegex.anyMatch(cookieLore, "duration") { (duration) ->
+            cookieInventoryRegex.anyMatch(cookieLore, "duration") { [duration] ->
                 val parsedDuration = duration.parseDuration() ?: return@anyMatch
                 updateBoosterCookieExpireTime(parsedDuration)
             }
@@ -87,7 +87,7 @@ public object EffectsAPI {
             updateBoosterCookieExpireTime(parsedDuration)
         }
 
-        godPotionFooterRegex.anyMatch(event.newFooterChunked.flatten(), "duration") { (duration) ->
+        godPotionFooterRegex.anyMatch(event.newFooterChunked.flatten(), "duration") { [duration] ->
             val parsedDuration = duration.parseDuration() ?: return@anyMatch
             EffectsStorage.godPotionDuration = parsedDuration
         }
@@ -96,11 +96,11 @@ public object EffectsAPI {
     @Subscription
     @OnlyWidget(TabWidget.ACTIVE_EFFECTS)
     internal fun onTabWidgetUpdate(event: TabWidgetChangeEvent) {
-        cookieTabWidgetRegex.anyMatch(event.new, "duration") { (duration) ->
+        cookieTabWidgetRegex.anyMatch(event.new, "duration") { [duration] ->
             val parsedDuration = duration.parseDuration() ?: return@anyMatch
             updateBoosterCookieExpireTime(parsedDuration)
         }
-        godPotionWidgetRegex.anyMatch(event.new, "duration") { (duration) ->
+        godPotionWidgetRegex.anyMatch(event.new, "duration") { [duration] ->
             val parsedDuration = duration.parseDuration() ?: return@anyMatch
             EffectsStorage.godPotionDuration = parsedDuration
         }

@@ -358,7 +358,7 @@ public enum class MiningBlock(
             CRIMSON_ISLE,
         )
 
-        public var currentlyActiveBlocks: List<MiningBlock> = listOf<MiningBlock>()
+        public var currentlyActiveBlocks: List<MiningBlock> = emptyList()
             private set
         public var lastBrokenBlock: Pair<BlockPos, MiningBlock>? = null
             private set

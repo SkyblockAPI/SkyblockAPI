@@ -55,7 +55,7 @@ public object CommissionsAPI {
         val commissionAreaStack = event.itemStacks.find { it.cleanName == "Filter" } ?: return
         val commissionArea = commissionAreaRegex.run {
             var matchedArea: String? = null
-            anyMatch(commissionAreaStack.getRawLore(), "area") { (area) ->
+            anyMatch(commissionAreaStack.getRawLore(), "area") { [area] ->
                 matchedArea = area
             }
             CommissionArea.byName(matchedArea)
@@ -64,7 +64,7 @@ public object CommissionsAPI {
         event.itemStacks.filter { commissionItemRegex.match(it.cleanName) }
             .map {
                 var progress = 0f
-                commissionProgressRegex.anyMatch(it.getRawLore(), "progress") { (percent) ->
+                commissionProgressRegex.anyMatch(it.getRawLore(), "progress") { [percent] ->
                     progress = percent.toFloatValue() / 100
                 }
                 commissionCompletedRegex.anyMatch(it.getRawLore()) {
@@ -84,7 +84,7 @@ public object CommissionsAPI {
         this.commissions = this.commissions.filter { it.area != area }
 
         for (line in event.new) {
-            commissionTablistRegex.match(line, "commission", "progress") { (commissionName, progress) ->
+            commissionTablistRegex.match(line, "commission", "progress") { [commissionName, progress] ->
                 val percent = if (progress == "DONE") 1f else progress.removeSuffix("%").toFloatValue() / 100
                 area ?: return@match
                 this.commissions += Commission(commissionName, area, percent)

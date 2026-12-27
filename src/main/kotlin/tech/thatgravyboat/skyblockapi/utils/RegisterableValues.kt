@@ -5,11 +5,11 @@ import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.misc.PostInitEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
 import tech.thatgravyboat.skyblockapi.helpers.McClient
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugString
 import tech.thatgravyboat.skyblockapi.utils.devutils.entries.DebugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.pluralize
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 
+/** Needs to be loaded by [me.owdding.ktmodules.Module], or by something else before post init */
 public abstract class RegisterableValues<T : Any> internal constructor() {
     protected abstract val name: String
     /** Used for the debug command */
@@ -28,7 +28,7 @@ public abstract class RegisterableValues<T : Any> internal constructor() {
     protected fun checkMissingKey(key: String) {
         if (!finishedRegistering) return
         missing.add(key)
-        debugString(debugToggle) { "Unknown $name value with key $key" }
+        debugToggle.message { "Unknown $name value with key $key" }
     }
 
     protected fun getOrCreate(key: String, factory: (key: String) -> T): T {

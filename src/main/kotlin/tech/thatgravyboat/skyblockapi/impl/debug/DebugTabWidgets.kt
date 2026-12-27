@@ -42,12 +42,12 @@ internal object DebugTabWidgets {
             then("widget") {
                 callback {
                     val allWidgets = TabWidget.entries
-                        .map { widget ->
+                        .joinToString("${"-".repeat(10)}\n") { widget ->
                             buildString {
                                 appendLine("${widget.name}:")
                                 widget.currentLines.forEach { appendLine(it) }
                             }
-                        }.joinToString("${"-".repeat(10)}\n")
+                        }
                     McClient.clipboard = allWidgets
                     Text.sendDebug("Copied all tab widgets content to clipboard!") {
                         append("Click to copy again!") {

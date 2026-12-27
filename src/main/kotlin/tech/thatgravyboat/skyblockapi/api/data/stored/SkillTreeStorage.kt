@@ -1,6 +1,7 @@
 package tech.thatgravyboat.skyblockapi.api.data.stored
 
 import tech.thatgravyboat.skyblockapi.api.data.StoredProfileData
+import tech.thatgravyboat.skyblockapi.api.profile.skilltree.RotatingPerk
 import tech.thatgravyboat.skyblockapi.api.profile.skilltree.SkillTreeData
 import tech.thatgravyboat.skyblockapi.api.profile.skilltree.SkillTreeLoadout
 import tech.thatgravyboat.skyblockapi.api.profile.skilltree.SkillTreePerk
@@ -8,7 +9,7 @@ import tech.thatgravyboat.skyblockapi.api.profile.skilltree.SkillTreePerk
 internal abstract class SkillTreeStorage<
     Perk : SkillTreePerk,
     Data : SkillTreeData<Perk>,
-> {
+    > {
     protected abstract val storage: StoredProfileData<Data>
 
     fun getLoadoutByName(name: String?): SkillTreeLoadout<Perk>? {
@@ -57,6 +58,9 @@ internal abstract class SkillTreeStorage<
             currentLoadoutName = value
         }
 
+    val rotatingPerks: Map<String, RotatingPerk>
+        get() = storage.get()?.rotatingPerks ?: emptyMap()
+
     var maxTokens: Int
         get() = storage.get()?.maxTokens ?: 1
         internal set(value) = storage.edit {
@@ -90,6 +94,12 @@ internal abstract class SkillTreeStorage<
         if (loadout.perks[name] == perk) return
 
         loadout.perks[name] = perk
+        save()
+    }
+
+    fun setRotatingPerk(perk: String, rotatingPerk: RotatingPerk) {
+        if (rotatingPerks[perk] == rotatingPerk) return
+        storage.get()?.rotatingPerks?.set(perk, rotatingPerk)
         save()
     }
 

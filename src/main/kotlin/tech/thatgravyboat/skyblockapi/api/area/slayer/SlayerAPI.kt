@@ -3,6 +3,7 @@ package tech.thatgravyboat.skyblockapi.api.area.slayer
 import me.owdding.ktmodules.Module
 import net.minecraft.world.entity.Entity
 import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
+import tech.thatgravyboat.skyblockapi.api.data.SkyBlockIcons
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
 import tech.thatgravyboat.skyblockapi.api.events.entity.ComponentAttachEvent
@@ -48,7 +49,7 @@ public object SlayerAPI {
     )
     private val questStarted = chatSlayerGroup.create("started", "\\s+SLAYER QUEST STARTED!")
     private val questCompleted = chatSlayerGroup.create("completed", "\\s+SLAYER QUEST COMPLETE!")
-    private val nametagRegex = nameTagGroup.create("nametag", "\\[Lv\\d+] . .*?(?:Hits |[❤\uE010])(?: |[✯\uE01A])?")
+    private val nametagRegex = nameTagGroup.create("nametag", "\\[Lv\\d+] . .*?(?:Hits |${SkyBlockIcons.Stats.HEALTH})(?: |${SkyBlockIcons.Stats.MAGIC_FIND})?")
     internal val slayerOwnerRegex = nameTagGroup.create("owner", "(?<name>\\w+)'s? SLAYER BOSS")
 
     public var type: SlayerType? = null
@@ -77,7 +78,7 @@ public object SlayerAPI {
         } else if (type == null && level == 0) {
             val index = event.added.indexOfFirst { slayerQuestRegex.matches(it) }
             if (index != -1 && index < event.added.size - 1) {
-                slayerTypeRegex.match(event.added[index + 1], "type", "level") { (type, level) ->
+                slayerTypeRegex.match(event.added[index + 1], "type", "level") { [type, level] ->
                     SlayerAPI.type = SlayerType.fromDisplayName(type)
                     SlayerAPI.level = level.parseRomanNumeral()
                 }
@@ -86,13 +87,13 @@ public object SlayerAPI {
         // this needs to be in another if statement because both slayerTypeRegex and
         // slayerAmountRegex can be added at the same time under certain circumstances
         if (event.added.isNotEmpty()) {
-            slayerAmountRegex.anyFound(event.added, "amount", "total", "dynamic") { (amount, total, dynamic) ->
+            slayerAmountRegex.anyFound(event.added, "amount", "total", "dynamic") { [amount, total, dynamic] ->
                 val current = amount.parseFormattedInt()
                 val max = total.parseFormattedInt()
                 progress = if (dynamic == "Kills") SlayerKillProgress(current, max)
                 else SlayerXpProgress(current, max)
             }
-            slayerBossTextRegex.anyMatch(event.added, "text") { (text) ->
+            slayerBossTextRegex.anyMatch(event.added, "text") { [text] ->
                 SlayerAPI.text = text
             }
         }
@@ -129,7 +130,7 @@ public object SlayerAPI {
         val slayerInfo: SlayerInfo = if (!isSlayerLine(event.literalComponent)) {
             slayerBosses[event.attachedTo] ?: return
         } else {
-            event.attachedTo?.let { slayerBosses.computeIfAbsent(it) { SlayerInfo(it) } }
+            event.attachedTo?.let { slayerBosses.computeIfAbsent(it, ::SlayerInfo) }
         } ?: return
 
         event.cancel()
@@ -202,6 +203,8 @@ public enum class SlayerMiniBoss(
     PACK_ENFORCER("Pack Enforcer", 3, SlayerType.SVEN_PACKMASTER),
     SVEN_FOLLOWER("Sven Follower", 4, SlayerType.SVEN_PACKMASTER),
     SVEN_ALPHA("Sven Alpha", 4, SlayerType.SVEN_PACKMASTER, true),
+    FOLLOWER_SOUL("Follower Soul", 5, SlayerType.SVEN_PACKMASTER),
+    PRIMAL_SOUL("Primal Soul", 5, SlayerType.SVEN_PACKMASTER, true),
 
     VOIDLING_DEVOTEE("Voidling Devotee", 3, SlayerType.VOIDGLOOM_SERAPH),
     VOIDLING_RADICAL("Voidling Radical", 4, SlayerType.VOIDGLOOM_SERAPH),
@@ -224,7 +227,9 @@ public enum class SlayerType(override val displayName: String, public val otherN
     TARANTULA_BROODFATHER("Tarantula Broodfather", "Spider") {
         override val inGameNames = listOf("Tarantula Broodfather", "Conjoined Brood")
     },
-    SVEN_PACKMASTER("Sven Packmaster", "Wolf"),
+    SVEN_PACKMASTER("Sven Packmaster", "Wolf") {
+        override val inGameNames = listOf("Sven Packmaster", "Packmaster Soul")
+    },
     VOIDGLOOM_SERAPH("Voidgloom Seraph", "Enderman"),
     RIFTSTALKER_BLOODFIEND("Riftstalker Bloodfiend", "Vampire") {
         override val inGameNames = listOf("Bloodfiend")

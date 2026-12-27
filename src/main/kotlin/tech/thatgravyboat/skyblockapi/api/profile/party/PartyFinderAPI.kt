@@ -130,17 +130,17 @@ public object PartyFinderAPI {
 
         matchWhen(event.item.cleanName) {
             case(kuudraTierItemRegex) {
-                kuudraTierRegex.anyMatch(cleanedLore, "tier") { (tier) ->
+                kuudraTierRegex.anyMatch(cleanedLore, "tier") { [tier] ->
                     queuedKuudraTier = KuudraTier.getByName(tier.removeSuffix(" Tier"))
                 }
             }
             case(dungeonTypeItemRegex) {
-                dungeonTypeRegex.anyMatch(cleanedLore, "type") { (type) ->
+                dungeonTypeRegex.anyMatch(cleanedLore, "type") { [type] ->
                     dungeonType = type
                 }
             }
             case(dungeonFloorItemRegex) {
-                dungeonFloorRegex.anyMatch(cleanedLore, "floor") { (type) ->
+                dungeonFloorRegex.anyMatch(cleanedLore, "floor") { [type] ->
                     queuedDungeonFloor = DungeonFloor.getByLongName("$dungeonType $type")
                 }
             }

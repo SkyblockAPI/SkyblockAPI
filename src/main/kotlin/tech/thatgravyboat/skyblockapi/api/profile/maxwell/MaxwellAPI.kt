@@ -2,29 +2,32 @@ package tech.thatgravyboat.skyblockapi.api.profile.maxwell
 
 import me.owdding.ktmodules.Module
 import net.minecraft.world.item.ItemStack
-import tech.thatgravyboat.skyblockapi.api.data.SkyBlockCategory
+import net.minecraft.world.item.Items
 import tech.thatgravyboat.skyblockapi.api.data.SkyBlockStat
 import tech.thatgravyboat.skyblockapi.api.data.stored.MaxwellStorage
 import tech.thatgravyboat.skyblockapi.api.datatype.DataTypes
 import tech.thatgravyboat.skyblockapi.api.datatype.getData
 import tech.thatgravyboat.skyblockapi.api.events.base.Subscription
+import tech.thatgravyboat.skyblockapi.api.events.base.predicates.IgnoreFiller
 import tech.thatgravyboat.skyblockapi.api.events.base.predicates.OnlyOnSkyBlock
 import tech.thatgravyboat.skyblockapi.api.events.chat.ChatReceivedEvent
-import tech.thatgravyboat.skyblockapi.api.events.hypixel.ServerChangeEvent
-import tech.thatgravyboat.skyblockapi.api.events.location.ServerDisconnectEvent
 import tech.thatgravyboat.skyblockapi.api.events.misc.RegisterSkyblockApiCommandsEvent
+import tech.thatgravyboat.skyblockapi.api.events.profile.ProfileChangeEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.ContainerInitializedEvent
 import tech.thatgravyboat.skyblockapi.api.events.screen.InventoryChangeEvent
 import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.LoadoutAPI.loadoutDebug
 import tech.thatgravyboat.skyblockapi.api.profile.items.loadout.LoadoutChangeEvent
+import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId.Companion.getSkyBlockId
+import tech.thatgravyboat.skyblockapi.api.remote.repo.accessory.RepoAccessoryData
 import tech.thatgravyboat.skyblockapi.helpers.McClient
 import tech.thatgravyboat.skyblockapi.impl.debug.ItemDebugAttachable
 import tech.thatgravyboat.skyblockapi.impl.debug.ItemDebugCategory
 import tech.thatgravyboat.skyblockapi.impl.debug.addDebugString
 import tech.thatgravyboat.skyblockapi.utils.container.ContainerRegion
-import tech.thatgravyboat.skyblockapi.utils.devutils.SkyBlockApiDevUtils.debugString
+import tech.thatgravyboat.skyblockapi.utils.devutils.debugToggle
 import tech.thatgravyboat.skyblockapi.utils.extentions.addIfNotNull
 import tech.thatgravyboat.skyblockapi.utils.extentions.cleanName
+import tech.thatgravyboat.skyblockapi.utils.extentions.getItemModel
 import tech.thatgravyboat.skyblockapi.utils.extentions.getRawLore
 import tech.thatgravyboat.skyblockapi.utils.extentions.parseFormattedDouble
 import tech.thatgravyboat.skyblockapi.utils.extentions.parseFormattedInt
@@ -42,8 +45,9 @@ import tech.thatgravyboat.skyblockapi.utils.text.Text
 private const val THAUMATURGY_MP_SLOT = 48
 private const val THAUMATURGY_STATS_TUNING_SLOT = 51
 private const val BAGS_ACCESSORY_BAG_SLOT = 23
+private const val ACCESSORY_BAG_ACCESSORY_BAG_SLOT = 4
 
-private val thaumaturgyPowerStonesRegion = ContainerRegion(width = 7, height = 5, startRow = 1, startColumn = 1)
+private val thaumaturgyPowerStonesRegion = ContainerRegion(width = 7, height = 4, startRow = 1, startColumn = 1)
 private val tuningGuiRegion = ContainerRegion(width = 4, height = 2, startRow = 2, startColumn = 1)
 private val tuningTemplatesRegion = ContainerRegion(width = 2, height = 4, startRow = 1, startColumn = 6)
 
@@ -61,11 +65,15 @@ public data object MaxwellAPI : ItemDebugCategory {
         get() = MaxwellStorage.accessoryPower
 
     //? if < 26.4 {
-    @Deprecated("Accessories aren't really assigned a specific slot and page anymore.", ReplaceWith("accessories"))
+    /*@Deprecated("Accessories aren't really assigned a specific slot and page anymore.", ReplaceWith("accessories"), level = HIDDEN)
     @Suppress("DEPRECATION")
-    val accessoryEntries: Collection<AccessoryBagEntry> get() = MaxwellStorage.accessoriesEntries//?}
+    val accessoryEntries: Collection<AccessoryBagEntry> get() = emptyList()*///?}
 
-    val accessories: List<ItemStack>
+    //~ if >= 26.4 'List' -> 'Collection'
+    val accessories: Collection<ItemStack>
+        get() = accessoryFamilies.values/*? if < 26.4 *///.toList()
+
+    val accessoryFamilies: Map<String, ItemStack>
         get() = MaxwellStorage.accessories
 
     val unlockedPowers: Set<MaxwellPower>
@@ -78,8 +86,8 @@ public data object MaxwellAPI : ItemDebugCategory {
         get() = MaxwellStorage.tuningTemplates
 
     //? if < 26.4 {
-    @Deprecated("You can no longer consume it.")
-    val consumedRiftPrism: Boolean = false//?}
+    /*@Deprecated("You can no longer consume it.")
+    val consumedRiftPrism: Boolean = false*///?}
 
     //region Regex
     private val chatGroup = RegexGroup.CHAT.group("maxwell")
@@ -117,7 +125,7 @@ public data object MaxwellAPI : ItemDebugCategory {
 
     private val accessoryBagTitleRegex = inventoryGroup.create(
         "accessory_bag.title",
-        "^Accessory Bag(?: \\((?<current>[\\d,.]+))?",
+        "^\\((?<current>\\d+)/\\d+\\) Accessory Bag",
     )
 
     private val bagsGroup = inventoryGroup.group("bags")
@@ -173,11 +181,13 @@ public data object MaxwellAPI : ItemDebugCategory {
     //endregion
     //endregion
 
+    private val missingFamiliesToggle = debugToggle("unknown.accessory_family", "Warns when an accessory without an accessory family is found")
+
     @Subscription
     @OnlyOnSkyBlock
     internal fun onChat(event: ChatReceivedEvent.Pre) {
         findWhen(event.text) {
-            case(selectPowerRegex, "power") { (power) ->
+            case(selectPowerRegex, "power") { [power] ->
                 val newPower = MaxwellPowers.getByName(power)
                 MaxwellStorage.updatePower(newPower)
             }
@@ -186,6 +196,7 @@ public data object MaxwellAPI : ItemDebugCategory {
 
     // These need to be on InventoryChangeEvent because you can interact with the GUI and update data
     @Subscription
+    @IgnoreFiller
     @OnlyOnSkyBlock
     internal fun onInventoryUpdate(event: InventoryChangeEvent) {
         if (event.isInPlayerInventory) return
@@ -201,9 +212,6 @@ public data object MaxwellAPI : ItemDebugCategory {
         if (handleBagsGui(event)) return
     }
 
-    @Subscription(ServerChangeEvent::class, ServerDisconnectEvent::class)
-    private fun onServerChange() = MaxwellStorage.fixEmptyAccessories()
-
     @Subscription(priority = Subscription.HIGHEST)
     context(event: LoadoutChangeEvent)
     private fun onLoadoutChange() {
@@ -211,18 +219,18 @@ public data object MaxwellAPI : ItemDebugCategory {
         if (newStone != null) run {
             val newMaxwellPower = MaxwellPowers.getByName(newStone)
             MaxwellStorage.updatePower(newMaxwellPower)
-            debugString(loadoutDebug) { "Set power stone to ${newMaxwellPower.internalName}" }
+            loadoutDebug.message { "Set power stone to ${newMaxwellPower.internalName}" }
         }
 
         val newTuningTemplate = event.new?.tunings?.value
         if (newTuningTemplate != null) run {
             val newTemplate = tuningTemplates.find { it.index == newTuningTemplate }
             if (newTemplate == null) {
-                debugString(loadoutDebug) { "Unknown tuning template $newTemplate" }
+                loadoutDebug.message { "Unknown tuning template $newTemplate" }
                 return@run
             }
             MaxwellStorage.updateTunings(newTemplate.tunings)
-            debugString(loadoutDebug) {
+            loadoutDebug.message {
                 "Set new tunings to template #$newTuningTemplate: ${newTemplate.tunings}"
             }
         }
@@ -234,7 +242,7 @@ public data object MaxwellAPI : ItemDebugCategory {
         when (val index = event.slot.index) {
             THAUMATURGY_MP_SLOT -> {
                 val lastLoreLine = event.item.getRawLore().lastOrNull() ?: return true
-                thaumaturgyApRegex.findOrNull(lastLoreLine, "ap") { (apString) ->
+                thaumaturgyApRegex.findOrNull(lastLoreLine, "ap") { [apString] ->
                     val ap = apString.parseFormattedInt()
                     event.addDebugString { "Accessory Power: $ap" }
                     MaxwellStorage.updateAccessoryPower(ap)
@@ -265,20 +273,55 @@ public data object MaxwellAPI : ItemDebugCategory {
     }
 
     private fun handleTuningsLine(line: String): MaxwellTuning? {
-        return thaumaturgyTuningRegex.findOrNull(line, "amount", "name") { (amount, name) ->
+        return thaumaturgyTuningRegex.findOrNull(line, "amount", "name") { [amount, name] ->
             val statName = SkyBlockStat.fromName(name) ?: return@findOrNull null
             val value = amount.parseFormattedDouble()
             return@findOrNull MaxwellTuning(statName, value)
         }
     }
 
-    // TODO: maybe use ContainerRegion.getId for getting the "real" index?
     private fun handleAccessoryBagGui(event: InventoryChangeEvent): Boolean {
-        val match = accessoryBagTitleRegex.find(event.title) ?: return false
-        if (isAccessoryOrEmpty(event.item)) {
-            val currentPage = match.groups["current"]?.value?.parseFormattedInt(1) ?: 1
-            MaxwellStorage.updateAccessory(currentPage, event.slot.index, event.item)
-            event.addDebugString { "Accessory in page $currentPage" }
+        if (!accessoryBagTitleRegex.containsMatchIn(event.title)) return false
+
+        if (event.slot.index == ACCESSORY_BAG_ACCESSORY_BAG_SLOT) {
+            parseAccessoryBagStack(event.item)
+            return true
+        }
+        if (!event.isInMainPart) return true
+        val item = event.item
+        val itemModel = item.getItemModel()
+
+        // item with "No results" whenever you search
+        if (itemModel == Items.BARRIER) return true
+
+        if (itemModel == Items.DYE.gray) {
+            val familyName = RepoAccessoryData.getFamilyFromItemName(item.cleanName)?.name
+            if (familyName == null) {
+                missingFamiliesToggle.message { "Unknown accessory family for accessory ${item.cleanName}" }
+                event.addDebugString { "Unknown accessory family" }
+                return true
+            }
+                MaxwellStorage.removeAccessory(familyName)
+            event.addDebugString { "No accessory in family $familyName" }
+
+        } else if (isAccessory(item)) {
+            val id = item.getSkyBlockId() ?: run {
+                missingFamiliesToggle.message { "Accessory without id: ${item.cleanName}" }
+                return true
+            }
+            val family = RepoAccessoryData.getFamilyFromItemId(id)
+            val familyName = family?.name ?: run {
+                missingFamiliesToggle.message { "Unknown accessory family for accessory ${item.cleanName} [${id.rootId}]" }
+                event.addDebugString { "Unknown accessory family for ${id.rootId}, using id as family" }
+
+                return@run id.cleanId
+            }
+            val tier = family?.tierOf(id)
+
+            MaxwellStorage.updateAccessory(familyName, item)
+            event.addDebugString { "Accessory of family $familyName" + if (tier != null) " (tier $tier)" else "" }
+        } else {
+            missingFamiliesToggle.message { "Unknown item in accessory bag gui: ${item.cleanName}" }
         }
         return true
     }
@@ -286,6 +329,10 @@ public data object MaxwellAPI : ItemDebugCategory {
     private fun handleBagsGui(event: ContainerInitializedEvent): Boolean {
         if (!bagsTitleRegex.contains(event.title)) return false
         val item = event.itemStacks.getOrNull(BAGS_ACCESSORY_BAG_SLOT) ?: return false
+        return parseAccessoryBagStack(item)
+    }
+
+    private fun parseAccessoryBagStack(item: ItemStack): Boolean {
         var foundMp = false
         var foundPower = false
         var foundTunings = false
@@ -303,7 +350,7 @@ public data object MaxwellAPI : ItemDebugCategory {
                 continue
             }
             if (!foundMp) {
-                bagsApRegex.findThenNull(line, "ap") { (ap) ->
+                bagsApRegex.findThenNull(line, "ap") { [ap] ->
                     val newAp = ap.parseFormattedInt()
                     MaxwellStorage.updateAccessoryPower(newAp)
                     item.addDebugString { "Accessory Power: $newAp" }
@@ -311,7 +358,7 @@ public data object MaxwellAPI : ItemDebugCategory {
                 } ?: continue
             }
             if (!foundPower) {
-                bagsPowerRegex.findThenNull(line, "power") { (power) ->
+                bagsPowerRegex.findThenNull(line, "power") { [power] ->
                     val newPower = MaxwellPowers.getByName(power)
                     MaxwellStorage.updatePower(newPower)
                     item.addDebugString { "Maxwell Power: ${newPower.internalName}" }
@@ -349,7 +396,7 @@ public data object MaxwellAPI : ItemDebugCategory {
                     return true
                 }
                 event.addDebugString { "Tuning stat: $stat" }
-                val hasAmount = tuningsAmountRegex.anyFound(item.getRawLore(), "amount") { (amount) ->
+                val hasAmount = tuningsAmountRegex.anyFound(item.getRawLore(), "amount") { [amount] ->
                     val value = amount.parseFormattedDouble()
                     event.addDebugString { "Tuning Amount: ${value.toFormattedString()}" }
                     val tuning = MaxwellTuning(stat, value)
@@ -390,12 +437,20 @@ public data object MaxwellAPI : ItemDebugCategory {
         addDebugString {
             buildString {
                 appendLine("Tunings: ")
-                tunings.onEach { tuning ->
-                    appendLine("  Stat: ${tuning.stat}, Amount: ${tuning.value.toFormattedString()}")
-                }.ifEmpty { appendLine("  None") }
+                if (tunings.isEmpty()) {
+                    appendLine("  None")
+                } else {
+                    tunings.forEach { (val stat, val value1 = value) ->
+                        appendLine("  Stat: $stat, Amount: ${value1.toFormattedString()}")
+                    }
+                }
+
             }
         }
     }
+
+    @Subscription(ProfileChangeEvent::class)
+    private fun onProfileJoin() = MaxwellStorage.fixAccessoryFamilies()
 
     @Subscription
     internal fun onCommandRegister(event: RegisterSkyblockApiCommandsEvent) {
@@ -403,6 +458,33 @@ public data object MaxwellAPI : ItemDebugCategory {
             thenCallback("reset") {
                 MaxwellStorage.reset()
                 Text.sendDebug("Reset Maxwell Data!")
+            }
+            thenCallback("accessories") {
+                val families = mutableMapOf<String, ItemStack?>()
+                val unknownFamilies = mutableSetOf<String>()
+                val duplicateFamilies = mutableSetOf<String>()
+
+                RepoAccessoryData.families.keys.forEach { families[it] = null }
+                MaxwellStorage.accessories.forEach { [family, item] ->
+                    if (family !in families) unknownFamilies.add(family)
+                    if (families[family] != null) duplicateFamilies.add(family)
+                    families[family] = item
+                }
+                val text = buildString {
+                    if (unknownFamilies.isNotEmpty()) {
+                        appendLine("Unknown families: ${unknownFamilies.size}")
+                    }
+                    if (duplicateFamilies.isNotEmpty()) {
+                        appendLine("Families with duplicates: ${duplicateFamilies.size}")
+                    }
+                    appendLine("Owned accessories:")
+                    for ([family, item] in families) {
+                        append(" - $family: ")
+                        appendLine(item?.cleanName ?: "<null>")
+                    }
+                }
+                McClient.clipboard = text
+                Text.sendDebug("Copied accessory data to clipboard")
             }
             then("tunings") {
                 thenCallback("templates") {
@@ -423,9 +505,9 @@ public data object MaxwellAPI : ItemDebugCategory {
         }
     }
 
-    private fun isAccessoryOrEmpty(item: ItemStack): Boolean {
-        if (item.isEmpty) return true
+    private fun isAccessory(item: ItemStack): Boolean {
+        if (item.isEmpty) return false
         val category = item.getData(DataTypes.CATEGORY) ?: return false
-        return category.equalsAny(SkyBlockCategory.ACCESSORY, SkyBlockCategory.HATCESSORY, ignoreModifiers = true)
+        return category.equalsAny(ACCESSORY, HATCESSORY, ignoreModifiers = true)
     }
 }

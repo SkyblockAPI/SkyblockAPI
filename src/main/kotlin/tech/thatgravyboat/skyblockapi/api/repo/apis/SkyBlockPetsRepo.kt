@@ -46,7 +46,7 @@ public object SkyBlockPetsRepo : RepoItemCacheAsQuery<Query>("Pets", ::Query, sc
     override fun create(key: Query): LazyItemStack? {
         val data = repo.getPet(key.id) ?: return null
         val rarity = if (key.heldItem == "PET_ITEM_TIER_BOOST") key.rarity.nextCycling() else key.rarity
-        val pet = data.tiers()[rarity.name] ?: return null
+        val pet = data.tiers()[rarity.name] ?: (if (rarity != key.rarity) data.tiers()[key.rarity.name] else null) ?: return null
 
         val itemString = pet.item.toString().replace(variablePattern) { match ->
             val variable = match.groupValues[1]
