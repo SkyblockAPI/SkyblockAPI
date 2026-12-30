@@ -21,6 +21,7 @@ import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.anyMatch
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexUtils.match
 import tech.thatgravyboat.skyblockapi.utils.text.Text
 import tech.thatgravyboat.skyblockapi.utils.text.Text.send
+import kotlin.math.abs
 
 @Module
 public object SkillExpAPI {
@@ -63,7 +64,7 @@ public object SkillExpAPI {
         if (skill.data.skillLevels.isEmpty()) return
 
         // if needed is 0, they are at max level
-        val level = if (event.needed == 0L) skill.data.maxLevel else SkillExpStorage.getLevel(skill)
+        val level = (0..skill.data.maxLevel).find { skill.data.getXpForLevel(it + 1) == event.needed } ?: SkillExpStorage.getLevel(skill)
         val skillxp = skill.data.getTotalExpForLevel(level)
         val diff = (event.current + skillxp) - SkillExpStorage.getXp(skill)
         if (diff != 0f) {
@@ -76,7 +77,9 @@ public object SkillExpAPI {
     internal fun onActionbarPercent(event: SkillXpPercentActionBarWidgetChangeEvent) {
         val skill = event.skill ?: return
         if (skill.data.skillLevels.isEmpty()) return
-        val level = SkillExpStorage.getLevel(skill)
+        // percentage doesn't tell the level, use the one that fits best the xp after gain
+        val xpAfter = SkillExpStorage.getXp(skill) + event.amount
+        val level = (0..skill.data.maxLevel).minBy { abs(skill.data.getTotalExpForLevel(it) + event.percent * skill.data.getXpForLevel(it + 1) - xpAfter) }
 
         val needed = skill.data.getXpForLevel(level + 1).toFloat()
         val current = event.percent * needed
