@@ -40,6 +40,7 @@ public object SkillExpAPI {
 
         itemNameRegex.match(event.item.cleanName, "name", "level") { [name, level] ->
             val skill = HypixelSkillAPI.Skill.getByName(name) ?: return@match
+            if (skill.data.skillLevels.isEmpty()) return@match
             val level = level.parseRomanOrArabic()
             if (level <= 0) return@match
 
@@ -59,6 +60,7 @@ public object SkillExpAPI {
     @Subscription
     internal fun onActionbarLiteral(event: SkillXpLiteralActionBarWidgetChangeEvent) {
         val skill = event.skill ?: return
+        if (skill.data.skillLevels.isEmpty()) return
 
         // if needed is 0, they are at max level
         val level = if (event.needed == 0L) skill.data.maxLevel else SkillExpStorage.getLevel(skill)
@@ -73,6 +75,7 @@ public object SkillExpAPI {
     @Subscription
     internal fun onActionbarPercent(event: SkillXpPercentActionBarWidgetChangeEvent) {
         val skill = event.skill ?: return
+        if (skill.data.skillLevels.isEmpty()) return
         val level = SkillExpStorage.getLevel(skill)
 
         val needed = skill.data.getXpForLevel(level + 1).toFloat()
