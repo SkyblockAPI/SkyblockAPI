@@ -58,7 +58,7 @@ public object HypixelSkillAPI {
         val maxLevel: Int,
         val skillLevels: Map<Int, Long>,
     ) {
-        public fun getTotalExpForLevel(level: Int): Long = skillLevels[level] ?: skillLevels.entries.lastOrNull()?.value ?: 0L
+        public fun getTotalExpForLevel(level: Int): Long = skillLevels.entries.lastOrNull { level >= it.key }?.value ?: 0L
         public fun getXpForLevel(level: Int): Long = skillLevels[level]?.let { xpAtLevel -> xpAtLevel - (skillLevels[level - 1] ?: 0L) } ?: 0L
         public fun getLevelForExp(exp: Long): Int = skillLevels.entries.lastOrNull { exp >= it.value }?.key ?: 0
 
