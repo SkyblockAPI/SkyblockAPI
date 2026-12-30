@@ -88,7 +88,7 @@ public object EffectsAPI {
         }
 
         godPotionFooterRegex.anyMatch(event.newFooterChunked.flatten(), "duration") { [duration] ->
-            val parsedDuration = duration.parseDuration() ?: return@anyMatch
+            val parsedDuration = duration.parseWordDuration() ?: return@anyMatch
             EffectsStorage.godPotionDuration = parsedDuration
         }
     }
