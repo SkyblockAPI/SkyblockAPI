@@ -64,7 +64,7 @@ public enum class GemstoneSlot(public vararg val gemstones: Gemstone) {
     }
 }
 
-public data class GemstoneSlotData(val gemstone: Gemstone, val slot: GemstoneSlot, val quality: GemstoneQuality) {
+public data class GemstoneSlotData(val gemstone: Gemstone, val slot: GemstoneSlot, val quality: GemstoneQuality, val slotTypePosition: Int) {
     val itemId: String = "${quality.name}_${gemstone.name}_GEM"
     val skyblockId: SkyBlockId = SkyBlockId.item(itemId)
 }
@@ -78,11 +78,13 @@ public fun parseGemstones(tag: CompoundTag?): List<GemstoneSlotData>? {
             key.substringBeforeLast("_").equals(slot.name, ignoreCase = true)
         }?.let { it to key }
     }.map { [slot, key] ->
+        val position = key.substringAfter("_").substringBeforeLast("_").toIntOrNull() ?: 0
+
         if (slot.gemstones.size == 1) {
-            return@map GemstoneSlotData(slot.gemstones.first(), slot, gems.get(key).getQuality())
+            return@map GemstoneSlotData(slot.gemstones.first(), slot, gems.get(key).getQuality(), position)
         }
 
-        return@map GemstoneSlotData(Gemstone.valueOf(gems.get("${key}_gem")?.asString()?.getOrNull() ?: "RUBY"), slot, gems.get(key).getQuality())
+        return@map GemstoneSlotData(Gemstone.valueOf(gems.get("${key}_gem")?.asString()?.getOrNull() ?: "RUBY"), slot, gems.get(key).getQuality(), position)
     }
 }
 
