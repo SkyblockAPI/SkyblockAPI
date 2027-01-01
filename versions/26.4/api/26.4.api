@@ -847,12 +847,16 @@ public final class tech/thatgravyboat/skyblockapi/api/area/rift/Effigy {
 public final class tech/thatgravyboat/skyblockapi/api/area/rift/RiftAPI {
 	public static final field INSTANCE Ltech/thatgravyboat/skyblockapi/api/area/rift/RiftAPI;
 	public final fun getEffieges ()Ljava/util/List;
+	public final fun getEffigies ()Ljava/util/List;
 	public final fun getEnigmaSouls ()Lkotlin/Pair;
 	public final fun getLifetimeMotes ()J
+	public final fun getMaxTime-FghU774 ()Lkotlin/time/Duration;
 	public final fun getMonetezuma ()Lkotlin/Pair;
+	public final fun getMontezuma ()Lkotlin/Pair;
 	public final fun getMotes ()J
 	public final fun getTime-FghU774 ()Lkotlin/time/Duration;
 	public final fun getTimecharms ()Lkotlin/Pair;
+	public final fun getTimesVisited ()I
 	public final fun getTimesVisted ()I
 }
 
