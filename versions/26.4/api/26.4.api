@@ -1965,10 +1965,15 @@ public final class tech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone
 
 public final class tech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlotData {
 	public fun <init> (Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlot;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneQuality;)V
+	public fun <init> (Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlot;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneQuality;I)V
+	public synthetic fun <init> (Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlot;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneQuality;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone;
 	public final fun component2 ()Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlot;
 	public final fun component3 ()Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneQuality;
+	public final fun component4 ()I
 	public final fun copy (Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlot;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneQuality;)Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlotData;
+	public final fun copy (Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlot;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneQuality;I)Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlotData;
+	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlotData;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlot;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneQuality;IILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlotData;
 	public static synthetic fun copy$default (Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlotData;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlot;Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneQuality;ILjava/lang/Object;)Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlotData;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getGemstone ()Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone;
@@ -1976,6 +1981,7 @@ public final class tech/thatgravyboat/skyblockapi/api/datatype/defaults/Gemstone
 	public final fun getQuality ()Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneQuality;
 	public final fun getSkyblockId-EnzYQXU ()Ljava/lang/String;
 	public final fun getSlot ()Ltech/thatgravyboat/skyblockapi/api/datatype/defaults/GemstoneSlot;
+	public final fun getSlotTypePosition ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
