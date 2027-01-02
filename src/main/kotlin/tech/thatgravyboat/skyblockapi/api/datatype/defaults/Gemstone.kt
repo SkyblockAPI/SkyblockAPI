@@ -64,13 +64,13 @@ public enum class GemstoneSlot(public vararg val gemstones: Gemstone) {
     }
 }
 
-public data class GemstoneSlotData(val gemstone: Gemstone, val slot: GemstoneSlot, val quality: GemstoneQuality, val slotTypePosition: Int = 0) {
-    //? if < 27.1 {
-    @Deprecated("Use the primary constructor instead", level = WARNING)
-    public constructor(gemstone: Gemstone, slot: GemstoneSlot, quality: GemstoneQuality) : this(gemstone, slot, quality, 0)
-    public fun copy(gemstone: Gemstone = this.gemstone, slot: GemstoneSlot = this.slot, quality: GemstoneQuality = this.quality): GemstoneSlotData =
-        copy(gemstone = gemstone, slot = slot, quality = quality, slotTypePosition = this.slotTypePosition)
-    //?}
+public data class GemstoneSlotData(
+    val gemstone: Gemstone,
+    val slot: GemstoneSlot,
+    val quality: GemstoneQuality,
+    @IntroducedAt("4.3.13")
+    val slotTypePosition: Int = 0,
+) {
     val itemId: String = "${quality.name}_${gemstone.name}_GEM"
     val skyblockId: SkyBlockId = SkyBlockId.item(itemId)
 }
