@@ -8,8 +8,16 @@ import tech.thatgravyboat.skyblockapi.api.events.info.RiftTimeActionBarWidgetCha
 import tech.thatgravyboat.skyblockapi.api.events.info.ScoreboardUpdateEvent
 import tech.thatgravyboat.skyblockapi.api.events.info.TabWidget
 import tech.thatgravyboat.skyblockapi.api.events.info.TabWidgetChangeEvent
+import tech.thatgravyboat.skyblockapi.api.events.misc.DebugBuilder
 import tech.thatgravyboat.skyblockapi.api.location.SkyBlockIsland
+import tech.thatgravyboat.skyblockapi.api.profile.PetsAPI.isMaxLevel
+import tech.thatgravyboat.skyblockapi.api.profile.PetsAPI.level
+import tech.thatgravyboat.skyblockapi.api.profile.PetsAPI.pet
+import tech.thatgravyboat.skyblockapi.api.profile.PetsAPI.rarity
+import tech.thatgravyboat.skyblockapi.api.profile.PetsAPI.xp
+import tech.thatgravyboat.skyblockapi.api.profile.PetsAPI.xpToNextLevel
 import tech.thatgravyboat.skyblockapi.api.profile.currency.CurrencyAPI
+import tech.thatgravyboat.skyblockapi.utils.ApiDebug
 import tech.thatgravyboat.skyblockapi.utils.extentions.parseFormattedLong
 import tech.thatgravyboat.skyblockapi.utils.extentions.toIntValue
 import tech.thatgravyboat.skyblockapi.utils.regex.RegexGroup
@@ -38,11 +46,11 @@ public object RiftAPI {
     )
     private val enigmaSoulsRegex = regexGroup.create(
         "enigma_souls",
-        "^\\s*Enigma Souls: (?<current>\\d+)/(?<max>\\d+)"
+        "^\\s*Enigma Souls: (?<current>\\d+)/(?<max>\\d+)",
     )
-    private val monetezumaRegex = regexGroup.create(
-        "monetezuma",
-        "^\\s*Monetezuma: (?<current>\\d+)/(?<max>\\d+)"
+    private val montezumaRegex = regexGroup.create(
+        "montezuma",
+        "^\\s*Montezuma: (?<current>\\d+)/(?<max>\\d+)",
     )
     private val effigiesRegex = regexGroup.create(
         "effigies",
@@ -52,11 +60,18 @@ public object RiftAPI {
     public var time: Duration? = null
         private set
 
+    public var maxTime: Duration? = null
+        private set
+
     public val motes: Long
         get() = CurrencyAPI.motes
 
-    public var timesVisted: Int = 0
+    public var timesVisited: Int = 0
         private set
+
+    //? if < 27.1 {
+    @Deprecated("Typo", ReplaceWith("timesVisited"))
+    public val timesVisted: Int get() = timesVisited//?}
 
     public var lifetimeMotes: Long = 0
         private set
@@ -67,10 +82,14 @@ public object RiftAPI {
     public var enigmaSouls: Pair<Int, Int> = Pair(0, 0)
         private set
 
-    public var monetezuma: Pair<Int, Int> = Pair(0, 0)
+    public var montezuma: Pair<Int, Int> = Pair(0, 0)
         private set
 
-    public val effieges: List<Effigy> = listOf(
+    //? if < 27.1 {
+    @Deprecated("Typo", ReplaceWith("montezuma"))
+    public val monetezuma: Pair<Int, Int> get() = montezuma//?}
+
+    public val effigies: List<Effigy> = listOf(
         Effigy(150, 73, 95),
         Effigy(193, 87, 119),
         Effigy(235, 104, 147),
@@ -79,22 +98,29 @@ public object RiftAPI {
         Effigy(240, 123, 118),
     )
 
+    //? if < 27.1 {
+    @Deprecated("Typo", ReplaceWith("effigies"))
+    public val effieges: List<Effigy> get() = effigies//?}
+
     @Subscription
     @OnlyIn(SkyBlockIsland.THE_RIFT)
     internal fun onActionBarWidgetChange(event: RiftTimeActionBarWidgetChangeEvent) {
         time = event.time
+        if ((event.time ?: return) > (maxTime ?: Duration.ZERO)) {
+            maxTime = event.time
+        }
     }
 
     @Subscription
     @OnlyIn(SkyBlockIsland.THE_RIFT)
     internal fun onScoreboardChange(event: ScoreboardUpdateEvent) {
         effigiesRegex.anyMatch(event.newComponents, "e1", "e2", "e3", "e4", "e5", "e6") { [one, two, three, four, five, six] ->
-            effieges[0].enabled = one.style.color?.value == TextColor.RED
-            effieges[1].enabled = two.style.color?.value == TextColor.RED
-            effieges[2].enabled = three.style.color?.value == TextColor.RED
-            effieges[3].enabled = four.style.color?.value == TextColor.RED
-            effieges[4].enabled = five.style.color?.value == TextColor.RED
-            effieges[5].enabled = six.style.color?.value == TextColor.RED
+            effigies[0].enabled = one.style.color?.value == TextColor.RED
+            effigies[1].enabled = two.style.color?.value == TextColor.RED
+            effigies[2].enabled = three.style.color?.value == TextColor.RED
+            effigies[3].enabled = four.style.color?.value == TextColor.RED
+            effigies[4].enabled = five.style.color?.value == TextColor.RED
+            effigies[5].enabled = six.style.color?.value == TextColor.RED
         }
     }
 
@@ -103,7 +129,7 @@ public object RiftAPI {
     @OnlyIn(SkyBlockIsland.THE_RIFT)
     internal fun onTabWidgetChange(event: TabWidgetChangeEvent) {
         visitedRiftRegex.anyFound(event.new, "visited") { [visited] ->
-            timesVisted = visited.toIntValue()
+            timesVisited = visited.toIntValue()
         }
 
         lifetimeMotesRegex.anyFound(event.new, "motes") { [motes] ->
@@ -118,9 +144,13 @@ public object RiftAPI {
             enigmaSouls = Pair(current.toIntValue(), max.toIntValue())
         }
 
-        monetezumaRegex.anyFound(event.new, "current", "max") { [current, max] ->
-            monetezuma = Pair(current.toIntValue(), max.toIntValue())
+        montezumaRegex.anyFound(event.new, "current", "max") { [current, max] ->
+            montezuma = Pair(current.toIntValue(), max.toIntValue())
         }
     }
 
+    @ApiDebug("Rift")
+    internal fun debug(builder: DebugBuilder) = with(builder) {
+        fields(::time, ::maxTime, ::motes, ::timesVisited, ::lifetimeMotes, ::timecharms, ::enigmaSouls, ::montezuma, ::effigies)
+    }
 }
