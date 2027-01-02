@@ -200,6 +200,7 @@ dependencies {
     }
 
     api(versionedCatalog["hypixel.modapi"])
+    api(versionedCatalog["hypixel.modapi.fabric"])
     implementation(versionedCatalog["hypixel.modapi.fabric"])
 
     api(versionedCatalog["skyblockapi.repolib"])
